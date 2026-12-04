@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไม่พบหน้า (404) | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 5 : error.html  (404, no sidebar)
+
+  Same page for other errors: change the code, title and lead, e.g.
+    403  "ไม่มีสิทธิ์เข้าถึงหน้านี้"  -> ask the system admin for access
+    500  "ระบบขัดข้องชั่วคราว"       -> try again in a few minutes, show a ref. no.
+    503  "ปิดปรับปรุงระบบ"          -> show the time the system is back
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t5-ui.css">
+<script src="../assets/t5-ui.js"></script>
+</head>
+<body class="t5-body">
+<a class="t5-skip" href="#t5-main">ข้ามไปยังเนื้อหา</a>
+
+<main class="t5-error" id="t5-main" tabindex="-1">
+  <div class="t5-error__card">
+    <div class="t5-error__brand"><a class="t5-brand" href="dashboard.html">
+      <span class="t5-brand__mark" aria-hidden="true"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-wrench"></use></svg></span>
+      <span class="t5-brand__text"><b>SMMS แจ้งซ่อม</b><small>ระบบบริหารงานซ่อมบำรุง</small></span>
+    </a></div>
+    <p class="t5-error__code" aria-hidden="true">404</p>
+    <h1 class="t5-error__title">ไม่พบหน้าที่คุณต้องการ</h1>
+    <p class="t5-error__lead">ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว (ข้อผิดพลาด 404) ลองค้นหาเลขที่ใบแจ้งซ่อม หรือกลับไปหน้าแรก</p>
+    <form class="t5-search" role="search" action="list.html">
+      <svg class="t5-ic" aria-hidden="true"><use href="#t5-i-search"></use></svg>
+      <label class="t5-sr-only" for="t5-err-q">ค้นหา</label>
+      <input type="search" id="t5-err-q" name="q" placeholder="เช่น SR-202505-0098" autocomplete="off">
+      <button type="submit" class="t5-btn t5-btn--sm" style="box-shadow:none">ค้นหา</button>
+    </form>
+    <div class="t5-row" style="justify-content:center">
+      <a class="t5-btn" href="dashboard.html"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-home"></use></svg>กลับหน้าแรก</a>
+      <button type="button" class="t5-btn t5-btn--ghost" onclick="history.back()"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-arrow-left"></use></svg>ย้อนกลับ</button>
+    </div>
+    <div class="t5-error__links">
+      <a class="t5-pill" href="list.html"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-list"></use></svg>รายการแจ้งซ่อม</a>
+      <a class="t5-pill" href="form.html"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-plus"></use></svg>แจ้งซ่อมใหม่</a>
+      <a class="t5-pill" href="#" data-t5-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-help"></use></svg>คู่มือการใช้งาน</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบตรวจเช็ก PM | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 5 : checklist.html  (แบบตรวจเช็ก PM — 3-pane work screen)
+
+  Use it for any "go through a long list of items and answer each one" job:
+  checklists, audits, assessments, approvals.
+  Pattern
+    .t5-assess          summary card: scope, round, owner, due date, 3 progress bars, note
+    .t5-work            3 panes
+      .t5-clauses       categories; buttons data-t5-filter inside data-t5-filters="t5-items" data-t5-current
+                        (the chosen one gets aria-current="true")
+      .t5-items-card    search (data-t5-search) + status pills (2nd data-t5-filters group) +
+                        list #t5-items of li.t5-item[data-t5-kind] with a checkbox (data-t5-check)
+                        and a title button data-t5-pick="chk" data-t5-fill='{"code":…,"title":…,"q":…}'
+                        .t5-workbar[data-t5-bulk="t5-items"][data-t5-bulk-keep] = sticky bottom bar
+      .t5-detail        [data-t5-detail="chk"]: [data-t5-slot] texts are replaced by the picked item;
+                        form data-t5-autosave="t5-save-status" shows draft saving in the header;
+                        .t5-choices (radio cards) · .t5-subchecks with .t5-seg (ใช่ / บางส่วน / ไม่)
+  In a real system the detail pane loads the picked item from the server.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t5-ui.css">
+<script src="../assets/t5-ui.js"></script>
+</head>
+<body class="t5-body">
+<a class="t5-skip" href="#t5-main">ข้ามไปยังเนื้อหา</a>
+
+<div class="t5-app">
+  <!-- ===== SIDEBAR (shared layout) =====
+       aria-current="page" goes on the item of this page; inside a sub-menu (.t5-nav-sub)
+       t5-ui.js opens that sub-menu by itself. -->
+  <aside class="t5-side" id="t5-side" aria-label="เมนูหลัก">
+    <a class="t5-brand" href="dashboard.html">
+      <span class="t5-brand__mark" aria-hidden="true"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-wrench"></use></svg></span>
+      <span class="t5-brand__text"><b>SMMS แจ้งซ่อม</b><small>ระบบบริหารงานซ่อมบำรุง</small></span>
+    </a>
+    <nav class="t5-nav" aria-label="เมนูหลัก">
+      <p class="t5-nav__label">A · งานแจ้งซ่อม</p>
+      <a class="t5-nav__item" href="dashboard.html"><svg class="t5-ic t5-ic--orange" aria-hidden="true"><use href="#t5-i-grid"></use></svg><span class="t5-nav__text">แดชบอร์ดภาพรวม</span></a>
+      <a class="t5-nav__item" href="form.html"><svg class="t5-ic t5-ic--blue" aria-hidden="true"><use href="#t5-i-plus"></use></svg><span class="t5-nav__text">แจ้งซ่อมใหม่</span></a>
+      <a class="t5-nav__item" href="list.html"><svg class="t5-ic t5-ic--amber" aria-hidden="true"><use href="#t5-i-list"></use></svg><span class="t5-nav__text">รายการแจ้งซ่อม</span><span class="t5-nav__badge" aria-label="เกินกำหนด 9 รายการ">9</span></a>
+      <a class="t5-nav__item" href="#" data-t5-demo="หน้างานของฉัน (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--green" aria-hidden="true"><use href="#t5-i-task"></use></svg><span class="t5-nav__text">งานของฉัน</span></a>
+      <a class="t5-nav__item" href="#" data-t5-demo="หน้าปฏิทินงาน (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--violet" aria-hidden="true"><use href="#t5-i-cal"></use></svg><span class="t5-nav__text">ปฏิทินงาน</span></a>
+      <p class="t5-nav__label">B · ครุภัณฑ์และ PM</p>
+      <div class="t5-nav__group">
+        <button type="button" class="t5-nav__item" data-t5-sub aria-expanded="false" aria-controls="t5-sub-asset"><svg class="t5-ic t5-ic--slate" aria-hidden="true"><use href="#t5-i-box"></use></svg><span class="t5-nav__text">ครุภัณฑ์</span><svg class="t5-ic t5-nav__chev" aria-hidden="true"><use href="#t5-i-chev-down"></use></svg></button>
+        <div class="t5-nav-sub" id="t5-sub-asset" hidden>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าทะเบียนครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">ทะเบียนครุภัณฑ์</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าโอนย้ายครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">โอนย้ายครุภัณฑ์</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าครุภัณฑ์รอจำหน่าย (ยังไม่รวมในตัวอย่าง)">ครุภัณฑ์รอจำหน่าย</a>
+        </div>
+      </div>
+      <a class="t5-nav__item" href="#" data-t5-demo="หน้าแผนบำรุงรักษา (PM) (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--pink" aria-hidden="true"><use href="#t5-i-clock"></use></svg><span class="t5-nav__text">แผนบำรุงรักษา (PM)</span><span class="t5-nav__badge t5-nav__badge--soft" aria-label="ครบกำหนด 5 รายการ">5</span></a>
+      <a class="t5-nav__item" href="checklist.html" aria-current="page"><svg class="t5-ic t5-ic--green" aria-hidden="true"><use href="#t5-i-shield"></use></svg><span class="t5-nav__text">ตรวจเช็กตามแบบฟอร์ม</span></a>
+      <p class="t5-nav__label">C · รายงานและผู้ดูแล</p>
+      <div class="t5-nav__group">
+        <button type="button" class="t5-nav__item" data-t5-sub aria-expanded="false" aria-controls="t5-sub-report"><svg class="t5-ic t5-ic--blue" aria-hidden="true"><use href="#t5-i-chart"></use></svg><span class="t5-nav__text">รายงาน</span><svg class="t5-ic t5-nav__chev" aria-hidden="true"><use href="#t5-i-chev-down"></use></svg></button>
+        <div class="t5-nav-sub" id="t5-sub-report" hidden>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าสรุปประจำเดือน (ยังไม่รวมในตัวอย่าง)">สรุปประจำเดือน</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าแยกตามหน่วยงาน (ยังไม่รวมในตัวอย่าง)">แยกตามหน่วยงาน</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าแยกตามประเภทครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">แยกตามประเภทครุภัณฑ์</a>
+        </div>
+      </div>
+      <a class="t5-nav__item" href="#" data-t5-demo="หน้าผู้ใช้และสิทธิ์ (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--violet" aria-hidden="true"><use href="#t5-i-users"></use></svg><span class="t5-nav__text">ผู้ใช้และสิทธิ์</span></a>
+      <div class="t5-nav__group">
+        <button type="button" class="t5-nav__item" data-t5-sub aria-expanded="false" aria-controls="t5-sub-settings"><svg class="t5-ic t5-ic--slate" aria-hidden="true"><use href="#t5-i-gear"></use></svg><span class="t5-nav__text">ตั้งค่า</span><svg class="t5-ic t5-nav__chev" aria-hidden="true"><use href="#t5-i-chev-down"></use></svg></button>
+        <div class="t5-nav-sub" id="t5-sub-settings" hidden>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าหน่วยงานและอาคาร (ยังไม่รวมในตัวอย่าง)">หน่วยงานและอาคาร</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าประเภทครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">ประเภทครุภัณฑ์</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าระยะเวลาตาม SLA (ยังไม่รวมในตัวอย่าง)">ระยะเวลาตาม SLA</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="t5-pop-wrap">
+      <button type="button" class="t5-side__user" data-t5-pop="t5-user-pop" aria-expanded="false" aria-controls="t5-user-pop">
+        <svg class="t5-ic" aria-hidden="true"><use href="#t5-i-user"></use></svg>
+        <span><small>หัวหน้างานซ่อมบำรุง</small><b>สมชาย ใจดี · ศูนย์ซ่อมบำรุง</b></span>
+        <svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-chev-up"></use></svg>
+      </button>
+      <div class="t5-pop t5-side__pop" id="t5-user-pop" hidden>
+        <ul class="t5-pop__list">
+          <li><a class="t5-pop__item" href="#" data-t5-demo="หน้าโปรไฟล์ (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-user"></use></svg>โปรไฟล์ของฉัน</a></li>
+          <li><a class="t5-pop__item" href="#" data-t5-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-help"></use></svg>คู่มือการใช้งาน</a></li>
+          <li class="t5-pop__sep" role="separator"></li>
+          <li><a class="t5-pop__item t5-pop__item--danger" href="login.html"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-logout"></use></svg>ออกจากระบบ</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+  <div class="t5-scrim" data-t5-scrim hidden></div>
+
+  <div class="t5-main">
+    <!-- ===== HEADER (shared layout; breadcrumb + page title live here) ===== -->
+    <header class="t5-top">
+      <button type="button" class="t5-icon-btn" data-t5-menu aria-controls="t5-side" aria-expanded="true" aria-label="ย่อเมนูด้านซ้ายเหลือแต่ไอคอน"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-menu"></use></svg></button>
+      <div class="t5-top__title">
+        <nav aria-label="เส้นทาง"><ol class="t5-crumbs"><li>ครุภัณฑ์และ PM</li><li>PM-2568-014</li><li>รอบ 2/2568</li><li><span aria-current="page">แบบตรวจเช็ก</span></li></ol></nav>
+        <h1 class="t5-title">แบบตรวจเช็กบำรุงรักษา (PM Checklist)</h1>
+      </div>
+      <div class="t5-top__actions">
+        <span class="t5-top__status is-saved" id="t5-save-status" role="status">บันทึกฉบับร่างแล้ว 11:42 น.</span>
+        <a class="t5-btn t5-btn--outline" href="#" data-t5-demo="สลับเป็นมุมมองหัวหน้างาน (ตัวอย่าง)"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-arrow-left"></use></svg>มุมมองหัวหน้างาน</a>
+        <button type="button" class="t5-icon-btn" data-t5-fullscreen aria-label="แสดงเต็มจอ"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-maximize"></use></svg></button>
+        <button type="button" class="t5-icon-btn" data-t5-theme-toggle aria-label="เปลี่ยนโหมดสี"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-moon"></use></svg></button>
+        <div class="t5-pop-wrap">
+          <button type="button" class="t5-icon-btn" data-t5-pop="t5-notif" aria-expanded="false" aria-controls="t5-notif" aria-label="การแจ้งเตือน ยังไม่อ่าน 3 รายการ"><svg class="t5-ic t5-ic--orange" aria-hidden="true"><use href="#t5-i-bell"></use></svg><span class="t5-icon-btn__dot" aria-hidden="true"></span></button>
+          <div class="t5-pop" id="t5-notif" hidden>
+            <div class="t5-pop__head">การแจ้งเตือน <span class="t5-count-pill">3 ใหม่</span></div>
+            <ul class="t5-pop__list">
+              <li><a class="t5-pop__item" href="list.html"><span class="t5-pop__dot" aria-hidden="true"></span><span>มีงานเกินกำหนด 9 รายการ<small>15/05/2568 09:00 น.</small></span></a></li>
+              <li><a class="t5-pop__item" href="detail.html"><span class="t5-pop__dot" aria-hidden="true"></span><span>SR-202505-0098 ขออนุมัติซื้ออะไหล่<small>15/05/2568 08:42 น.</small></span></a></li>
+              <li><a class="t5-pop__item" href="list.html"><span class="t5-pop__dot" aria-hidden="true"></span><span>ใบแจ้งซ่อมใหม่ 4 รายการ รอมอบหมายช่าง<small>14/05/2568 16:30 น.</small></span></a></li>
+            </ul>
+            <a class="t5-pop__foot t5-link" href="#" data-t5-demo="หน้าการแจ้งเตือนทั้งหมด (ยังไม่รวมในตัวอย่าง)">ดูการแจ้งเตือนทั้งหมด</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="t5-content" id="t5-main" tabindex="-1">
+      <section class="t5-card t5-assess" aria-label="ภาพรวมรอบตรวจ">
+        <dl class="t5-assess__meta" style="margin:0">
+          <div><dt>ขอบเขต</dt><dd>เครื่องปรับอากาศ + ระบบไฟฟ้า · อาคาร A</dd></div>
+          <div><dt>ประเภทรายการ</dt><dd><span class="t5-tag t5-tag--indigo">ตามรอบ · 103 รายการ</span><span class="t5-tag t5-tag--violet">ซ่อมแก้ · 5 รายการ</span></dd></div>
+          <div><dt>รอบตรวจ</dt><dd>PM 2/2568</dd></div>
+          <div><dt>ช่างผู้ตรวจ</dt><dd>วีระ ช่างดี (ทีมเครื่องปรับอากาศ)</dd></div>
+          <div class="t5-assess__due"><dt>ครบกำหนดส่ง</dt><dd>25 พ.ค. 2568 (อีก 7 วัน)</dd></div>
+        </dl>
+        <div class="t5-progress3">
+          <div><div class="t5-progress__top"><span>ตรวจแล้ว</span><b>77 / 108 (71%)</b></div><div class="t5-bar" style="--v:71%;--c:var(--t5-c-blue)"><span></span></div></div>
+          <div><div class="t5-progress__top"><span>มีรูปหรือหลักฐานแนบ</span><b>43 / 108 (40%)</b></div><div class="t5-bar" style="--v:40%;--c:var(--t5-c-orange)"><span></span></div></div>
+          <div><div class="t5-progress__top"><span>หัวหน้างานรับรองแล้ว</span><b>7 / 108 (6%)</b></div><div class="t5-bar" style="--v:6%;--c:var(--t5-c-green)"><span></span></div></div>
+        </div>
+        <p class="t5-assess__note"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-alert"></use></svg><span>ผลในหน้านี้เป็น<b>ผลตรวจของช่าง</b> ยังไม่ใช่ผลที่หัวหน้างานรับรอง — ถือเป็นผล "ชั่วคราว" จนกว่าจะผ่านการตรวจรับ</span></p>
+      </section>
+
+      <div class="t5-work">
+        <nav class="t5-card t5-clauses" aria-labelledby="t5-clauses-title">
+          <p class="t5-clauses__title" id="t5-clauses-title">หมวดในแบบตรวจ</p>
+          <ul data-t5-filters="t5-items" data-t5-current>
+          <li><button type="button" class="t5-clause" data-t5-filter="all"><span>ทั้งหมด</span><small>77/108</small><span class="t5-bar" style="--v:71%;--c:var(--t5-c-blue)" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="t5-clause" data-t5-filter="elec"><span>แผงไฟฟ้าและควบคุม</span><small>12/14</small><span class="t5-bar" style="--v:86%;--c:var(--t5-c-blue)" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="t5-clause" data-t5-filter="ac-in" aria-current="true"><span>เครื่องปรับอากาศ ภายใน</span><small>22/31</small><span class="t5-bar" style="--v:71%;--c:var(--t5-c-blue)" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="t5-clause" data-t5-filter="ac-out"><span>เครื่องปรับอากาศ คอยล์ร้อน</span><small>13/18</small><span class="t5-bar" style="--v:72%;--c:var(--t5-c-blue)" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="t5-clause" data-t5-filter="water"><span>ระบบน้ำและสุขาภิบาล</span><small>9/12</small><span class="t5-bar" style="--v:75%;--c:var(--t5-c-blue)" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="t5-clause" data-t5-filter="light"><span>ไฟฟ้าแสงสว่าง</span><small>11/15</small><span class="t5-bar" style="--v:73%;--c:var(--t5-c-blue)" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="t5-clause" data-t5-filter="fire"><span>ระบบป้องกันอัคคีภัย</span><small>6/10</small><span class="t5-bar" style="--v:60%;--c:var(--t5-c-blue)" aria-hidden="true"><span></span></span></button></li>
+          <li><button type="button" class="t5-clause" data-t5-filter="doc"><span>เอกสารและความปลอดภัย</span><small>4/8</small><span class="t5-bar" style="--v:50%;--c:var(--t5-c-blue)" aria-hidden="true"><span></span></span></button></li>
+          </ul>
+          <p class="t5-clauses__foot">นำเข้าจากแบบฟอร์ม PM-F02 ฉบับปี 2568 · 7 หมวด 108 รายการ</p>
+        </nav>
+
+        <section class="t5-card t5-items-card" aria-labelledby="t5-items-title">
+          <h2 class="t5-sr-only" id="t5-items-title">รายการตรวจ</h2>
+          <label class="t5-search">
+            <svg class="t5-ic" aria-hidden="true"><use href="#t5-i-search"></use></svg>
+            <span class="t5-sr-only">ค้นหารายการตรวจ</span>
+            <input type="search" data-t5-search="t5-items" placeholder="ค้นหารหัส / ชื่อรายการ / คำสำคัญ" autocomplete="off">
+          </label>
+          <div class="t5-pills" role="group" aria-label="กรองตามสถานะการตรวจ" data-t5-filters="t5-items">
+            <button type="button" class="t5-pill" data-t5-filter="all" aria-pressed="true">ทั้งหมด</button>
+            <button type="button" class="t5-pill" data-t5-filter="todo" aria-pressed="false">ยังไม่ตรวจ</button>
+            <button type="button" class="t5-pill" data-t5-filter="nophoto" aria-pressed="false">ตรวจแล้วแต่ไม่มีรูป</button>
+            <button type="button" class="t5-pill" data-t5-filter="review" aria-pressed="false">หัวหน้างานขอข้อมูลเพิ่ม</button>
+            <button type="button" class="t5-pill" data-t5-filter="na" aria-pressed="false">ขอข้าม รออนุมัติ</button>
+            <button type="button" class="t5-pill" data-t5-filter="soon" aria-pressed="false">ใกล้ครบกำหนด</button>
+          </div>
+          <div class="t5-items__bar">
+            <span>แสดง <b class="t5-num" data-t5-filter-count="t5-items">6</b> รายการ</span>
+            <label class="t5-check" style="font-size:12.5px"><input type="checkbox" data-t5-check-all="t5-items">เลือกทั้งหมด</label>
+          </div>
+          <ul class="t5-items" id="t5-items">
+            <li class="t5-item" data-t5-kind="ac-in review">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก AC-IN-02">
+              <div class="t5-item__body">
+                <span class="t5-item__code">AC-IN-02</span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "AC-IN-02", "title": "ทำความสะอาดแผ่นกรองอากาศ", "q": "ถอดแผ่นกรองทุกแผ่นออกล้างด้วยน้ำสะอาด ผึ่งให้แห้งก่อนใส่คืน ผ่านเมื่อแผ่นกรองไม่มีฝุ่นจับและไม่ฉีกขาด"}' aria-current="true">ทำความสะอาดแผ่นกรองอากาศ</button>
+                <span class="t5-item__meta"><span class="t5-chip t5-chip--orange">ทำแล้วบางส่วน</span><span><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-clip"></use></svg>1 รูป</span><span class="t5-sent">ส่งหัวหน้างานแล้ว</span><span><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-message"></use></svg>1</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="ac-in nophoto soon">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก AC-IN-03">
+              <div class="t5-item__body">
+                <span class="t5-item__code">AC-IN-03<span class="t5-item__due"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-clock"></use></svg> 21 พ.ค. 2568</span></span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "AC-IN-03", "title": "วัดอุณหภูมิลมเย็นที่หน้ากาก", "q": "เปิดเครื่องที่ 25 °C นาน 15 นาที แล้ววัดอุณหภูมิลมที่หน้ากาก ผ่านเมื่อต่ำกว่าอุณหภูมิห้องอย่างน้อย 8 °C"}'>วัดอุณหภูมิลมเย็นที่หน้ากาก</button>
+                <span class="t5-item__meta"><span class="t5-chip t5-chip--green">ทำแล้ว</span><span class="t5-miss">ไม่มีรูป</span><span>ยังไม่ส่งตรวจ</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="ac-in todo">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก AC-IN-04">
+              <div class="t5-item__body">
+                <span class="t5-item__code">AC-IN-04</span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "AC-IN-04", "title": "ตรวจท่อน้ำทิ้งและถาดรองน้ำ", "q": "เทน้ำ 1 ลิตรลงถาดรองน้ำ ผ่านเมื่อน้ำไหลออกหมดภายใน 1 นาที และไม่มีคราบตะไคร่ในถาด"}'>ตรวจท่อน้ำทิ้งและถาดรองน้ำ</button>
+                <span class="t5-item__meta"><span class="t5-chip">ยังไม่ตรวจ</span><span>ยังไม่ส่งตรวจ</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="ac-in nophoto review">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก AC-IN-05">
+              <div class="t5-item__body">
+                <span class="t5-item__code">AC-IN-05</span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "AC-IN-05", "title": "ฟังเสียงและการสั่นของพัดลมคอยล์เย็น", "q": "เปิดพัดลมทุกระดับ ผ่านเมื่อไม่มีเสียงเสียดสีหรือสั่นผิดปกติ ถ้ามีให้ถ่ายวิดีโอแนบ"}'>ฟังเสียงและการสั่นของพัดลมคอยล์เย็น</button>
+                <span class="t5-item__meta"><span class="t5-chip t5-chip--red">ยังไม่ได้ทำ</span><span class="t5-miss">ไม่มีรูป</span><span>หัวหน้างาน: ให้ทำก่อนส่ง</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="ac-in nophoto">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก AC-IN-06">
+              <div class="t5-item__body">
+                <span class="t5-item__code">AC-IN-06</span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "AC-IN-06", "title": "ตรวจรีโมตและการตั้งเวลาเปิดปิด", "q": "กดทุกปุ่มบนรีโมตและตั้งเวลาปิดเครื่อง 1 ชั่วโมง ผ่านเมื่อเครื่องตอบสนองทุกคำสั่ง"}'>ตรวจรีโมตและการตั้งเวลาเปิดปิด</button>
+                <span class="t5-item__meta"><span class="t5-chip t5-chip--orange">ทำแล้วบางส่วน</span><span class="t5-miss">ไม่มีรูป</span><span>ยังไม่ส่งตรวจ</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="ac-in">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก AC-IN-07">
+              <div class="t5-item__body">
+                <span class="t5-item__code">AC-IN-07</span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "AC-IN-07", "title": "วัดกระแสไฟฟ้าขณะเครื่องทำงาน", "q": "ใช้แคลมป์มิเตอร์วัดกระแสขณะคอมเพรสเซอร์ทำงาน ผ่านเมื่อไม่เกินค่าบนป้ายรุ่น"}'>วัดกระแสไฟฟ้าขณะเครื่องทำงาน</button>
+                <span class="t5-item__meta"><span class="t5-chip t5-chip--orange">ทำแล้วบางส่วน</span><span><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-clip"></use></svg>2 รูป</span><span>ยังไม่ส่งตรวจ</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="ac-out">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก AC-OUT-01">
+              <div class="t5-item__body">
+                <span class="t5-item__code">AC-OUT-01</span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "AC-OUT-01", "title": "ล้างคอยล์ร้อนด้วยน้ำแรงดัน", "q": "ปิดเบรกเกอร์ก่อนล้าง ฉีดน้ำจากด้านในออกด้านนอก ผ่านเมื่อครีบสะอาดและไม่บิดงอ"}'>ล้างคอยล์ร้อนด้วยน้ำแรงดัน</button>
+                <span class="t5-item__meta"><span class="t5-chip t5-chip--green">ทำแล้ว</span><span><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-clip"></use></svg>3 รูป</span><span class="t5-chip t5-chip--blue">หัวหน้างานรับรองแล้ว</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="ac-out na soon">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก AC-OUT-04">
+              <div class="t5-item__body">
+                <span class="t5-item__code">AC-OUT-04<span class="t5-item__due"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-clock"></use></svg> 20 พ.ค. 2568</span></span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "AC-OUT-04", "title": "วัดแรงดันน้ำยาทำความเย็น", "q": "ต่อเกจวัดที่วาล์วบริการ ผ่านเมื่อแรงดันด้านดูดอยู่ในช่วงที่ผู้ผลิตกำหนด"}'>วัดแรงดันน้ำยาทำความเย็น</button>
+                <span class="t5-item__meta"><span class="t5-chip">ขอข้าม รออนุมัติ</span><span>เหตุผล: ไม่มีเกจวัด</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="elec todo">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก ELEC-02">
+              <div class="t5-item__body">
+                <span class="t5-item__code">ELEC-02</span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "ELEC-02", "title": "ตรวจความร้อนจุดต่อสายในแผงควบคุม", "q": "ใช้กล้องวัดความร้อนส่องจุดต่อสายทุกจุด ผ่านเมื่อไม่มีจุดใดร้อนกว่าจุดข้างเคียงเกิน 10 °C"}'>ตรวจความร้อนจุดต่อสายในแผงควบคุม</button>
+                <span class="t5-item__meta"><span class="t5-chip">ยังไม่ตรวจ</span><span>ยังไม่ส่งตรวจ</span></span>
+              </div>
+            </li>
+            <li class="t5-item" data-t5-kind="fire todo soon">
+              <input type="checkbox" class="t5-item__check" data-t5-check="t5-items" aria-label="เลือก FIRE-03">
+              <div class="t5-item__body">
+                <span class="t5-item__code">FIRE-03<span class="t5-item__due"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-clock"></use></svg> 22 พ.ค. 2568</span></span>
+                <button type="button" class="t5-item__title" data-t5-pick="chk" data-t5-fill='{"code": "FIRE-03", "title": "ทดสอบสัญญาณแจ้งเหตุเพลิงไหม้ ชั้น 3", "q": "กดทดสอบจุดแจ้งเหตุทีละจุด ผ่านเมื่อเสียงดังทั่วชั้นและแผงควบคุมแสดงตำแหน่งถูกต้อง"}'>ทดสอบสัญญาณแจ้งเหตุเพลิงไหม้ ชั้น 3</button>
+                <span class="t5-item__meta"><span class="t5-chip">ยังไม่ตรวจ</span><span>ต้องแจ้งผู้ใช้อาคารล่วงหน้า</span></span>
+              </div>
+            </li>
+          </ul>
+          <p class="t5-empty" data-t5-empty="t5-items" hidden>ไม่มีรายการที่ตรงกับตัวกรอง</p>
+          <div class="t5-workbar" data-t5-bulk="t5-items" data-t5-bulk-keep>
+            <span class="t5-workbar__count">เลือก <b data-t5-bulk-count>0</b> รายการ</span>
+            <button type="button" class="t5-btn t5-btn--ghost t5-btn--sm" data-t5-need-check data-t5-demo="มอบหมายช่างให้รายการที่เลือก (ตัวอย่าง)">มอบหมายช่าง</button>
+            <button type="button" class="t5-btn t5-btn--sm" data-t5-need-check data-t5-demo="ส่งรายการที่เลือกให้หัวหน้างานตรวจ (ตัวอย่าง)">ส่งให้หัวหน้างานตรวจ</button>
+          </div>
+        </section>
+
+        <section class="t5-card t5-detail" data-t5-detail="chk" aria-labelledby="t5-detail-title">
+          <div class="t5-detail__top">
+            <span class="t5-detail__code" data-t5-slot="code">AC-IN-02</span>
+            <span class="t5-tag t5-tag--indigo">ตามรอบ</span>
+            <span class="t5-tag t5-tag--green">ต้องตรวจ (แผน 12 พ.ค. 2568)</span>
+            <span class="t5-detail__sheet">แผ่นงาน AC-IN</span>
+          </div>
+          <h2 class="t5-detail__title" id="t5-detail-title" data-t5-slot="title">ทำความสะอาดแผ่นกรองอากาศ</h2>
+          <div class="t5-q">
+            <span class="t5-q__label">วิธีตรวจและเกณฑ์ผ่าน</span>
+            <p data-t5-slot="q">ถอดแผ่นกรองทุกแผ่นออกล้างด้วยน้ำสะอาด ผึ่งให้แห้งก่อนใส่คืน ผ่านเมื่อแผ่นกรองไม่มีฝุ่นจับและไม่ฉีกขาด</p>
+            <small>อ้างอิงคู่มือผู้ผลิตของเครื่องแต่ละรุ่น · ฉบับเต็มอยู่ในห้องเอกสารศูนย์ซ่อม</small>
+          </div>
+          <div class="t5-alert t5-alert--warn"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-lock"></use></svg><span>รายการนี้ส่งให้หัวหน้างานแล้ว — แก้ไขไม่ได้จนกว่าหัวหน้างานจะส่งกลับ หรือขอเปิดแก้ไขพร้อมระบุเหตุผล <a href="#" data-t5-demo="ส่งคำขอเปิดแก้ไขแล้ว (ตัวอย่าง)">ขอเปิดแก้ไข</a></span></div>
+
+          <form class="t5-form" novalidate data-t5-validate data-t5-ok="บันทึกผลตรวจแล้ว (ตัวอย่าง)" data-t5-autosave="t5-save-status">
+            <fieldset class="t5-field t5-qsec">
+              <legend class="t5-qsec__title">1) ผลการตรวจ<span class="t5-req" aria-hidden="true">*</span></legend>
+              <div class="t5-choices">
+                <label class="t5-choice"><input type="radio" name="result" value="none" required><span>ยังไม่ได้ตรวจ</span></label>
+                <label class="t5-choice"><input type="radio" name="result" value="pass"><span>ทำแล้ว ผ่าน</span></label>
+                <label class="t5-choice"><input type="radio" name="result" value="partial" checked><span>ทำแล้วบางส่วน</span></label>
+                <label class="t5-choice"><input type="radio" name="result" value="issue"><span>พบปัญหา ต้องซ่อมต่อ</span></label>
+                <label class="t5-choice"><input type="radio" name="result" value="notdone"><span>ยังไม่ได้ทำ</span></label>
+                <label class="t5-choice"><input type="radio" name="result" value="na"><span>ขอข้ามรายการ (รออนุมัติ)</span></label>
+              </div>
+            </fieldset>
+
+            <div class="t5-qsec">
+              <h3 class="t5-qsec__title">2) รายการตรวจย่อย</h3>
+              <ul class="t5-subchecks">
+                <li class="t5-subcheck"><span id="sc1">ถอดแผ่นกรองออกล้างครบทุกแผ่น</span><div class="t5-seg" role="radiogroup" aria-labelledby="sc1"><label><input type="radio" name="sc1" value="yes" checked><span>ใช่</span></label><label><input type="radio" name="sc1" value="part"><span>บางส่วน</span></label><label><input type="radio" name="sc1" value="no"><span>ไม่</span></label></div></li>
+                <li class="t5-subcheck"><span id="sc2">แผ่นกรองไม่ฉีกขาด ไม่ต้องเปลี่ยนใหม่</span><div class="t5-seg" role="radiogroup" aria-labelledby="sc2"><label><input type="radio" name="sc2" value="yes" checked><span>ใช่</span></label><label><input type="radio" name="sc2" value="part"><span>บางส่วน</span></label><label><input type="radio" name="sc2" value="no"><span>ไม่</span></label></div></li>
+                <li class="t5-subcheck"><span id="sc3">เช็ดหน้ากากและครีบกระจายลมแล้ว</span><div class="t5-seg" role="radiogroup" aria-labelledby="sc3"><label><input type="radio" name="sc3" value="yes"><span>ใช่</span></label><label><input type="radio" name="sc3" value="part"><span>บางส่วน</span></label><label><input type="radio" name="sc3" value="no" checked><span>ไม่</span></label></div></li>
+                <li class="t5-subcheck"><span id="sc4">แจ้งผู้ใช้ห้องเรื่องรอบล้างครั้งถัดไป</span><div class="t5-seg" role="radiogroup" aria-labelledby="sc4"><label><input type="radio" name="sc4" value="yes"><span>ใช่</span></label><label><input type="radio" name="sc4" value="part" checked><span>บางส่วน</span></label><label><input type="radio" name="sc4" value="no"><span>ไม่</span></label></div></li>
+              </ul>
+            </div>
+
+            <div class="t5-form-grid">
+              <div class="t5-field">
+                <label class="t5-qsec__title" for="f-done">3) สิ่งที่ทำจริง</label>
+                <textarea class="t5-textarea" id="f-done" name="done">ล้างแผ่นกรองครบ 4 เครื่องในห้อง 301 และ 305 แต่หน้ากากเครื่องที่ 2 ยังไม่ได้เช็ด เพราะมีประชุมอยู่</textarea>
+              </div>
+              <div class="t5-field">
+                <label class="t5-qsec__title" for="f-why">4) เหตุผล / ข้อจำกัด</label>
+                <textarea class="t5-textarea" id="f-why" name="why">ห้องว่างอีกครั้ง 20 พ.ค. จะกลับไปทำส่วนที่เหลือ</textarea>
+              </div>
+            </div>
+
+            <div class="t5-field">
+              <span class="t5-qsec__title" id="f-pic-l">5) รูปก่อนและหลังทำ</span>
+              <label class="t5-upload" style="padding:14px">
+                <span class="t5-upload__ic" aria-hidden="true"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-image"></use></svg></span>
+                <span><b>เพิ่มรูป</b><small>มีแล้ว 1 รูป · แนะนำอย่างน้อย 2 รูป (ก่อน / หลัง)</small></span>
+                <input type="file" accept="image/*" multiple data-t5-files aria-labelledby="f-pic-l">
+              </label>
+              <ul class="t5-files"><li class="t5-file"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-clip"></use></svg><span>หลังล้าง-ห้อง301.jpg</span><small>820 KB</small></li></ul>
+            </div>
+
+            <div class="t5-row t5-row--end">
+              <button type="button" class="t5-btn t5-btn--ghost t5-btn--sm" data-t5-demo="บันทึกฉบับร่างแล้ว (ตัวอย่าง)"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-save"></use></svg>บันทึกฉบับร่าง</button>
+              <button type="submit" class="t5-btn t5-btn--sm">บันทึกและไปรายการถัดไป <svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-arrow-right"></use></svg></button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="t5-foot">
+      <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+      <span>ติดปัญหาการใช้งาน โทร 1150</span>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

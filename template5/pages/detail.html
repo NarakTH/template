@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SR-202505-0098 | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 5 : detail.html  (รายละเอียดใบแจ้งซ่อม SR-202505-0098)
+
+  Pattern
+    summary card: code + status + urgency, title, meta, .t5-steps (is-done / is-now), actions
+    .t5-grid--aside
+      main : details (.t5-quote, .t5-dl, .t5-photos) · history (.t5-timeline) ·
+             note form (data-t5-validate data-t5-reset data-t5-ok)
+      aside: people (.t5-person) · SLA and cost (.t5-kv, .t5-meter) · asset
+    <dialog class="t5-dialog" id="t5-close-job"> opened by data-t5-open, closed by data-t5-close
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t5-ui.css">
+<script src="../assets/t5-ui.js"></script>
+</head>
+<body class="t5-body">
+<a class="t5-skip" href="#t5-main">ข้ามไปยังเนื้อหา</a>
+
+<div class="t5-app">
+  <!-- ===== SIDEBAR (shared layout) =====
+       aria-current="page" goes on the item of this page; inside a sub-menu (.t5-nav-sub)
+       t5-ui.js opens that sub-menu by itself. -->
+  <aside class="t5-side" id="t5-side" aria-label="เมนูหลัก">
+    <a class="t5-brand" href="dashboard.html">
+      <span class="t5-brand__mark" aria-hidden="true"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-wrench"></use></svg></span>
+      <span class="t5-brand__text"><b>SMMS แจ้งซ่อม</b><small>ระบบบริหารงานซ่อมบำรุง</small></span>
+    </a>
+    <nav class="t5-nav" aria-label="เมนูหลัก">
+      <p class="t5-nav__label">A · งานแจ้งซ่อม</p>
+      <a class="t5-nav__item" href="dashboard.html"><svg class="t5-ic t5-ic--orange" aria-hidden="true"><use href="#t5-i-grid"></use></svg><span class="t5-nav__text">แดชบอร์ดภาพรวม</span></a>
+      <a class="t5-nav__item" href="form.html"><svg class="t5-ic t5-ic--blue" aria-hidden="true"><use href="#t5-i-plus"></use></svg><span class="t5-nav__text">แจ้งซ่อมใหม่</span></a>
+      <a class="t5-nav__item" href="list.html" aria-current="page"><svg class="t5-ic t5-ic--amber" aria-hidden="true"><use href="#t5-i-list"></use></svg><span class="t5-nav__text">รายการแจ้งซ่อม</span><span class="t5-nav__badge" aria-label="เกินกำหนด 9 รายการ">9</span></a>
+      <a class="t5-nav__item" href="#" data-t5-demo="หน้างานของฉัน (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--green" aria-hidden="true"><use href="#t5-i-task"></use></svg><span class="t5-nav__text">งานของฉัน</span></a>
+      <a class="t5-nav__item" href="#" data-t5-demo="หน้าปฏิทินงาน (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--violet" aria-hidden="true"><use href="#t5-i-cal"></use></svg><span class="t5-nav__text">ปฏิทินงาน</span></a>
+      <p class="t5-nav__label">B · ครุภัณฑ์และ PM</p>
+      <div class="t5-nav__group">
+        <button type="button" class="t5-nav__item" data-t5-sub aria-expanded="false" aria-controls="t5-sub-asset"><svg class="t5-ic t5-ic--slate" aria-hidden="true"><use href="#t5-i-box"></use></svg><span class="t5-nav__text">ครุภัณฑ์</span><svg class="t5-ic t5-nav__chev" aria-hidden="true"><use href="#t5-i-chev-down"></use></svg></button>
+        <div class="t5-nav-sub" id="t5-sub-asset" hidden>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าทะเบียนครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">ทะเบียนครุภัณฑ์</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าโอนย้ายครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">โอนย้ายครุภัณฑ์</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าครุภัณฑ์รอจำหน่าย (ยังไม่รวมในตัวอย่าง)">ครุภัณฑ์รอจำหน่าย</a>
+        </div>
+      </div>
+      <a class="t5-nav__item" href="#" data-t5-demo="หน้าแผนบำรุงรักษา (PM) (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--pink" aria-hidden="true"><use href="#t5-i-clock"></use></svg><span class="t5-nav__text">แผนบำรุงรักษา (PM)</span><span class="t5-nav__badge t5-nav__badge--soft" aria-label="ครบกำหนด 5 รายการ">5</span></a>
+      <a class="t5-nav__item" href="checklist.html"><svg class="t5-ic t5-ic--green" aria-hidden="true"><use href="#t5-i-shield"></use></svg><span class="t5-nav__text">ตรวจเช็กตามแบบฟอร์ม</span></a>
+      <p class="t5-nav__label">C · รายงานและผู้ดูแล</p>
+      <div class="t5-nav__group">
+        <button type="button" class="t5-nav__item" data-t5-sub aria-expanded="false" aria-controls="t5-sub-report"><svg class="t5-ic t5-ic--blue" aria-hidden="true"><use href="#t5-i-chart"></use></svg><span class="t5-nav__text">รายงาน</span><svg class="t5-ic t5-nav__chev" aria-hidden="true"><use href="#t5-i-chev-down"></use></svg></button>
+        <div class="t5-nav-sub" id="t5-sub-report" hidden>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าสรุปประจำเดือน (ยังไม่รวมในตัวอย่าง)">สรุปประจำเดือน</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าแยกตามหน่วยงาน (ยังไม่รวมในตัวอย่าง)">แยกตามหน่วยงาน</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าแยกตามประเภทครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">แยกตามประเภทครุภัณฑ์</a>
+        </div>
+      </div>
+      <a class="t5-nav__item" href="#" data-t5-demo="หน้าผู้ใช้และสิทธิ์ (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--violet" aria-hidden="true"><use href="#t5-i-users"></use></svg><span class="t5-nav__text">ผู้ใช้และสิทธิ์</span></a>
+      <div class="t5-nav__group">
+        <button type="button" class="t5-nav__item" data-t5-sub aria-expanded="false" aria-controls="t5-sub-settings"><svg class="t5-ic t5-ic--slate" aria-hidden="true"><use href="#t5-i-gear"></use></svg><span class="t5-nav__text">ตั้งค่า</span><svg class="t5-ic t5-nav__chev" aria-hidden="true"><use href="#t5-i-chev-down"></use></svg></button>
+        <div class="t5-nav-sub" id="t5-sub-settings" hidden>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าหน่วยงานและอาคาร (ยังไม่รวมในตัวอย่าง)">หน่วยงานและอาคาร</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าประเภทครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">ประเภทครุภัณฑ์</a>
+          <a class="t5-nav-sub__item" href="#" data-t5-demo="หน้าระยะเวลาตาม SLA (ยังไม่รวมในตัวอย่าง)">ระยะเวลาตาม SLA</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="t5-pop-wrap">
+      <button type="button" class="t5-side__user" data-t5-pop="t5-user-pop" aria-expanded="false" aria-controls="t5-user-pop">
+        <svg class="t5-ic" aria-hidden="true"><use href="#t5-i-user"></use></svg>
+        <span><small>หัวหน้างานซ่อมบำรุง</small><b>สมชาย ใจดี · ศูนย์ซ่อมบำรุง</b></span>
+        <svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-chev-up"></use></svg>
+      </button>
+      <div class="t5-pop t5-side__pop" id="t5-user-pop" hidden>
+        <ul class="t5-pop__list">
+          <li><a class="t5-pop__item" href="#" data-t5-demo="หน้าโปรไฟล์ (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-user"></use></svg>โปรไฟล์ของฉัน</a></li>
+          <li><a class="t5-pop__item" href="#" data-t5-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-help"></use></svg>คู่มือการใช้งาน</a></li>
+          <li class="t5-pop__sep" role="separator"></li>
+          <li><a class="t5-pop__item t5-pop__item--danger" href="login.html"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-logout"></use></svg>ออกจากระบบ</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+  <div class="t5-scrim" data-t5-scrim hidden></div>
+
+  <div class="t5-main">
+    <!-- ===== HEADER (shared layout; breadcrumb + page title live here) ===== -->
+    <header class="t5-top">
+      <button type="button" class="t5-icon-btn" data-t5-menu aria-controls="t5-side" aria-expanded="true" aria-label="ย่อเมนูด้านซ้ายเหลือแต่ไอคอน"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-menu"></use></svg></button>
+      <div class="t5-top__title">
+        <nav aria-label="เส้นทาง"><ol class="t5-crumbs"><li><a href="dashboard.html">งานแจ้งซ่อม</a></li><li><a href="list.html">รายการแจ้งซ่อม</a></li><li><span aria-current="page">SR-202505-0098</span></li></ol></nav>
+        <h1 class="t5-title">รายละเอียดใบแจ้งซ่อม</h1>
+      </div>
+      <div class="t5-top__actions">
+        <a class="t5-btn t5-btn--outline" href="list.html"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-arrow-left"></use></svg>กลับไปรายการ</a>
+        <button type="button" class="t5-icon-btn" data-t5-fullscreen aria-label="แสดงเต็มจอ"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-maximize"></use></svg></button>
+        <button type="button" class="t5-icon-btn" data-t5-theme-toggle aria-label="เปลี่ยนโหมดสี"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-moon"></use></svg></button>
+        <div class="t5-pop-wrap">
+          <button type="button" class="t5-icon-btn" data-t5-pop="t5-notif" aria-expanded="false" aria-controls="t5-notif" aria-label="การแจ้งเตือน ยังไม่อ่าน 3 รายการ"><svg class="t5-ic t5-ic--orange" aria-hidden="true"><use href="#t5-i-bell"></use></svg><span class="t5-icon-btn__dot" aria-hidden="true"></span></button>
+          <div class="t5-pop" id="t5-notif" hidden>
+            <div class="t5-pop__head">การแจ้งเตือน <span class="t5-count-pill">3 ใหม่</span></div>
+            <ul class="t5-pop__list">
+              <li><a class="t5-pop__item" href="list.html"><span class="t5-pop__dot" aria-hidden="true"></span><span>มีงานเกินกำหนด 9 รายการ<small>15/05/2568 09:00 น.</small></span></a></li>
+              <li><a class="t5-pop__item" href="detail.html"><span class="t5-pop__dot" aria-hidden="true"></span><span>SR-202505-0098 ขออนุมัติซื้ออะไหล่<small>15/05/2568 08:42 น.</small></span></a></li>
+              <li><a class="t5-pop__item" href="list.html"><span class="t5-pop__dot" aria-hidden="true"></span><span>ใบแจ้งซ่อมใหม่ 4 รายการ รอมอบหมายช่าง<small>14/05/2568 16:30 น.</small></span></a></li>
+            </ul>
+            <a class="t5-pop__foot t5-link" href="#" data-t5-demo="หน้าการแจ้งเตือนทั้งหมด (ยังไม่รวมในตัวอย่าง)">ดูการแจ้งเตือนทั้งหมด</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="t5-content" id="t5-main" tabindex="-1">
+      <article class="t5-card" aria-labelledby="t5-job-title">
+        <div class="t5-row">
+          <span class="t5-detail__code">SR-202505-0098</span>
+          <span class="t5-status t5-status--progress">กำลังดำเนินการ · รออะไหล่</span>
+          <span class="t5-tag t5-tag--orange">ด่วน</span>
+          <span class="t5-tag t5-tag--red">เกินกำหนด 2 วัน</span>
+          <span class="t5-sp"></span>
+          <span class="t5-muted" style="font-size:12.5px">แจ้งเมื่อ 10 พ.ค. 2568 09:12 น.</span>
+        </div>
+        <h2 class="t5-detail__title" id="t5-job-title" style="margin:10px 0 4px">เครื่องปรับอากาศ ชั้น 3 ไม่เย็น</h2>
+        <p class="t5-card__sub" style="margin:0 0 22px">อาคาร A ชั้น 3 ห้อง 301 · สำนักงานกลาง · ครุภัณฑ์ 4120-002-0031</p>
+        <ol class="t5-steps" aria-label="ความคืบหน้างาน">
+          <li class="is-done">แจ้งซ่อม<small>10 พ.ค. 09:12</small></li>
+          <li class="is-done">มอบหมายช่าง<small>10 พ.ค. 10:30</small></li>
+          <li class="is-now" aria-current="step">กำลังซ่อม<small>รออะไหล่ 16 พ.ค.</small></li>
+          <li>ผู้แจ้งตรวจรับ<small>—</small></li>
+          <li>ปิดงาน<small>—</small></li>
+        </ol>
+        <div class="t5-row t5-row--end" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--t5-line)">
+          <a class="t5-btn t5-btn--ghost t5-btn--sm" href="form.html"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-edit"></use></svg>แก้ไข</a>
+          <a class="t5-btn t5-btn--ghost t5-btn--sm" href="print.html"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-printer"></use></svg>พิมพ์ใบแจ้งซ่อม</a>
+          <button type="button" class="t5-btn t5-btn--ghost t5-btn--sm" data-t5-demo="มอบหมายช่างคนอื่น (ตัวอย่าง)"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-users"></use></svg>เปลี่ยนช่าง</button>
+          <button type="button" class="t5-btn t5-btn--sm" data-t5-open="t5-close-job"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-check"></use></svg>ปิดงาน</button>
+        </div>
+      </article>
+
+      <div class="t5-grid t5-grid--aside">
+        <div class="t5-stack">
+          <article class="t5-card" aria-labelledby="t5-d1">
+            <div class="t5-card__head"><h2 class="t5-card__title" id="t5-d1">รายละเอียดที่แจ้ง</h2><span class="t5-card__meta">โดย สุภาวดี สิทธิ์</span></div>
+            <p class="t5-quote">เปิดเครื่องแล้วมีแต่ลมออก ไม่เย็นตั้งแต่เช้า ได้ยินเสียงดังจากคอยล์ร้อนด้านนอกอาคาร ห้องนี้ใช้ประชุมทุกบ่าย</p>
+            <dl class="t5-dl" style="margin-top:18px">
+              <div><dt>ประเภท</dt><dd>เครื่องปรับอากาศ 24,000 BTU</dd></div>
+              <div><dt>ตอนนี้ยังใช้งานได้</dt><dd>ใช้งานไม่ได้เลย</dd></div>
+              <div><dt>วันที่สะดวกให้ช่างเข้า</dt><dd>11 พ.ค. 2568 · ช่วงเช้า</dd></div>
+              <div><dt>เบอร์โทรภายใน</dt><dd class="t5-num">2301</dd></div>
+            </dl>
+            <div class="t5-photos" style="margin-top:18px" aria-label="รูปที่แนบ 3 รูป">
+              <div class="t5-photo"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-image"></use></svg>หน้ากากแอร์</div>
+              <div class="t5-photo"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-image"></use></svg>คอยล์ร้อน</div>
+              <div class="t5-photo"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-image"></use></svg>ป้ายรุ่น</div>
+            </div>
+          </article>
+
+          <article class="t5-card" aria-labelledby="t5-d2">
+            <div class="t5-card__head"><h2 class="t5-card__title" id="t5-d2">ประวัติการดำเนินงาน</h2><span class="t5-card__meta">ล่าสุดอยู่บน</span></div>
+            <ol class="t5-timeline">
+              <li style="--c:var(--t5-c-orange)"><b>สั่งคอมเพรสเซอร์แล้ว</b><p>ร้านแจ้งว่าส่งได้ 16/05/2568 · ใบเสนอราคา ฿18,500 รออนุมัติ</p><time>15 พ.ค. 2568 08:42 น. · วีระ ช่างดี</time></li>
+              <li style="--c:var(--t5-c-blue)"><b>ตรวจหน้างาน</b><p>คอมเพรสเซอร์ไม่ทำงาน ต้องเปลี่ยนใหม่ ระหว่างนี้ย้ายประชุมไปห้อง 305</p><time>11 พ.ค. 2568 13:20 น. · วีระ ช่างดี</time></li>
+              <li style="--c:var(--t5-c-violet)"><b>มอบหมายงาน</b><p>ให้ วีระ ช่างดี (ทีมเครื่องปรับอากาศ)</p><time>10 พ.ค. 2568 10:30 น. · สมชาย ใจดี</time></li>
+              <li style="--c:var(--t5-c-slate)"><b>แจ้งซ่อมผ่านระบบ</b><p>แนบรูป 3 รูป</p><time>10 พ.ค. 2568 09:12 น. · สุภาวดี สิทธิ์</time></li>
+            </ol>
+          </article>
+
+          <article class="t5-card" aria-labelledby="t5-d3">
+            <div class="t5-card__head"><h2 class="t5-card__title" id="t5-d3">เพิ่มบันทึก</h2><span class="t5-card__meta">ผู้แจ้งและช่างเห็นบันทึกนี้</span></div>
+            <form class="t5-form" novalidate data-t5-validate data-t5-reset data-t5-ok="บันทึกแล้ว (ตัวอย่าง)">
+              <div class="t5-field">
+                <div class="t5-field__row"><label class="t5-label" for="f-note">ข้อความ<span class="t5-req" aria-hidden="true">*</span></label><span class="t5-field__count" aria-hidden="true">0/300</span></div>
+                <textarea class="t5-textarea" id="f-note" name="note" required maxlength="300" data-t5-counter placeholder="เช่น โทรแจ้งผู้แจ้งแล้วว่าอะไหล่มาวันที่ 16"></textarea>
+              </div>
+              <div class="t5-row">
+                <label class="t5-check"><input type="checkbox" name="notify" checked>แจ้งเตือนผู้แจ้งทางอีเมล</label>
+                <span class="t5-sp"></span>
+                <button type="submit" class="t5-btn t5-btn--sm"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-send"></use></svg>บันทึก</button>
+              </div>
+            </form>
+          </article>
+        </div>
+
+        <aside class="t5-stack" aria-label="ข้อมูลประกอบ">
+          <article class="t5-card">
+            <div class="t5-card__head"><h2 class="t5-card__title">ผู้เกี่ยวข้อง</h2></div>
+            <div class="t5-stack" style="gap:14px">
+              <div class="t5-person"><span class="t5-avatar" aria-hidden="true">ส</span><span><b>สุภาวดี สิทธิ์</b><small>ผู้แจ้ง · สำนักงานกลาง</small></span><a class="t5-icon-btn" href="#" data-t5-demo="โทร 2301 (ตัวอย่าง)" aria-label="โทรหา สุภาวดี สิทธิ์"><svg class="t5-ic t5-ic--green" aria-hidden="true"><use href="#t5-i-phone"></use></svg></a></div>
+              <div class="t5-person"><span class="t5-avatar t5-avatar--blue" aria-hidden="true">ว</span><span><b>วีระ ช่างดี</b><small>ช่างผู้รับผิดชอบ · ทีมเครื่องปรับอากาศ</small></span><a class="t5-icon-btn" href="#" data-t5-demo="โทร 1152 (ตัวอย่าง)" aria-label="โทรหา วีระ ช่างดี"><svg class="t5-ic t5-ic--green" aria-hidden="true"><use href="#t5-i-phone"></use></svg></a></div>
+              <div class="t5-person"><span class="t5-avatar t5-avatar--green" aria-hidden="true">ส</span><span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span><a class="t5-icon-btn" href="#" data-t5-demo="ส่งข้อความ (ตัวอย่าง)" aria-label="ส่งข้อความหา สมชาย ใจดี"><svg class="t5-ic t5-ic--blue" aria-hidden="true"><use href="#t5-i-message"></use></svg></a></div>
+            </div>
+          </article>
+          <article class="t5-card">
+            <div class="t5-card__head"><h2 class="t5-card__title">SLA และค่าใช้จ่าย</h2></div>
+            <div class="t5-progress__top"><span>เวลาที่ใช้ไปจาก SLA (3 วันทำการ)</span><b style="color:var(--t5-ink-red)">167%</b></div>
+            <div class="t5-bar" style="--v:100%;--c:var(--t5-c-red)"><span></span></div>
+            <div style="margin-top:12px">
+              <div class="t5-kv"><span>กำหนดเสร็จ</span><b>13 พ.ค. 2568</b></div>
+              <div class="t5-kv"><span>ค่าอะไหล่ (ประเมิน)</span><b class="t5-num">฿18,500</b></div>
+              <div class="t5-kv"><span>สถานะอนุมัติ</span><b><span class="t5-status t5-status--pending">รอหัวหน้างาน</span></b></div>
+            </div>
+          </article>
+          <article class="t5-card">
+            <div class="t5-card__head"><h2 class="t5-card__title">ครุภัณฑ์</h2><span class="t5-count-pill">ซ่อมซ้ำ 2 ครั้ง</span></div>
+            <div class="t5-kv"><span>เลขครุภัณฑ์</span><b class="t5-num">4120-002-0031</b></div>
+            <div class="t5-kv"><span>ยี่ห้อ / รุ่น</span><b>ตัวอย่าง FTKM24</b></div>
+            <div class="t5-kv"><span>ซื้อเมื่อ</span><b>มี.ค. 2563</b></div>
+            <div class="t5-kv"><span>ประกัน</span><b>หมดแล้ว (03/2566)</b></div>
+          </article>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="t5-foot">
+      <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+      <span>ติดปัญหาการใช้งาน โทร 1150</span>
+    </footer>
+  </div>
+</div>
+
+<dialog class="t5-dialog" id="t5-close-job" aria-labelledby="t5-close-title">
+  <form novalidate data-t5-validate data-t5-ok="ปิดงานแล้ว รอผู้แจ้งตรวจรับ (ตัวอย่าง)">
+    <div class="t5-dialog__head">
+      <span class="t5-dialog__ic" aria-hidden="true"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-check-circle"></use></svg></span>
+      <div><h2 class="t5-dialog__title" id="t5-close-title">ปิดงาน SR-202505-0098</h2><p>ผู้แจ้งจะได้รับแจ้งให้ตรวจรับและให้คะแนน</p></div>
+    </div>
+    <div class="t5-dialog__body">
+      <div class="t5-alert t5-alert--danger" data-t5-summary hidden></div>
+      <fieldset class="t5-field">
+        <legend class="t5-label">ผลการซ่อม<span class="t5-req" aria-hidden="true">*</span></legend>
+        <div class="t5-choices">
+          <label class="t5-choice"><input type="radio" name="result" value="fixed" id="f-result" required><span>ซ่อมเสร็จ ใช้งานได้</span></label>
+          <label class="t5-choice"><input type="radio" name="result" value="parts"><span>เปลี่ยนอะไหล่แล้ว</span></label>
+          <label class="t5-choice"><input type="radio" name="result" value="vendor"><span>ส่งซ่อมภายนอก</span></label>
+          <label class="t5-choice"><input type="radio" name="result" value="dispose"><span>ซ่อมไม่ได้ ส่งจำหน่าย</span></label>
+        </div>
+      </fieldset>
+      <div class="t5-field">
+        <label class="t5-label" for="f-close-note">สรุปสิ่งที่ทำ<span class="t5-opt">(ผู้แจ้งเห็นข้อความนี้)</span></label>
+        <textarea class="t5-textarea" id="f-close-note" name="summary" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="t5-dialog__foot">
+      <button type="button" class="t5-btn t5-btn--ghost" data-t5-close>ยกเลิก</button>
+      <button type="submit" class="t5-btn"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-check"></use></svg>ยืนยันปิดงาน</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

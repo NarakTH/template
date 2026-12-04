@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เข้าสู่ระบบ | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 5 : login.html  (เข้าสู่ระบบ, no sidebar)
+
+  Pattern: main.t5-auth = 2 columns. The orange intro panel (.t5-auth__intro) is first in
+  the HTML; the form column (.t5-auth__side) moves above it on phones (CSS order).
+  Validation: data-t5-validate; data-t5-next="dashboard.html" opens the dashboard when
+  both fields are filled (prototype only: no real sign-in).
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t5-ui.css">
+<script src="../assets/t5-ui.js"></script>
+</head>
+<body class="t5-body">
+<main class="t5-auth" id="t5-main">
+  <section class="t5-auth__intro" aria-label="เกี่ยวกับระบบ">
+    <a class="t5-brand" href="dashboard.html">
+      <span class="t5-brand__mark" aria-hidden="true"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-wrench"></use></svg></span>
+      <span class="t5-brand__text"><b>SMMS แจ้งซ่อม</b><small>ระบบบริหารงานซ่อมบำรุง</small></span>
+    </a>
+    <div class="t5-auth__body">
+      <span class="t5-auth__eyebrow"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-shield"></use></svg>ระบบภายในสำหรับเจ้าหน้าที่</span>
+      <p class="t5-auth__title">แจ้งซ่อมครั้งเดียว<br>ติดตามได้ทุกขั้นตอน</p>
+      <p class="t5-auth__lead">แจ้งปัญหาครุภัณฑ์ ดูว่าช่างคนไหนรับงาน ตรวจเช็กตามรอบ PM และรู้ทันทีเมื่อซ่อมเสร็จ ใช้ได้ทั้งคอมพิวเตอร์และมือถือ</p>
+      <ul class="t5-auth__list">
+        <li><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-check"></use></svg>แจ้งซ่อมพร้อมรูปได้ในไม่ถึง 1 นาที</li>
+        <li><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-check"></use></svg>เห็นสถานะงานและเวลาตาม SLA แบบเรียลไทม์</li>
+        <li><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-check"></use></svg>ช่างกรอกผลตรวจ PM ได้จากหน้างาน</li>
+      </ul>
+    </div>
+    <div class="t5-auth__stats" role="group" aria-label="ผลงานเดือนนี้">
+      <div><b>128</b><span>ใบแจ้งเดือนนี้</span></div>
+      <div><b>1.8 วัน</b><span>เวลาซ่อมเฉลี่ย</span></div>
+      <div><b>75%</b><span>ปิดงานแล้ว</span></div>
+    </div>
+  </section>
+
+  <section class="t5-auth__side" aria-labelledby="t5-login-title">
+    <div class="t5-auth__top">
+      <span class="t5-muted" style="font-size:13px">ยังไม่มีบัญชี? <a class="t5-link" href="#" data-t5-demo="ติดต่อผู้ดูแลระบบ โทร 1150 (ตัวอย่าง)">ขอสิทธิ์ใช้งาน</a></span>
+      <button type="button" class="t5-icon-btn" data-t5-theme-toggle aria-label="เปลี่ยนโหมดสี"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-moon"></use></svg></button>
+    </div>
+    <div class="t5-auth__card">
+      <h1 id="t5-login-title">เข้าสู่ระบบ</h1>
+      <p class="t5-hint">ใช้ชื่อผู้ใช้และรหัสผ่านเดียวกับอีเมลองค์กร</p>
+      <form class="t5-form" novalidate data-t5-validate data-t5-ok="เข้าสู่ระบบสำเร็จ (ตัวอย่าง)" data-t5-next="dashboard.html">
+        <div class="t5-alert t5-alert--danger" data-t5-summary hidden></div>
+        <div class="t5-field">
+          <label class="t5-label" for="f-user">ชื่อผู้ใช้</label>
+          <input class="t5-input" id="f-user" name="username" autocomplete="username" required placeholder="เช่น somchai.j">
+        </div>
+        <div class="t5-field">
+          <div class="t5-field__row"><label class="t5-label" for="f-pass">รหัสผ่าน</label><a class="t5-link" href="#" data-t5-demo="หน้าตั้งรหัสผ่านใหม่ (ยังไม่รวมในตัวอย่าง)">ลืมรหัสผ่าน?</a></div>
+          <div class="t5-pass">
+            <input class="t5-input" id="f-pass" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="t5-pass__btn" data-t5-reveal="f-pass" aria-pressed="false" aria-label="แสดงรหัสผ่าน"><svg class="t5-ic" aria-hidden="true"><use href="#t5-i-eye"></use></svg></button>
+          </div>
+        </div>
+        <label class="t5-check"><input type="checkbox" checked>จดจำการเข้าสู่ระบบในเครื่องนี้</label>
+        <button type="submit" class="t5-btn t5-btn--lg t5-btn--block">เข้าสู่ระบบ <svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-arrow-right"></use></svg></button>
+        <div class="t5-divider">หรือ</div>
+        <button type="button" class="t5-btn t5-btn--ghost t5-btn--lg t5-btn--block" data-t5-demo="เข้าสู่ระบบด้วยบัญชีองค์กร (SSO) — ตัวอย่าง"><svg class="t5-ic t5-ic--sm" aria-hidden="true"><use href="#t5-i-shield"></use></svg>เข้าสู่ระบบด้วยบัญชีองค์กร</button>
+      </form>
+    </div>
+    <p class="t5-auth__foot">ติดปัญหาการใช้งาน โทร 1150 · SMMS เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</p>
+  </section>
+</main>
+</body>
+</html>
