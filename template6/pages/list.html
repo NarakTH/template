@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายการแจ้งซ่อม | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 6 : list.html  (รายการแจ้งซ่อม)
+
+  Shell: same top bar as dashboard.html (aria-current on "รายการแจ้งซ่อม").
+  Page:  .t6-pagehead (crumbs · h1 · lead · actions · small illustration)
+         .t6-stats (status numbers; scrolls sideways on phones)
+         .t6-toolbar (.t6-search pill + .t6-seg status filter)
+         .t6-card > .t6-card__head (title + .t6-filterbar selects) · .t6-bulk · .t6-table-box > table.t6-table · .t6-pager
+  Filters: data-t6-search / data-t6-filters / data-t6-match all point at tbody#t6-list and
+           combine (AND) on each row's data-t6-kind ("status type dept").
+  Table:   the box is a size container: below ~1000px card width .t6-col-opt hides, below ~860px
+           .t6-col-opt2 hides, below ~700px each row turns into a card (labels from data-label,
+           so give every data cell a data-label).
+  Rows tick with data-t6-check; .t6-bulk[data-t6-bulk] appears while rows are ticked.
+  Demo only: data-t6-demo shows a toast; every number and name is SAMPLE data.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t6-ui.css">
+<script src="../assets/t6-ui.js"></script>
+</head>
+<body class="t6-body">
+<a class="t6-skip" href="#t6-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR (same on every page with the menu: dashboard, list, form, detail, starter)
+     aria-current="page" goes on the menu item of this page (child pages: their parent item). -->
+<header class="t6-top">
+  <div class="t6-top__in">
+    <a class="t6-brand" href="dashboard.html" aria-label="SMMS แจ้งซ่อม หน้าภาพรวม">
+      <span class="t6-brand__mark" aria-hidden="true"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-wrench"></use></svg></span>
+      <span class="t6-brand__text"><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t6-nav" id="t6-nav" aria-label="เมนูหลัก">
+      <a class="t6-nav__link" href="dashboard.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-grid"></use></svg>ภาพรวม</a>
+      <a class="t6-nav__link" href="list.html" aria-current="page"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-doc"></use></svg>รายการแจ้งซ่อม<span class="t6-nav__count" aria-label="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t6-nav__link" href="#" data-t6-demo="หน้าแผน PM (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-cal"></use></svg>แผน PM</a>
+      <a class="t6-nav__link" href="#" data-t6-demo="หน้าทะเบียนครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-box"></use></svg>ครุภัณฑ์</a>
+      <a class="t6-nav__link" href="starter.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-chart"></use></svg>รายงาน</a>
+    </nav>
+
+    <div class="t6-top__end">
+      <a class="t6-icon-btn t6-top__search" href="list.html" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหา"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-search"></use></svg></a>
+      <button type="button" class="t6-icon-btn" data-t6-theme-toggle aria-label="เปลี่ยนโหมดสี">
+        <svg class="t6-ic t6-theme-ic--moon" aria-hidden="true"><use href="#t6-i-moon"></use></svg>
+        <svg class="t6-ic t6-theme-ic--sun" aria-hidden="true"><use href="#t6-i-sun"></use></svg>
+      </button>
+
+      <div class="t6-pop-wrap">
+        <button type="button" class="t6-icon-btn" data-t6-pop="t6-noti" aria-expanded="false" aria-controls="t6-noti" aria-label="การแจ้งเตือน 3 รายการใหม่" title="การแจ้งเตือน">
+          <svg class="t6-ic" aria-hidden="true"><use href="#t6-i-bell"></use></svg><span class="t6-icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <div class="t6-pop" id="t6-noti" hidden>
+          <div class="t6-pop__head">การแจ้งเตือน <span class="t6-chip t6-chip--blue t6-chip--plain">ใหม่ 3</span></div>
+          <ul class="t6-pop__list">
+            <li><a class="t6-pop__item" href="detail.html"><span class="t6-dot t6-dot--amber" style="margin-top:8px"></span><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16 พ.ค. ให้ SR-202505-0098<small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t6-pop__item" href="list.html"><span class="t6-dot t6-dot--blue" style="margin-top:8px"></span><span>แจ้งซ่อมใหม่: Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="เปิด PM-2568-014 (ยังไม่รวมในตัวอย่าง)"><span class="t6-dot" style="margin-top:8px"></span><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t6-pop-wrap">
+        <button type="button" class="t6-user" data-t6-pop="t6-user-pop" aria-expanded="false" aria-controls="t6-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t6-avatar" aria-hidden="true">สช</span>
+          <span class="t6-user__text"><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t6-pop t6-pop--sm" id="t6-user-pop" hidden>
+          <div class="t6-pop__who"><span class="t6-avatar" aria-hidden="true">สช</span><span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง · ศูนย์ซ่อมบำรุง</small></span></div>
+          <div class="t6-pop__sep"></div>
+          <ul class="t6-pop__list">
+            <li><a class="t6-pop__item" href="#" data-t6-demo="หน้าข้อมูลของฉัน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+          </ul>
+          <div class="t6-pop__sep"></div>
+          <ul class="t6-pop__list">
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t6-pop__item" href="login.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t6-btn t6-btn--ink t6-top__cta" href="form.html" aria-label="แจ้งซ่อมใหม่"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t6-icon-btn t6-menu-btn" data-t6-menu aria-expanded="false" aria-controls="t6-nav" aria-label="เปิดเมนู"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t6-wrap t6-main" id="t6-main">
+
+  <!-- ===== PAGE HEAD ===== -->
+  <section class="t6-pagehead" aria-labelledby="t6-page-title">
+    <div>
+      <ol class="t6-crumbs" aria-label="ตำแหน่งของหน้านี้"><li><a href="dashboard.html">ภาพรวม</a></li><li><span aria-current="page">รายการแจ้งซ่อม</span></li></ol>
+      <h1 class="t6-h1" id="t6-page-title">รายการแจ้งซ่อม</h1>
+      <p class="t6-pagehead__lead">ใบแจ้งซ่อมเดือน พ.ค. 2568 ทั้งหมด <b class="t6-num">128 ใบ</b> ค้นหาด้วยเลขที่ใบแจ้ง เรื่อง สถานที่ หรือชื่อผู้แจ้ง แล้วกรองตามสถานะได้</p>
+      <div class="t6-pagehead__actions">
+        <a class="t6-btn t6-btn--ink" href="form.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg>แจ้งซ่อมใหม่</a>
+        <button type="button" class="t6-btn t6-btn--soft" data-t6-demo="ส่งออกไฟล์ Excel (ตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-download"></use></svg>ส่งออก Excel</button>
+      </div>
+    </div>
+    <div class="t6-pagehead__art" aria-hidden="true">
+      <span class="t6-orb" style="width:156px;aspect-ratio:1;left:56px;top:8px"></span>
+      <img class="t6-art" src="../assets/art/docs.svg" alt="" style="width:116px;left:52px;top:26px;--r:-6deg">
+      <img class="t6-art" src="../assets/art/magnifier.svg" alt="" style="width:96px;right:4px;top:62px;--r:8deg;--d:-3s">
+      <svg class="t6-spark" style="left:18px;top:34px"><use href="#t6-i-spark"></use></svg>
+      <span class="t6-bead t6-bead--blue" style="right:36px;top:22px"></span>
+      <span class="t6-bead t6-bead--sun" style="left:40px;bottom:14px;width:10px;height:10px"></span>
+    </div>
+  </section>
+
+  <!-- ===== STATUS NUMBERS ===== -->
+  <section class="t6-stats" aria-label="จำนวนใบแจ้งซ่อมเดือนนี้ แยกตามสถานะ">
+    <div class="t6-stat"><span class="t6-stat__label"><span class="t6-dot t6-dot--blue"></span>ทั้งหมด</span><b class="t6-stat__num">128</b><span class="t6-stat__sub">พ.ค. 2568</span></div>
+    <div class="t6-stat"><span class="t6-stat__label"><span class="t6-dot t6-dot--amber"></span>รอดำเนินการ</span><b class="t6-stat__num">18</b><span class="t6-stat__sub">รอมอบหมาย 4 ใบ</span></div>
+    <div class="t6-stat"><span class="t6-stat__label"><span class="t6-dot t6-dot--blue"></span>กำลังซ่อม</span><b class="t6-stat__num">8</b><span class="t6-stat__sub">รอตรวจรับ 3 ใบ</span></div>
+    <div class="t6-stat"><span class="t6-stat__label"><span class="t6-dot t6-dot--red"></span>เกินกำหนด</span><b class="t6-stat__num t6-stat__num--red">9</b><span class="t6-stat__sub">นานสุดเกิน 2 วัน</span></div>
+    <div class="t6-stat"><span class="t6-stat__label"><span class="t6-dot"></span>ปิดงานแล้ว</span><b class="t6-stat__num t6-stat__num--green">96</b><span class="t6-stat__sub">75% ของทั้งหมด</span></div>
+    <div class="t6-stat"><span class="t6-stat__label"><span class="t6-dot t6-dot--grey"></span>ยกเลิก</span><b class="t6-stat__num">6</b><span class="t6-stat__sub">ผู้แจ้งขอยกเลิก</span></div>
+  </section>
+
+  <!-- ===== SEARCH + STATUS FILTER ===== -->
+  <section class="t6-toolbar" aria-label="ค้นหาและกรองใบแจ้งซ่อม">
+    <label class="t6-search">
+      <svg class="t6-ic" aria-hidden="true"><use href="#t6-i-search"></use></svg>
+      <span class="t6-sr-only">ค้นหาใบแจ้งซ่อม</span>
+      <input type="search" id="t6-q" name="q" data-t6-search="t6-list" placeholder="ค้นหาเลขที่ใบแจ้ง เรื่อง สถานที่ หรือผู้แจ้ง" autocomplete="off">
+      <kbd class="t6-kbd">Ctrl K</kbd>
+    </label>
+    <div class="t6-seg" role="group" aria-label="กรองตามสถานะ" data-t6-filters="t6-list">
+      <button type="button" class="t6-seg__btn" data-t6-filter="all" aria-pressed="true">ทั้งหมด</button>
+      <button type="button" class="t6-seg__btn" data-t6-filter="wait" aria-pressed="false">รอดำเนินการ</button>
+      <button type="button" class="t6-seg__btn" data-t6-filter="doing" aria-pressed="false">กำลังซ่อม</button>
+      <button type="button" class="t6-seg__btn" data-t6-filter="late" aria-pressed="false">เกินกำหนด</button>
+      <button type="button" class="t6-seg__btn" data-t6-filter="done" aria-pressed="false">ปิดงานแล้ว</button>
+      <button type="button" class="t6-seg__btn" data-t6-filter="cancel" aria-pressed="false">ยกเลิก</button>
+    </div>
+  </section>
+
+  <!-- ===== TABLE ===== -->
+  <article class="t6-card" aria-labelledby="t6-list-title">
+    <div class="t6-card__head">
+      <div class="t6-card__title">
+        <h2 class="t6-h3" id="t6-list-title">ใบแจ้งซ่อม พ.ค. 2568</h2>
+        <span class="t6-count">(แสดง <span class="t6-num" data-t6-filter-count="t6-list">12</span> จาก 128 ใบ)</span>
+      </div>
+      <div class="t6-filterbar">
+        <label class="t6-sr-only" for="t6-f-type">ประเภทครุภัณฑ์</label>
+        <select class="t6-select t6-select--sm" id="t6-f-type" data-t6-match="t6-list">
+          <option value="">ทุกประเภท</option>
+          <option value="it">คอมพิวเตอร์ / Notebook</option>
+          <option value="ac">เครื่องปรับอากาศ</option>
+          <option value="print">เครื่องพิมพ์</option>
+          <option value="net">เครือข่าย</option>
+          <option value="elec">ระบบไฟฟ้า</option>
+          <option value="furn">เฟอร์นิเจอร์ / อาคาร</option>
+        </select>
+        <label class="t6-sr-only" for="t6-f-dept">หน่วยงานผู้แจ้ง</label>
+        <select class="t6-select t6-select--sm" id="t6-f-dept" data-t6-match="t6-list" data-t6-combo>
+          <option value="">ทุกหน่วยงาน</option>
+          <option value="dept-center">สำนักงานกลาง</option>
+          <option value="dept-it">ฝ่ายไอที</option>
+          <option value="dept-acc">ฝ่ายบัญชี</option>
+          <option value="dept-hr">ฝ่ายบุคคล</option>
+          <option value="dept-mkt">ฝ่ายการตลาด</option>
+        </select>
+        <button type="button" class="t6-btn t6-btn--ghost t6-btn--sm" data-t6-clear="t6-list"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-refresh"></use></svg>ล้างตัวกรอง</button>
+      </div>
+    </div>
+
+    <div class="t6-bulk" data-t6-bulk="t6-list" hidden>
+      <span>เลือก <b class="t6-num" data-t6-bulk-count>0</b> รายการ</span>
+      <span class="t6-sp"></span>
+      <button type="button" class="t6-btn t6-btn--ink t6-btn--sm" data-t6-demo="มอบหมายช่างให้รายการที่เลือก (ตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-users"></use></svg>มอบหมายช่าง</button>
+      <a class="t6-btn t6-btn--ghost t6-btn--sm" href="print.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-printer"></use></svg>พิมพ์</a>
+      <button type="button" class="t6-btn t6-btn--ghost t6-btn--sm" data-t6-bulk-clear="t6-list">ยกเลิกการเลือก</button>
+    </div>
+
+    <div class="t6-table-box">
+      <table class="t6-table">
+        <caption class="t6-sr-only">ใบแจ้งซ่อม เรียงจากใหม่ไปเก่า</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check-all="t6-list" aria-label="เลือกทุกแถวที่แสดง"></th>
+            <th scope="col">เรื่องที่แจ้ง / สถานที่</th>
+            <th scope="col" class="t6-col-opt2">ผู้แจ้ง</th>
+            <th scope="col" class="t6-col-opt">ความเร่งด่วน</th>
+            <th scope="col">กำหนดเสร็จ</th>
+            <th scope="col">สถานะ</th>
+            <th scope="col" class="t6-table__act"><span class="t6-sr-only">ตัวเลือก</span></th>
+          </tr>
+        </thead>
+        <tbody id="t6-list">
+          <tr data-t6-kind="wait it dept-it">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0153"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--green" role="img" aria-label="คอมพิวเตอร์ / Notebook" title="คอมพิวเตอร์ / Notebook"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-laptop"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">Notebook แบตเตอรี่เสื่อม</a><span class="t6-cell-job__sub">SR-202505-0153 · อาคาร A ชั้น 4 ห้อง 402</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>ธนพล รุ่งเรือง</b><small>ฝ่ายไอที</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--normal">ปกติ</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due"><b>20 พ.ค. 2568</b><small>อีก 5 วัน</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--amber">รอมอบหมาย</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0153" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0153" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="doing ac dept-center">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0152"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic" role="img" aria-label="เครื่องปรับอากาศ" title="เครื่องปรับอากาศ"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-snow"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">เครื่องปรับอากาศ ห้องประชุมใหญ่ มีน้ำหยด</a><span class="t6-cell-job__sub">SR-202505-0152 · อาคาร A ชั้น 2</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>กัลยา แสงดี</b><small>สำนักงานกลาง</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--high">ด่วน</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due"><b>16 พ.ค. 2568</b><small>อีก 1 วัน</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--blue">กำลังซ่อม</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0152" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0152" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="cancel print dept-acc">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0150"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--grey" role="img" aria-label="เครื่องพิมพ์" title="เครื่องพิมพ์"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-printer"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">เครื่องพิมพ์ ชั้น 2 พิมพ์ซีด</a><span class="t6-cell-job__sub">SR-202505-0150 · อาคาร B ชั้น 2</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>เอกชัย นามวง</b><small>ฝ่ายบัญชี</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--normal">ปกติ</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due"><b>—</b><small>ผู้แจ้งขอยกเลิก</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip">ยกเลิก</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0150" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0150" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="done elec dept-hr">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0147"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--amber" role="img" aria-label="ระบบไฟฟ้า" title="ระบบไฟฟ้า"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-bulb"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">โคมไฟทางเดิน ชั้น 1 กะพริบ</a><span class="t6-cell-job__sub">SR-202505-0147 · อาคาร A ชั้น 1</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>วิทยา ทองแก้ว</b><small>ฝ่ายบุคคล</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--normal">ปกติ</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due"><b>15 พ.ค. 2568</b><small>ปิดงาน 14 พ.ค.</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--green">ปิดงานแล้ว</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0147" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0147" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="wait furn dept-mkt">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0125"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--grey" role="img" aria-label="เฟอร์นิเจอร์ / อาคาร" title="เฟอร์นิเจอร์ / อาคาร"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-chair"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">เก้าอี้สำนักงาน ล้อชำรุด</a><span class="t6-cell-job__sub">SR-202505-0125 · อาคาร B ชั้น 1</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>ชนกานต์ มีศรี</b><small>ฝ่ายการตลาด</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio">ไม่เร่งด่วน</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due t6-due--today"><b>15 พ.ค. 2568</b><small>ครบวันนี้</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--amber">รอช่างเริ่มงาน</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0125" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0125" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="doing elec dept-center">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0123"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--amber" role="img" aria-label="ระบบไฟฟ้า" title="ระบบไฟฟ้า"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-bulb"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">ไฟห้องประชุม ไม่ติด</a><span class="t6-cell-job__sub">SR-202505-0123 · อาคาร A ชั้น 3 ห้อง 305</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>กัลยา แสงดี</b><small>สำนักงานกลาง</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--high">ด่วน</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due t6-due--today"><b>15 พ.ค. 2568</b><small>ครบวันนี้</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--green">รอตรวจรับ</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0123" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0123" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="wait it dept-hr">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0116"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--green" role="img" aria-label="คอมพิวเตอร์ / Notebook" title="คอมพิวเตอร์ / Notebook"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-laptop"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">คอมพิวเตอร์ เปิดไม่ติด</a><span class="t6-cell-job__sub">SR-202505-0116 · อาคาร A ชั้น 1</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>วิทยา ทองแก้ว</b><small>ฝ่ายบุคคล</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--high">ด่วน</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due t6-due--today"><b>15 พ.ค. 2568</b><small>ครบวันนี้</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--amber">รอช่างเริ่มงาน</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0116" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0116" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="wait it dept-it">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0115"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--green" role="img" aria-label="คอมพิวเตอร์ / Notebook" title="คอมพิวเตอร์ / Notebook"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-laptop"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">Notebook จอดับ</a><span class="t6-cell-job__sub">SR-202505-0115 · อาคาร A ชั้น 4</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>ธนพล รุ่งเรือง</b><small>ฝ่ายไอที</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--normal">ปกติ</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due t6-due--today"><b>15 พ.ค. 2568</b><small>ครบวันนี้</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--amber">รอมอบหมาย</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0115" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0115" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="wait late print dept-acc">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0107"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--grey" role="img" aria-label="เครื่องพิมพ์" title="เครื่องพิมพ์"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-printer"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">เครื่องพิมพ์ กระดาษติด</a><span class="t6-cell-job__sub">SR-202505-0107 · อาคาร B ชั้น 2</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>เอกชัย นามวง</b><small>ฝ่ายบัญชี</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--normal">ปกติ</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due t6-due--late"><b>14 พ.ค. 2568</b><small>เกิน 1 วัน</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--amber">รอช่างเริ่มงาน</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0107" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0107" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="doing late ac dept-center">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0098"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic" role="img" aria-label="เครื่องปรับอากาศ" title="เครื่องปรับอากาศ"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-snow"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">เครื่องปรับอากาศ ชั้น 3 ไม่เย็น</a><span class="t6-cell-job__sub">SR-202505-0098 · อาคาร A ชั้น 3 ห้อง 301</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>สุภาวดี สิทธิ์</b><small>สำนักงานกลาง</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--high">ด่วน</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due t6-due--late"><b>13 พ.ค. 2568</b><small>เกิน 2 วัน</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--amber">รออะไหล่</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0098" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0098" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="doing late net dept-it">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0094"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--violet" role="img" aria-label="เครือข่าย" title="เครือข่าย"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-wifi"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">ระบบเครือข่าย ชั้น 2 ช้า</a><span class="t6-cell-job__sub">SR-202505-0094 · อาคาร A ชั้น 2</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>อนุชา พรหมมา</b><small>ฝ่ายไอที</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio t6-prio--critical">ด่วนมาก</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due t6-due--late"><b>13 พ.ค. 2568</b><small>เกิน 2 วัน</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--blue">กำลังซ่อม</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0094" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0094" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+          <tr data-t6-kind="done furn dept-mkt">
+            <td class="t6-table__check"><input type="checkbox" class="t6-cb" data-t6-check="t6-list" aria-label="เลือก SR-202505-0088"></td>
+            <td class="t6-cell-main"><div class="t6-cell-job"><span class="t6-tic t6-tic--grey" role="img" aria-label="เฟอร์นิเจอร์ / อาคาร" title="เฟอร์นิเจอร์ / อาคาร"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-chair"></use></svg></span><span><a class="t6-cell-job__title" href="detail.html">ประตูห้องน้ำ ชั้น 2 ปิดไม่สนิท</a><span class="t6-cell-job__sub">SR-202505-0088 · อาคาร B ชั้น 2</span></span></div></td>
+            <td class="t6-col-opt2" data-label="ผู้แจ้ง"><span class="t6-who"><b>ชนกานต์ มีศรี</b><small>ฝ่ายการตลาด</small></span></td>
+            <td class="t6-col-opt" data-label="ความเร่งด่วน"><span class="t6-prio">ไม่เร่งด่วน</span></td>
+            <td data-label="กำหนดเสร็จ"><span class="t6-due"><b>13 พ.ค. 2568</b><small>ปิดงาน 12 พ.ค.</small></span></td>
+            <td data-label="สถานะ"><span class="t6-chip t6-chip--green">ปิดงานแล้ว</span></td>
+            <td class="t6-table__act"><span class="t6-row-actions"><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="detail.html" aria-label="ดู SR-202505-0088" title="ดูรายละเอียด"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-eye"></use></svg></a><a class="t6-icon-btn t6-icon-btn--sm t6-icon-btn--plain" href="form.html" aria-label="แก้ไข SR-202505-0088" title="แก้ไข"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-edit"></use></svg></a></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="t6-empty" data-t6-empty="t6-list" hidden>
+        <img src="../assets/art/magnifier.svg" alt="">
+        <b>ไม่พบใบแจ้งซ่อมที่ตรงกับเงื่อนไข</b>
+        <span>ลองค้นด้วยคำอื่น หรือล้างตัวกรองทั้งหมด</span>
+        <button type="button" class="t6-btn t6-btn--soft t6-btn--sm" data-t6-clear="t6-list"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-refresh"></use></svg>ล้างตัวกรอง</button>
+      </div>
+    </div>
+
+    <nav class="t6-pager" aria-label="เลขหน้า">
+      <span>หน้า 1 จาก 11 · 12 รายการต่อหน้า</span>
+      <ul class="t6-pager__pages">
+        <li><span aria-hidden="true"><svg class="t6-ic t6-ic--sm" aria-hidden="true"><use href="#t6-i-chev-l"></use></svg></span></li>
+        <li><a href="#" aria-current="page">1</a></li>
+        <li><a href="#" data-t6-demo="หน้า 2 (ตัวอย่าง)">2</a></li>
+        <li><a href="#" data-t6-demo="หน้า 3 (ตัวอย่าง)">3</a></li>
+        <li><span aria-hidden="true">…</span></li>
+        <li><a href="#" data-t6-demo="หน้า 11 (ตัวอย่าง)">11</a></li>
+        <li><a href="#" data-t6-demo="หน้าถัดไป (ตัวอย่าง)" aria-label="หน้าถัดไป"><svg class="t6-ic t6-ic--sm" aria-hidden="true"><use href="#t6-i-chev-r"></use></svg></a></li>
+      </ul>
+    </nav>
+  </article>
+
+  <footer class="t6-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แจ้งซ่อมใหม่ | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 6 : form.html  (แจ้งซ่อมใหม่)
+
+  Shell: same top bar as dashboard.html (aria-current on the parent item "รายการแจ้งซ่อม").
+  Page:  .t6-pagehead (crumbs · badge with the draft status · h1 · lead)
+         .t6-grid-aside = form.t6-form (3 x article.t6-card.t6-fsec) + aside.t6-aside--sticky
+  A section: .t6-fsec__head (.t6-fsec__no blue number · .t6-fsec__title · .t6-fsec__desc)
+             > .t6-form-grid (2 columns; .t6-span-2 = full width) > .t6-field
+  Field:  label.t6-label (+ .t6-req * / .t6-opt) · .t6-input / .t6-select / .t6-textarea · p.t6-hint
+          several radios = fieldset.t6-field > legend.t6-label + .t6-choices (cards) or .t6-seg (pills)
+  Hooks:  form[data-t6-validate] checks required/pattern and fills [data-t6-summary];
+          data-t6-autosave="t6-save-status" (draft badge) · data-t6-counter · .t6-date[data-t6-date]
+          (Thai calendar) · select[data-t6-combo] (type to search) · data-t6-files (upload list)
+          ol[data-t6-progress="t6-repair-form"] ticks a section once its required fields are filled.
+  .t6-actions = sticky bar at the end of the form. data-t6-ok / data-t6-next are PROTOTYPE ONLY:
+  a real system posts the form to the server (and checks it again there).
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t6-ui.css">
+<script src="../assets/t6-ui.js"></script>
+</head>
+<body class="t6-body">
+<a class="t6-skip" href="#t6-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR (same on every page with the menu: dashboard, list, form, detail, starter)
+     aria-current="page" goes on the menu item of this page (child pages: their parent item). -->
+<header class="t6-top">
+  <div class="t6-top__in">
+    <a class="t6-brand" href="dashboard.html" aria-label="SMMS แจ้งซ่อม หน้าภาพรวม">
+      <span class="t6-brand__mark" aria-hidden="true"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-wrench"></use></svg></span>
+      <span class="t6-brand__text"><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t6-nav" id="t6-nav" aria-label="เมนูหลัก">
+      <a class="t6-nav__link" href="dashboard.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-grid"></use></svg>ภาพรวม</a>
+      <a class="t6-nav__link" href="list.html" aria-current="page"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-doc"></use></svg>รายการแจ้งซ่อม<span class="t6-nav__count" aria-label="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t6-nav__link" href="#" data-t6-demo="หน้าแผน PM (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-cal"></use></svg>แผน PM</a>
+      <a class="t6-nav__link" href="#" data-t6-demo="หน้าทะเบียนครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-box"></use></svg>ครุภัณฑ์</a>
+      <a class="t6-nav__link" href="starter.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-chart"></use></svg>รายงาน</a>
+    </nav>
+
+    <div class="t6-top__end">
+      <a class="t6-icon-btn t6-top__search" href="list.html" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหา"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-search"></use></svg></a>
+      <button type="button" class="t6-icon-btn" data-t6-theme-toggle aria-label="เปลี่ยนโหมดสี">
+        <svg class="t6-ic t6-theme-ic--moon" aria-hidden="true"><use href="#t6-i-moon"></use></svg>
+        <svg class="t6-ic t6-theme-ic--sun" aria-hidden="true"><use href="#t6-i-sun"></use></svg>
+      </button>
+
+      <div class="t6-pop-wrap">
+        <button type="button" class="t6-icon-btn" data-t6-pop="t6-noti" aria-expanded="false" aria-controls="t6-noti" aria-label="การแจ้งเตือน 3 รายการใหม่" title="การแจ้งเตือน">
+          <svg class="t6-ic" aria-hidden="true"><use href="#t6-i-bell"></use></svg><span class="t6-icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <div class="t6-pop" id="t6-noti" hidden>
+          <div class="t6-pop__head">การแจ้งเตือน <span class="t6-chip t6-chip--blue t6-chip--plain">ใหม่ 3</span></div>
+          <ul class="t6-pop__list">
+            <li><a class="t6-pop__item" href="detail.html"><span class="t6-dot t6-dot--amber" style="margin-top:8px"></span><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16 พ.ค. ให้ SR-202505-0098<small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t6-pop__item" href="list.html"><span class="t6-dot t6-dot--blue" style="margin-top:8px"></span><span>แจ้งซ่อมใหม่: Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="เปิด PM-2568-014 (ยังไม่รวมในตัวอย่าง)"><span class="t6-dot" style="margin-top:8px"></span><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t6-pop-wrap">
+        <button type="button" class="t6-user" data-t6-pop="t6-user-pop" aria-expanded="false" aria-controls="t6-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t6-avatar" aria-hidden="true">สช</span>
+          <span class="t6-user__text"><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t6-pop t6-pop--sm" id="t6-user-pop" hidden>
+          <div class="t6-pop__who"><span class="t6-avatar" aria-hidden="true">สช</span><span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง · ศูนย์ซ่อมบำรุง</small></span></div>
+          <div class="t6-pop__sep"></div>
+          <ul class="t6-pop__list">
+            <li><a class="t6-pop__item" href="#" data-t6-demo="หน้าข้อมูลของฉัน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+          </ul>
+          <div class="t6-pop__sep"></div>
+          <ul class="t6-pop__list">
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t6-pop__item" href="login.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t6-btn t6-btn--ink t6-top__cta" href="form.html" aria-label="แจ้งซ่อมใหม่"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t6-icon-btn t6-menu-btn" data-t6-menu aria-expanded="false" aria-controls="t6-nav" aria-label="เปิดเมนู"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t6-wrap t6-main" id="t6-main">
+
+  <!-- ===== PAGE HEAD ===== -->
+  <section class="t6-pagehead" aria-labelledby="t6-page-title">
+    <div>
+      <ol class="t6-crumbs" aria-label="ตำแหน่งของหน้านี้"><li><a href="dashboard.html">ภาพรวม</a></li><li><a href="list.html">รายการแจ้งซ่อม</a></li><li><span aria-current="page">แจ้งซ่อมใหม่</span></li></ol>
+      <div class="t6-pagehead__meta"><span class="t6-badge"><span class="t6-dot t6-dot--blue" aria-hidden="true"></span><span id="t6-save-status" role="status">ระบบบันทึกฉบับร่างให้อัตโนมัติ</span></span></div>
+      <h1 class="t6-h1" id="t6-page-title">แจ้งซ่อมใหม่</h1>
+      <p class="t6-pagehead__lead">กรอก 3 ส่วน ใช้เวลาประมาณ 1 นาที หัวหน้างานจะมอบหมายช่างให้ และช่างจะโทรหาคุณก่อนเข้าไปทุกครั้ง</p>
+    </div>
+    <div class="t6-pagehead__art" aria-hidden="true">
+      <span class="t6-orb" style="width:160px;aspect-ratio:1;left:50px;top:6px"></span>
+      <img class="t6-art" src="../assets/art/clipboard.svg" alt="" style="width:120px;left:66px;top:22px;--r:-5deg">
+      <img class="t6-art" src="../assets/art/wrench.svg" alt="" style="width:78px;left:4px;top:76px;--r:-10deg;--d:-2s">
+      <svg class="t6-spark" style="right:30px;top:26px"><use href="#t6-i-spark"></use></svg>
+      <span class="t6-bead" style="right:44px;bottom:30px"></span>
+    </div>
+  </section>
+
+  <div class="t6-grid-aside">
+    <form class="t6-form" id="t6-repair-form" novalidate data-t6-validate data-t6-ok="ส่งใบแจ้งซ่อมแล้ว (ตัวอย่าง)" data-t6-next="list.html" data-t6-autosave="t6-save-status">
+      <div class="t6-alert t6-alert--danger" data-t6-summary hidden></div>
+
+      <!-- ===== 1 ===== -->
+      <article class="t6-card t6-fsec" id="t6-s1" aria-labelledby="t6-s1-title">
+        <div class="t6-fsec__head"><span class="t6-fsec__no" aria-hidden="true">1</span><div><h2 class="t6-fsec__title" id="t6-s1-title">ครุภัณฑ์และสถานที่</h2><p class="t6-fsec__desc">บอกว่าอะไรเสีย และอยู่ที่ไหน ช่างจะได้เตรียมเครื่องมือถูก</p></div></div>
+        <div class="t6-form-grid">
+          <fieldset class="t6-field t6-span-2">
+            <legend class="t6-label">ประเภทครุภัณฑ์<span class="t6-req" aria-hidden="true">*</span></legend>
+            <div class="t6-choices t6-choices--3">
+                <label class="t6-choice"><input type="radio" name="type" value="it" id="f-type" required><span class="t6-choice__ic"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-laptop"></use></svg></span><span class="t6-choice__text"><b>คอมพิวเตอร์ / Notebook</b><small>รวมจอ เมาส์ คีย์บอร์ด</small></span></label>
+                <label class="t6-choice"><input type="radio" name="type" value="ac"><span class="t6-choice__ic"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-snow"></use></svg></span><span class="t6-choice__text"><b>เครื่องปรับอากาศ</b><small>ไม่เย็น น้ำหยด มีเสียง</small></span></label>
+                <label class="t6-choice"><input type="radio" name="type" value="print"><span class="t6-choice__ic"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-printer"></use></svg></span><span class="t6-choice__text"><b>เครื่องพิมพ์</b><small>กระดาษติด พิมพ์ซีด</small></span></label>
+                <label class="t6-choice"><input type="radio" name="type" value="elec"><span class="t6-choice__ic"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-bulb"></use></svg></span><span class="t6-choice__text"><b>ระบบไฟฟ้า</b><small>ไฟดับ ปลั๊ก สวิตช์</small></span></label>
+                <label class="t6-choice"><input type="radio" name="type" value="net"><span class="t6-choice__ic"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-wifi"></use></svg></span><span class="t6-choice__text"><b>เครือข่าย / โทรศัพท์</b><small>เน็ตช้า สายหลุด</small></span></label>
+                <label class="t6-choice"><input type="radio" name="type" value="other"><span class="t6-choice__ic"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-chair"></use></svg></span><span class="t6-choice__text"><b>อื่น ๆ</b><small>เฟอร์นิเจอร์ ประตู ห้องน้ำ</small></span></label>
+            </div>
+          </fieldset>
+          <div class="t6-field">
+            <label class="t6-label" for="f-asset">เลขครุภัณฑ์<span class="t6-opt">(ถ้ามี)</span></label>
+            <input class="t6-input t6-num" id="f-asset" name="asset_no" inputmode="numeric" pattern="\d{4}-\d{3}-\d{4}" placeholder="เช่น 4120-002-0031" aria-describedby="f-asset-h" data-t6-msg-format="เลขครุภัณฑ์ต้องเป็นรูปแบบ 0000-000-0000">
+            <p class="t6-hint" id="f-asset-h">ดูได้จากสติกเกอร์บนตัวเครื่อง</p>
+          </div>
+          <div class="t6-field">
+            <label class="t6-label" for="f-place">สถานที่<span class="t6-req" aria-hidden="true">*</span></label>
+            <select class="t6-select" id="f-place" name="place" required data-t6-combo aria-describedby="f-place-h">
+              <option value="">พิมพ์ชื่ออาคาร ชั้น หรือห้อง…</option>
+              <optgroup label="อาคาร A">
+                <option>อาคาร A ชั้น 1 โถงต้อนรับ</option>
+                <option>อาคาร A ชั้น 2 ห้องประชุมใหญ่</option>
+                <option>อาคาร A ชั้น 3 ห้อง 301</option>
+                <option>อาคาร A ชั้น 3 ห้อง 305</option>
+                <option>อาคาร A ชั้น 4 ห้อง 402</option>
+              </optgroup>
+              <optgroup label="อาคาร B">
+                <option>อาคาร B ชั้น 1 ห้องเก็บเอกสาร</option>
+                <option>อาคาร B ชั้น 2 ฝ่ายบัญชี</option>
+                <option>อาคาร B ชั้น 3 ห้องอบรม</option>
+              </optgroup>
+              <optgroup label="ภายนอกอาคาร">
+                <option>ลานจอดรถ</option>
+                <option>ป้อมรักษาความปลอดภัย</option>
+              </optgroup>
+            </select>
+            <p class="t6-hint" id="f-place-h">พิมพ์บางคำเพื่อกรอง เช่น "ชั้น 3"</p>
+          </div>
+          <div class="t6-field">
+            <label class="t6-label" for="f-dept">หน่วยงานผู้แจ้ง<span class="t6-req" aria-hidden="true">*</span></label>
+            <select class="t6-select" id="f-dept" name="dept" required data-t6-combo>
+              <option value="">เลือกหน่วยงาน</option>
+              <option selected>สำนักงานกลาง</option>
+              <option>ฝ่ายไอที</option>
+              <option>ฝ่ายบัญชี</option>
+              <option>ฝ่ายบุคคล</option>
+              <option>ฝ่ายการตลาด</option>
+              <option>ฝ่ายจัดซื้อ</option>
+              <option>ฝ่ายกฎหมาย</option>
+              <option>ฝ่ายอาคารสถานที่</option>
+              <option>ศูนย์ซ่อมบำรุง</option>
+              <option>สำนักผู้บริหาร</option>
+              <option>ห้องสมุด</option>
+              <option>ศูนย์ฝึกอบรม</option>
+            </select>
+          </div>
+          <div class="t6-field">
+            <label class="t6-label" for="f-spot">จุดที่ติดตั้ง<span class="t6-opt">(ถ้ามี)</span></label>
+            <input class="t6-input" id="f-spot" name="spot" placeholder="เช่น ผนังฝั่งหน้าต่าง เหนือประตู">
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== 2 ===== -->
+      <article class="t6-card t6-fsec" id="t6-s2" aria-labelledby="t6-s2-title">
+        <div class="t6-fsec__head"><span class="t6-fsec__no" aria-hidden="true">2</span><div><h2 class="t6-fsec__title" id="t6-s2-title">อาการที่พบ</h2><p class="t6-fsec__desc">ยิ่งละเอียด ช่างยิ่งแก้ได้ตั้งแต่เข้าไปครั้งแรก</p></div></div>
+        <div class="t6-form-grid">
+          <div class="t6-field t6-span-2">
+            <div class="t6-field__row"><label class="t6-label" for="f-title">หัวข้อ<span class="t6-req" aria-hidden="true">*</span></label><span class="t6-field__count" aria-hidden="true">0/80</span></div>
+            <input class="t6-input" id="f-title" name="title" required maxlength="80" data-t6-counter placeholder="เช่น เครื่องปรับอากาศ ชั้น 3 ไม่เย็น">
+          </div>
+          <div class="t6-field t6-span-2">
+            <div class="t6-field__row"><label class="t6-label" for="f-detail">รายละเอียด<span class="t6-req" aria-hidden="true">*</span></label><span class="t6-field__count" aria-hidden="true">0/500</span></div>
+            <textarea class="t6-textarea" id="f-detail" name="detail" required maxlength="500" data-t6-counter placeholder="เป็นตั้งแต่เมื่อไร เกิดตลอดหรือเป็นบางช่วง ลองทำอะไรไปแล้วบ้าง"></textarea>
+          </div>
+          <fieldset class="t6-field">
+            <legend class="t6-label">ความเร่งด่วน<span class="t6-req" aria-hidden="true">*</span></legend>
+            <div class="t6-seg">
+              <label><input type="radio" name="urgency" value="low" id="f-urgency" required><span>ไม่เร่งด่วน</span></label>
+              <label><input type="radio" name="urgency" value="normal" checked><span>ปกติ</span></label>
+              <label><input type="radio" name="urgency" value="high"><span>ด่วน</span></label>
+              <label><input type="radio" name="urgency" value="critical"><span>ด่วนมาก</span></label>
+            </div>
+            <p class="t6-hint">ซ่อมเสร็จภายใน: ด่วนมาก 4 ชม. · ด่วน 1 วันทำการ · ปกติ 3 วันทำการ · ไม่เร่งด่วน 7 วันทำการ</p>
+          </fieldset>
+          <fieldset class="t6-field">
+            <legend class="t6-label">ตอนนี้ยังใช้งานได้หรือไม่<span class="t6-req" aria-hidden="true">*</span></legend>
+            <div class="t6-choices">
+              <label class="t6-choice"><input type="radio" name="usable" value="partly" id="f-usable" required><span class="t6-choice__text"><b>ใช้ได้บางส่วน</b></span></label>
+              <label class="t6-choice"><input type="radio" name="usable" value="no"><span class="t6-choice__text"><b>ใช้ไม่ได้เลย</b></span></label>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+
+      <!-- ===== 3 ===== -->
+      <article class="t6-card t6-fsec" id="t6-s3" aria-labelledby="t6-s3-title">
+        <div class="t6-fsec__head"><span class="t6-fsec__no" aria-hidden="true">3</span><div><h2 class="t6-fsec__title" id="t6-s3-title">การติดต่อและนัดหมาย</h2><p class="t6-fsec__desc">ช่างจะโทรหาก่อนเข้าไปทุกครั้ง</p></div></div>
+        <div class="t6-form-grid">
+          <div class="t6-field">
+            <label class="t6-label" for="f-name">ผู้แจ้ง</label>
+            <input class="t6-input" id="f-name" name="name" value="สุภาวดี สิทธิ์" readonly>
+          </div>
+          <div class="t6-field">
+            <label class="t6-label" for="f-phone">เบอร์โทรภายใน<span class="t6-req" aria-hidden="true">*</span></label>
+            <input class="t6-input t6-num" id="f-phone" name="phone" required inputmode="numeric" pattern="\d{3,5}" placeholder="เช่น 2301" data-t6-msg-format="เบอร์ภายในเป็นตัวเลข 3–5 หลัก">
+          </div>
+          <div class="t6-field">
+            <label class="t6-label" for="f-date">วันที่สะดวกให้ช่างเข้า<span class="t6-req" aria-hidden="true">*</span></label>
+            <div class="t6-date" data-t6-date="2025-05-15">
+              <input class="t6-input t6-num" id="f-date" name="visit_date" required placeholder="วว/ดด/ปปปป" inputmode="numeric" pattern="\d{1,2}/\d{1,2}/\d{4}" aria-describedby="f-date-h" data-t6-msg-format="วันที่ต้องเป็น วว/ดด/ปปปป (พ.ศ.)">
+              <button type="button" class="t6-date__btn" aria-label="เปิดปฏิทิน"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-cal"></use></svg></button>
+            </div>
+            <p class="t6-hint" id="f-date-h">ปี พ.ศ. เช่น 16/05/2568</p>
+          </div>
+          <div class="t6-field">
+            <label class="t6-label" for="f-time">ช่วงเวลา</label>
+            <select class="t6-select" id="f-time" name="visit_time">
+              <option>ทั้งวัน (08:30–16:30 น.)</option>
+              <option>ช่วงเช้า (08:30–12:00 น.)</option>
+              <option>ช่วงบ่าย (13:00–16:30 น.)</option>
+            </select>
+          </div>
+          <div class="t6-field t6-span-2">
+            <span class="t6-label" id="f-files-l">รูปถ่ายอาการ<span class="t6-opt">(ไม่เกิน 5 รูป รูปละ 5 MB)</span></span>
+            <label class="t6-upload">
+              <img src="../assets/art/box.svg" alt="">
+              <span><b>ลากรูปมาวาง หรือกดเพื่อเลือกไฟล์</b><small>JPG, PNG หรือ HEIC · ถ่ายป้ายรุ่นมาด้วยจะดีมาก</small></span>
+              <input type="file" name="photos" accept="image/*" multiple data-t6-files aria-labelledby="f-files-l">
+            </label>
+            <ul class="t6-files"></ul>
+          </div>
+          <div class="t6-field t6-span-2">
+            <label class="t6-checkrow"><input type="checkbox" class="t6-cb" name="confirm" id="f-confirm" required data-t6-msg="กรุณายืนยันว่าข้อมูลถูกต้อง">ข้อมูลถูกต้อง และยินยอมให้ช่างเข้าพื้นที่ตามวันเวลาที่ระบุ</label>
+          </div>
+        </div>
+      </article>
+
+      <div class="t6-actions">
+        <span class="t6-actions__text">ช่องที่มี <span class="t6-req">*</span> ต้องกรอก</span>
+        <a class="t6-btn t6-btn--ghost" href="list.html">ยกเลิก</a>
+        <button type="button" class="t6-btn t6-btn--soft" data-t6-demo="บันทึกฉบับร่างแล้ว (ตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-save"></use></svg>บันทึกฉบับร่าง</button>
+        <button type="submit" class="t6-btn t6-btn--ink"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-send"></use></svg>ส่งใบแจ้งซ่อม</button>
+      </div>
+    </form>
+
+    <aside class="t6-aside t6-aside--sticky" aria-label="ข้อมูลช่วยกรอก">
+      <article class="t6-card t6-progress-card">
+        <div class="t6-card__head" style="margin-bottom:12px"><h2 class="t6-h3">ขั้นตอนการกรอก</h2></div>
+        <ol class="t6-progress-nav" data-t6-progress="t6-repair-form">
+          <li><a href="#t6-s1"><i>1</i><span><b>ครุภัณฑ์และสถานที่</b><small data-todo="ยังกรอกไม่ครบ">ยังกรอกไม่ครบ</small></span></a></li>
+          <li><a href="#t6-s2"><i>2</i><span><b>อาการที่พบ</b><small data-todo="ยังกรอกไม่ครบ">ยังกรอกไม่ครบ</small></span></a></li>
+          <li><a href="#t6-s3"><i>3</i><span><b>การติดต่อและนัดหมาย</b><small data-todo="ยังกรอกไม่ครบ">ยังกรอกไม่ครบ</small></span></a></li>
+        </ol>
+      </article>
+      <article class="t6-card">
+        <div class="t6-card__head" style="margin-bottom:14px"><h2 class="t6-h3">ก่อนส่งใบแจ้ง</h2></div>
+        <ul class="t6-tips">
+          <li>ลองปิดแล้วเปิดเครื่องใหม่ 1 ครั้ง ปัญหาคอมพิวเตอร์หลายอย่างหายได้เอง</li>
+          <li>ถ่ายรูปป้ายรุ่นหรือหน้าจอที่ขึ้นข้อความผิดพลาด ช่างจะเตรียมอะไหล่ได้ถูก</li>
+          <li>ถ้าไม่ปลอดภัย เช่น ไฟช็อต มีควัน ให้โทร 1150 ทันที ไม่ต้องรอแจ้งในระบบ</li>
+        </ul>
+      </article>
+    </aside>
+  </div>
+
+  <footer class="t6-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายงาน | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 6 : starter.html  (หน้าเปล่าสำหรับเริ่มหน้าใหม่)
+
+  Copy this whole file for a new page:
+    1. <title> and the menu item with aria-current="page" in the top bar
+    2. .t6-pagehead: crumbs, h1, lead, actions (and an optional .t6-pagehead__art)
+    3. replace .t6-placeholder with parts taken from dashboard / list / form / detail
+  The top bar is the same on dashboard, list, form, detail and starter: when the menu
+  changes, change it on every page (or make it one server-side layout).
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t6-ui.css">
+<script src="../assets/t6-ui.js"></script>
+</head>
+<body class="t6-body">
+<a class="t6-skip" href="#t6-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR (same on every page with the menu: dashboard, list, form, detail, starter)
+     aria-current="page" goes on the menu item of this page (child pages: their parent item). -->
+<header class="t6-top">
+  <div class="t6-top__in">
+    <a class="t6-brand" href="dashboard.html" aria-label="SMMS แจ้งซ่อม หน้าภาพรวม">
+      <span class="t6-brand__mark" aria-hidden="true"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-wrench"></use></svg></span>
+      <span class="t6-brand__text"><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t6-nav" id="t6-nav" aria-label="เมนูหลัก">
+      <a class="t6-nav__link" href="dashboard.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-grid"></use></svg>ภาพรวม</a>
+      <a class="t6-nav__link" href="list.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-doc"></use></svg>รายการแจ้งซ่อม<span class="t6-nav__count" aria-label="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t6-nav__link" href="#" data-t6-demo="หน้าแผน PM (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-cal"></use></svg>แผน PM</a>
+      <a class="t6-nav__link" href="#" data-t6-demo="หน้าทะเบียนครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-box"></use></svg>ครุภัณฑ์</a>
+      <a class="t6-nav__link" href="starter.html" aria-current="page"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-chart"></use></svg>รายงาน</a>
+    </nav>
+
+    <div class="t6-top__end">
+      <a class="t6-icon-btn t6-top__search" href="list.html" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหา"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-search"></use></svg></a>
+      <button type="button" class="t6-icon-btn" data-t6-theme-toggle aria-label="เปลี่ยนโหมดสี">
+        <svg class="t6-ic t6-theme-ic--moon" aria-hidden="true"><use href="#t6-i-moon"></use></svg>
+        <svg class="t6-ic t6-theme-ic--sun" aria-hidden="true"><use href="#t6-i-sun"></use></svg>
+      </button>
+
+      <div class="t6-pop-wrap">
+        <button type="button" class="t6-icon-btn" data-t6-pop="t6-noti" aria-expanded="false" aria-controls="t6-noti" aria-label="การแจ้งเตือน 3 รายการใหม่" title="การแจ้งเตือน">
+          <svg class="t6-ic" aria-hidden="true"><use href="#t6-i-bell"></use></svg><span class="t6-icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <div class="t6-pop" id="t6-noti" hidden>
+          <div class="t6-pop__head">การแจ้งเตือน <span class="t6-chip t6-chip--blue t6-chip--plain">ใหม่ 3</span></div>
+          <ul class="t6-pop__list">
+            <li><a class="t6-pop__item" href="detail.html"><span class="t6-dot t6-dot--amber" style="margin-top:8px"></span><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16 พ.ค. ให้ SR-202505-0098<small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t6-pop__item" href="list.html"><span class="t6-dot t6-dot--blue" style="margin-top:8px"></span><span>แจ้งซ่อมใหม่: Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="เปิด PM-2568-014 (ยังไม่รวมในตัวอย่าง)"><span class="t6-dot" style="margin-top:8px"></span><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t6-pop-wrap">
+        <button type="button" class="t6-user" data-t6-pop="t6-user-pop" aria-expanded="false" aria-controls="t6-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t6-avatar" aria-hidden="true">สช</span>
+          <span class="t6-user__text"><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t6-pop t6-pop--sm" id="t6-user-pop" hidden>
+          <div class="t6-pop__who"><span class="t6-avatar" aria-hidden="true">สช</span><span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง · ศูนย์ซ่อมบำรุง</small></span></div>
+          <div class="t6-pop__sep"></div>
+          <ul class="t6-pop__list">
+            <li><a class="t6-pop__item" href="#" data-t6-demo="หน้าข้อมูลของฉัน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+          </ul>
+          <div class="t6-pop__sep"></div>
+          <ul class="t6-pop__list">
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t6-pop__item" href="login.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t6-btn t6-btn--ink t6-top__cta" href="form.html" aria-label="แจ้งซ่อมใหม่"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t6-icon-btn t6-menu-btn" data-t6-menu aria-expanded="false" aria-controls="t6-nav" aria-label="เปิดเมนู"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t6-wrap t6-main" id="t6-main">
+
+  <!-- ===== PAGE HEAD ===== -->
+  <section class="t6-pagehead" aria-labelledby="t6-page-title">
+    <div>
+      <ol class="t6-crumbs" aria-label="ตำแหน่งของหน้านี้"><li><a href="dashboard.html">ภาพรวม</a></li><li><span aria-current="page">รายงาน</span></li></ol>
+      <h1 class="t6-h1" id="t6-page-title">รายงาน</h1>
+      <p class="t6-pagehead__lead">หน้าเปล่าสำหรับเริ่มหน้าใหม่ มีแถบเมนูด้านบน หัวหน้า และท้ายหน้าครบแล้ว ใส่เนื้อหาของหน้าแทนกรอบเส้นประด้านล่าง</p>
+      <div class="t6-pagehead__actions">
+        <button type="button" class="t6-btn t6-btn--ink" data-t6-demo="ปุ่มหลักของหน้า (ตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-download"></use></svg>ปุ่มหลักของหน้า</button>
+        <button type="button" class="t6-btn t6-btn--soft" data-t6-demo="ปุ่มรอง (ตัวอย่าง)">ปุ่มรอง</button>
+      </div>
+    </div>
+    <div class="t6-pagehead__art" aria-hidden="true">
+      <span class="t6-orb" style="width:156px;aspect-ratio:1;left:56px;top:8px"></span>
+      <img class="t6-art" src="../assets/art/chart.svg" alt="" style="width:120px;left:62px;top:28px;--r:-4deg">
+      <img class="t6-art" src="../assets/art/book.svg" alt="" style="width:74px;left:0;top:84px;--r:-10deg;--d:-3s">
+      <svg class="t6-spark" style="right:34px;top:30px"><use href="#t6-i-spark"></use></svg>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT: replace the placeholder ===== -->
+  <section class="t6-placeholder" aria-label="พื้นที่เนื้อหา">
+    <img src="../assets/art/docs.svg" alt="">
+    <div><b>วางเนื้อหาของหน้านี้ตรงนี้</b><br>หยิบส่วนประกอบจาก <code>dashboard.html</code> <code>list.html</code> <code>form.html</code> <code>detail.html</code><br>ใช้เฉพาะคลาส <code>t6-</code> และสีจาก token <code>--t6-*</code></div>
+  </section>
+
+  <footer class="t6-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เข้าสู่ระบบ | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 6 : login.html  (เข้าสู่ระบบ, no menu)
+
+  Pattern: header.t6-auth-top (brand + theme) · main.t6-auth = 2 columns:
+    .t6-auth__intro  badge · big title · lead · .t6-tips (blue checks) · .t6-auth__stats (badges)
+    .t6-auth__side   soft orb + 2 clay illustrations around .t6-auth__card (the form)
+  On narrow screens the form column moves above the intro (CSS order).
+  Validation: data-t6-validate; data-t6-next="dashboard.html" opens the dashboard when both
+  fields are filled (PROTOTYPE ONLY: no real sign-in; a real system posts to the server).
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t6-ui.css">
+<script src="../assets/t6-ui.js"></script>
+</head>
+<body class="t6-body">
+<header class="t6-auth-top">
+  <a class="t6-brand" href="dashboard.html" aria-label="SMMS แจ้งซ่อม">
+    <span class="t6-brand__mark" aria-hidden="true"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-wrench"></use></svg></span>
+    <span class="t6-brand__text"><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+  </a>
+  <button type="button" class="t6-icon-btn" data-t6-theme-toggle aria-label="เปลี่ยนโหมดสี">
+    <svg class="t6-ic t6-theme-ic--moon" aria-hidden="true"><use href="#t6-i-moon"></use></svg>
+    <svg class="t6-ic t6-theme-ic--sun" aria-hidden="true"><use href="#t6-i-sun"></use></svg>
+  </button>
+</header>
+
+<main class="t6-auth" id="t6-main">
+  <section class="t6-auth__intro" aria-label="เกี่ยวกับระบบ">
+    <span class="t6-badge"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-shield"></use></svg>ระบบภายในสำหรับเจ้าหน้าที่</span>
+    <p class="t6-auth__title">แจ้งซ่อมครั้งเดียว<br>ติดตามได้ทุกขั้นตอน</p>
+    <p class="t6-auth__lead">แจ้งปัญหาครุภัณฑ์ ดูว่าช่างคนไหนรับงาน ตรวจเช็กตามรอบ PM และรู้ทันทีเมื่อซ่อมเสร็จ ใช้ได้ทั้งคอมพิวเตอร์และมือถือ</p>
+    <ul class="t6-tips">
+      <li>แจ้งซ่อมพร้อมรูปได้ในไม่ถึง 1 นาที</li>
+      <li>เห็นสถานะงานและเวลาตาม SLA ทุกขั้นตอน</li>
+      <li>ช่างกรอกผลตรวจ PM ได้จากหน้างาน</li>
+    </ul>
+    <div class="t6-auth__stats" role="group" aria-label="ผลงานเดือนนี้">
+      <span class="t6-badge"><span class="t6-dot t6-dot--blue"></span><b class="t6-num">128</b> ใบแจ้งเดือนนี้</span>
+      <span class="t6-badge"><span class="t6-dot"></span>ซ่อมเสร็จตาม SLA <b class="t6-num">92%</b></span>
+      <span class="t6-badge"><span class="t6-dot t6-dot--amber"></span>เฉลี่ย <b class="t6-num">1.8</b> วัน</span>
+    </div>
+  </section>
+
+  <section class="t6-auth__side" aria-labelledby="t6-login-title">
+    <span class="t6-orb" aria-hidden="true"></span>
+    <img class="t6-art t6-auth__art1" src="../assets/art/clipboard.svg" alt="" aria-hidden="true">
+    <img class="t6-art t6-auth__art2" src="../assets/art/gear.svg" alt="" aria-hidden="true">
+    <svg class="t6-spark" style="right:6%;top:4%" aria-hidden="true"><use href="#t6-i-spark"></use></svg>
+    <div class="t6-auth__card">
+      <h1 id="t6-login-title">เข้าสู่ระบบ</h1>
+      <p class="t6-hint">ใช้ชื่อผู้ใช้และรหัสผ่านเดียวกับอีเมลองค์กร</p>
+      <form class="t6-form" novalidate data-t6-validate data-t6-ok="เข้าสู่ระบบสำเร็จ (ตัวอย่าง)" data-t6-next="dashboard.html">
+        <div class="t6-alert t6-alert--danger" data-t6-summary hidden></div>
+        <div class="t6-field">
+          <label class="t6-label" for="f-user">ชื่อผู้ใช้</label>
+          <input class="t6-input" id="f-user" name="username" autocomplete="username" required placeholder="เช่น somchai.j">
+        </div>
+        <div class="t6-field">
+          <div class="t6-field__row"><label class="t6-label" for="f-pass">รหัสผ่าน</label><a class="t6-link" href="#" data-t6-demo="หน้าตั้งรหัสผ่านใหม่ (ยังไม่รวมในตัวอย่าง)" style="font-size:14px">ลืมรหัสผ่าน?</a></div>
+          <div class="t6-pass">
+            <input class="t6-input" id="f-pass" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="t6-pass__btn" data-t6-reveal="f-pass" aria-pressed="false" aria-label="แสดงรหัสผ่าน"><svg class="t6-ic t6-pass__show" aria-hidden="true"><use href="#t6-i-eye"></use></svg><svg class="t6-ic t6-pass__hide" aria-hidden="true"><use href="#t6-i-eye-off"></use></svg></button>
+          </div>
+        </div>
+        <label class="t6-checkrow"><input type="checkbox" class="t6-cb" name="remember" checked>จดจำการเข้าสู่ระบบในเครื่องนี้</label>
+        <button type="submit" class="t6-btn t6-btn--ink t6-btn--lg t6-btn--block">เข้าสู่ระบบ<svg class="t6-ic" aria-hidden="true"><use href="#t6-i-arrow"></use></svg></button>
+        <div class="t6-divider">หรือ</div>
+        <button type="button" class="t6-btn t6-btn--soft t6-btn--lg t6-btn--block" data-t6-demo="เข้าสู่ระบบด้วยบัญชีองค์กร (SSO) — ตัวอย่าง"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-shield"></use></svg>เข้าสู่ระบบด้วยบัญชีองค์กร</button>
+      </form>
+    </div>
+  </section>
+</main>
+<p class="t6-auth-foot">ติดปัญหาการใช้งาน โทร 1150 · SMMS เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</p>
+</body>
+</html>

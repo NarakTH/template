@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพรวม | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 6 : dashboard.html  (ภาพรวม)
+
+  Look: "soft shelf", modelled on the landing page of bookscap.com — pale
+  blue-white page, glass top bar with pill menu, a big greeting with soft 3-D
+  illustrations, very round white cards, pale blue art panels, blue numbered
+  step cards, blue check list, "+" accordion and a pale blue closing band.
+  The illustrations (assets/art/*.svg) were drawn for this kit; nothing of
+  the source site (logo, mascot, text, images) is used.
+
+  Same SMMS sample data as Templates 1, 3, 4 and 5: every name, number and
+  date is SAMPLE data that a real system renders on the server.
+
+  Shell: a.t6-skip, header.t6-top (brand, nav#t6-nav, actions, pop-overs),
+         main#t6-main.t6-wrap, footer.t6-foot
+  Page:  .t6-hero (text + .t6-stage illustration) · .t6-kpis (4 x .t6-kpi)
+         .t6-steps (3 pipeline steps) · .t6-grid-main (job list + queue card)
+         .t6-grid-3 (column chart + urgency card + PM checklist) · .t6-tiles (quick links)
+         .t6-faq (accordion) · .t6-cta (closing band)
+  Filters: buttons data-t6-filters="t6-jobs" filter the rows of #t6-jobs by
+           data-t6-kind. Charts are plain HTML (--v = bar height in %).
+  Icons: <use href="#t6-i-NAME"> — the sprite comes from t6-ui.js.
+  Icons: <use href="#t6-i-NAME"> — the sprite comes from t6-ui.js.
+  Icons: <use href="#t6-i-NAME"> — the sprite comes from t6-ui.js.
+  Demo only: elements with data-t6-demo show a toast; remove in a real system.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t6-ui.css">
+<script src="../assets/t6-ui.js"></script>
+</head>
+<body class="t6-body">
+<a class="t6-skip" href="#t6-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR (same on every page with the menu: dashboard, list, form, detail, starter)
+     aria-current="page" goes on the menu item of this page (child pages: their parent item). -->
+<header class="t6-top">
+  <div class="t6-top__in">
+    <a class="t6-brand" href="dashboard.html" aria-label="SMMS แจ้งซ่อม หน้าภาพรวม">
+      <span class="t6-brand__mark" aria-hidden="true"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-wrench"></use></svg></span>
+      <span class="t6-brand__text"><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t6-nav" id="t6-nav" aria-label="เมนูหลัก">
+      <a class="t6-nav__link" href="dashboard.html" aria-current="page"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-grid"></use></svg>ภาพรวม</a>
+      <a class="t6-nav__link" href="list.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-doc"></use></svg>รายการแจ้งซ่อม<span class="t6-nav__count" aria-label="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t6-nav__link" href="#" data-t6-demo="หน้าแผน PM (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-cal"></use></svg>แผน PM</a>
+      <a class="t6-nav__link" href="#" data-t6-demo="หน้าทะเบียนครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-box"></use></svg>ครุภัณฑ์</a>
+      <a class="t6-nav__link" href="starter.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-chart"></use></svg>รายงาน</a>
+    </nav>
+
+    <div class="t6-top__end">
+      <a class="t6-icon-btn t6-top__search" href="list.html" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหา"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-search"></use></svg></a>
+      <button type="button" class="t6-icon-btn" data-t6-theme-toggle aria-label="เปลี่ยนโหมดสี">
+        <svg class="t6-ic t6-theme-ic--moon" aria-hidden="true"><use href="#t6-i-moon"></use></svg>
+        <svg class="t6-ic t6-theme-ic--sun" aria-hidden="true"><use href="#t6-i-sun"></use></svg>
+      </button>
+
+      <div class="t6-pop-wrap">
+        <button type="button" class="t6-icon-btn" data-t6-pop="t6-noti" aria-expanded="false" aria-controls="t6-noti" aria-label="การแจ้งเตือน 3 รายการใหม่" title="การแจ้งเตือน">
+          <svg class="t6-ic" aria-hidden="true"><use href="#t6-i-bell"></use></svg><span class="t6-icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <div class="t6-pop" id="t6-noti" hidden>
+          <div class="t6-pop__head">การแจ้งเตือน <span class="t6-chip t6-chip--blue t6-chip--plain">ใหม่ 3</span></div>
+          <ul class="t6-pop__list">
+            <li><a class="t6-pop__item" href="detail.html"><span class="t6-dot t6-dot--amber" style="margin-top:8px"></span><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16 พ.ค. ให้ SR-202505-0098<small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t6-pop__item" href="list.html"><span class="t6-dot t6-dot--blue" style="margin-top:8px"></span><span>แจ้งซ่อมใหม่: Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="เปิด PM-2568-014 (ยังไม่รวมในตัวอย่าง)"><span class="t6-dot" style="margin-top:8px"></span><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t6-pop-wrap">
+        <button type="button" class="t6-user" data-t6-pop="t6-user-pop" aria-expanded="false" aria-controls="t6-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t6-avatar" aria-hidden="true">สช</span>
+          <span class="t6-user__text"><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t6-pop t6-pop--sm" id="t6-user-pop" hidden>
+          <div class="t6-pop__who"><span class="t6-avatar" aria-hidden="true">สช</span><span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง · ศูนย์ซ่อมบำรุง</small></span></div>
+          <div class="t6-pop__sep"></div>
+          <ul class="t6-pop__list">
+            <li><a class="t6-pop__item" href="#" data-t6-demo="หน้าข้อมูลของฉัน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t6-pop__item" href="#" data-t6-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+          </ul>
+          <div class="t6-pop__sep"></div>
+          <ul class="t6-pop__list">
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t6-pop__item" href="login.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t6-btn t6-btn--ink t6-top__cta" href="form.html" aria-label="แจ้งซ่อมใหม่"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t6-icon-btn t6-menu-btn" data-t6-menu aria-expanded="false" aria-controls="t6-nav" aria-label="เปิดเมนู"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t6-wrap t6-main" id="t6-main">
+
+  <!-- ===== HERO: greeting + today's summary ===== -->
+  <section class="t6-hero" aria-labelledby="t6-hello">
+    <div>
+      <span class="t6-badge"><span class="t6-dot t6-dot--pulse" aria-hidden="true"></span>ระบบปกติ · อัปเดต 09:41 น.</span>
+      <h1 class="t6-hero__title" id="t6-hello">สวัสดีตอนเช้า<br>คุณสมชาย</h1>
+      <p class="t6-hero__lead">วันนี้มีใบแจ้งซ่อมค้าง <b class="t6-num">26 ใบ</b> เกินกำหนด <b class="t6-num">9 ใบ</b> และแผน PM ครบกำหนดใน 7 วันอีก <b class="t6-num">5 รายการ</b> เริ่มจากงานที่เกินกำหนดก่อนได้เลย</p>
+      <div class="t6-hero__actions">
+        <a class="t6-btn t6-btn--ink t6-btn--lg" href="form.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg>แจ้งซ่อมใหม่</a>
+        <a class="t6-btn t6-btn--soft t6-btn--lg" href="#t6-jobs-card"><svg class="t6-ic t6-ic--fill" aria-hidden="true"><use href="#t6-i-play"></use></svg>ดูงานที่ต้องติดตาม</a>
+      </div>
+      <p class="t6-hero__note">ข้อมูลวันที่ 15 พ.ค. 2568 · ตัวเลขทั้งหมดในหน้านี้เป็นข้อมูลตัวอย่าง</p>
+    </div>
+
+    <div class="t6-stage" aria-hidden="true">
+      <span class="t6-orb" style="width:66%;aspect-ratio:1;left:17%;top:5%"></span>
+      <span class="t6-orb" style="width:21%;aspect-ratio:1;left:0;bottom:2%"></span>
+      <span class="t6-orb" style="width:17%;aspect-ratio:1;right:1%;top:0"></span>
+      <img class="t6-art" src="../assets/art/clipboard.svg" alt="" style="width:42%;left:29%;top:13%;--r:-5deg">
+      <img class="t6-art" src="../assets/art/wrench.svg" alt="" style="width:23%;left:5%;top:5%;--r:-6deg;--d:-2s">
+      <img class="t6-art" src="../assets/art/calendar.svg" alt="" style="width:21%;right:3%;top:3%;--r:8deg;--d:-1s">
+      <img class="t6-art" src="../assets/art/gear.svg" alt="" style="width:19%;right:9%;bottom:8%;--d:-4s">
+      <img class="t6-art" src="../assets/art/bolt.svg" alt="" style="width:12%;left:9%;bottom:16%;--r:-10deg;--d:-3s">
+      <svg class="t6-spark" style="left:1%;top:38%"><use href="#t6-i-spark"></use></svg>
+      <svg class="t6-spark" style="right:31%;top:2%"><use href="#t6-i-spark"></use></svg>
+      <svg class="t6-spark t6-spark--blue" style="left:47%;bottom:3%"><use href="#t6-i-spark"></use></svg>
+      <span class="t6-bead" style="left:30%;top:3%"></span>
+      <span class="t6-bead t6-bead--blue" style="left:3%;bottom:36%;width:14px;height:14px"></span>
+      <span class="t6-bead t6-bead--sun" style="right:1%;top:46%;width:10px;height:10px"></span>
+      <span class="t6-badge" style="right:0;bottom:32%"><span class="t6-dot"></span>ปิดงานแล้ว <b class="t6-num">102</b> ใบ</span>
+      <span class="t6-badge" style="left:20%;bottom:0"><span class="t6-dot t6-dot--blue"></span>ซ่อมเสร็จตาม SLA <b class="t6-num">92%</b></span>
+    </div>
+  </section>
+
+  <!-- ===== KPI ===== -->
+  <section class="t6-kpis" aria-label="ตัวเลขสำคัญเดือนนี้">
+    <article class="t6-card t6-kpi">
+      <div class="t6-kpi__top">
+        <span class="t6-kpi__art"><img src="../assets/art/docs.svg" alt=""></span>
+        <span class="t6-chip t6-chip--plain">พ.ค. 2568</span>
+      </div>
+      <a class="t6-kpi__label t6-kpi__link" href="list.html">ใบแจ้งซ่อมเดือนนี้</a>
+      <p class="t6-kpi__num t6-num">128<small>ใบ</small></p>
+      <p class="t6-kpi__foot"><span class="t6-dot t6-dot--blue"></span>1–15 พ.ค. 2568</p>
+    </article>
+    <article class="t6-card t6-kpi">
+      <div class="t6-kpi__top">
+        <span class="t6-kpi__art"><img src="../assets/art/wrench.svg" alt=""></span>
+        <span class="t6-chip t6-chip--blue">กำลังซ่อม 8</span>
+      </div>
+      <a class="t6-kpi__label t6-kpi__link" href="list.html">รอดำเนินการ</a>
+      <p class="t6-kpi__num t6-num">18<small>ใบ</small></p>
+      <p class="t6-kpi__foot"><span class="t6-dot t6-dot--amber"></span>รวมรออะไหล่ 3 ใบ</p>
+    </article>
+    <article class="t6-card t6-kpi">
+      <div class="t6-kpi__top">
+        <span class="t6-kpi__art"><img src="../assets/art/bolt.svg" alt=""></span>
+        <span class="t6-chip t6-chip--red">ต้องเร่ง</span>
+      </div>
+      <a class="t6-kpi__label t6-kpi__link" href="list.html">เกินกำหนด</a>
+      <p class="t6-kpi__num t6-kpi__num--red t6-num">9<small>ใบ</small></p>
+      <p class="t6-kpi__foot"><span class="t6-dot t6-dot--red"></span>นานสุดเกิน 2 วัน</p>
+    </article>
+    <article class="t6-card t6-kpi">
+      <div class="t6-kpi__top">
+        <span class="t6-kpi__art"><img src="../assets/art/calendar.svg" alt=""></span>
+        <span class="t6-chip t6-chip--plain">7 วัน</span>
+      </div>
+      <a class="t6-kpi__label t6-kpi__link" href="#t6-pm">ครบกำหนด PM</a>
+      <p class="t6-kpi__num t6-num">5<small>รายการ</small></p>
+      <p class="t6-kpi__foot"><span class="t6-dot"></span>ภายใน 22 พ.ค. 2568</p>
+    </article>
+  </section>
+
+  <!-- ===== PIPELINE: 3 step cards ===== -->
+  <section class="t6-sec" aria-labelledby="t6-steps-title">
+    <div class="t6-sec__head">
+      <div>
+        <h2 class="t6-h2" id="t6-steps-title">งานค้างตามขั้นตอน</h2>
+        <p class="t6-sub">ใบแจ้งซ่อมที่ยังไม่ปิด <b class="t6-num">26 ใบ</b> แบ่งตามจุดที่งานรออยู่</p>
+      </div>
+      <a class="t6-link" href="list.html">ดูทั้งหมด<svg class="t6-ic" aria-hidden="true"><use href="#t6-i-arrow"></use></svg></a>
+    </div>
+    <ol class="t6-steps">
+      <li class="t6-step">
+        <div class="t6-step__panel" aria-hidden="true">
+          <img class="t6-art" src="../assets/art/clipboard.svg" alt="" style="width:126px;left:calc(50% - 63px);top:26px;--r:-4deg">
+          <img class="t6-art" src="../assets/art/calendar.svg" alt="" style="width:64px;right:14%;top:18px;--r:10deg;--d:-3s">
+          <svg class="t6-spark" style="left:16%;top:26px"><use href="#t6-i-spark"></use></svg>
+          <span class="t6-badge t6-step__count"><span class="t6-dot t6-dot--amber"></span><b class="t6-num">15</b> ใบ</span>
+        </div>
+        <div class="t6-step__body">
+          <span class="t6-step__no">1</span>
+          <h3 class="t6-h3">รับแจ้งและมอบหมาย</h3>
+          <p class="t6-step__text">ใบแจ้งใหม่รอหัวหน้างานมอบหมายช่าง และรอช่างนัดเข้าหน้างาน</p>
+          <div class="t6-step__chips"><span class="t6-chip t6-chip--amber">รอมอบหมาย 4</span><span class="t6-chip t6-chip--amber">รอช่างเริ่มงาน 11</span></div>
+        </div>
+      </li>
+      <li class="t6-step">
+        <div class="t6-step__panel" aria-hidden="true">
+          <img class="t6-art" src="../assets/art/wrench.svg" alt="" style="width:130px;left:calc(50% - 82px);top:24px;--r:-4deg;--d:-1s">
+          <img class="t6-art" src="../assets/art/gear.svg" alt="" style="width:70px;right:14%;top:70px;--d:-5s">
+          <span class="t6-bead t6-bead--blue" style="left:18%;top:34px"></span>
+          <span class="t6-badge t6-step__count"><span class="t6-dot t6-dot--blue"></span><b class="t6-num">8</b> ใบ</span>
+        </div>
+        <div class="t6-step__body">
+          <span class="t6-step__no">2</span>
+          <h3 class="t6-h3">ลงมือซ่อม</h3>
+          <p class="t6-step__text">ช่างกำลังซ่อมหรือรออะไหล่ ระบบนับเวลาตาม SLA ให้ทุกใบ</p>
+          <div class="t6-step__chips"><span class="t6-chip t6-chip--blue">กำลังซ่อม 5</span><span class="t6-chip t6-chip--amber">รออะไหล่ 3</span></div>
+        </div>
+      </li>
+      <li class="t6-step">
+        <div class="t6-step__panel" aria-hidden="true">
+          <img class="t6-art" src="../assets/art/seal.svg" alt="" style="width:132px;left:calc(50% - 66px);top:24px;--d:-2s">
+          <svg class="t6-spark" style="right:20%;top:28px"><use href="#t6-i-spark"></use></svg>
+          <svg class="t6-spark t6-spark--blue" style="left:20%;top:96px"><use href="#t6-i-spark"></use></svg>
+          <span class="t6-badge t6-step__count"><span class="t6-dot"></span><b class="t6-num">3</b> ใบ</span>
+        </div>
+        <div class="t6-step__body">
+          <span class="t6-step__no">3</span>
+          <h3 class="t6-h3">ตรวจรับและปิดงาน</h3>
+          <p class="t6-step__text">ผู้แจ้งตรวจรับงานและให้คะแนน แล้วระบบปิดใบแจ้งซ่อมให้</p>
+          <div class="t6-step__chips"><span class="t6-chip t6-chip--green">รอตรวจรับ 3</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== JOB LIST + SIDE CARDS ===== -->
+  <section class="t6-sec t6-grid-main" aria-label="งานที่ต้องติดตาม">
+    <article class="t6-card t6-card--col" id="t6-jobs-card" aria-labelledby="t6-jobs-title">
+      <div class="t6-card__head">
+        <div class="t6-card__title">
+          <h2 class="t6-h3" id="t6-jobs-title">ใบแจ้งซ่อมที่ต้องติดตาม</h2>
+          <span class="t6-count">(<span class="t6-num" data-t6-filter-count="t6-jobs">6</span> รายการ)</span>
+        </div>
+        <div class="t6-seg" role="group" aria-label="กรองตามสถานะ" data-t6-filters="t6-jobs">
+          <button type="button" class="t6-seg__btn" data-t6-filter="all" aria-pressed="true">ทั้งหมด <span class="t6-seg__n">6</span></button>
+          <button type="button" class="t6-seg__btn" data-t6-filter="late" aria-pressed="false">เกินกำหนด <span class="t6-seg__n">3</span></button>
+          <button type="button" class="t6-seg__btn" data-t6-filter="doing" aria-pressed="false">กำลังซ่อม <span class="t6-seg__n">2</span></button>
+          <button type="button" class="t6-seg__btn" data-t6-filter="check" aria-pressed="false">รอตรวจรับ <span class="t6-seg__n">1</span></button>
+        </div>
+      </div>
+
+      <div class="t6-jobs-box">
+        <ul class="t6-jobs" id="t6-jobs">
+          <li class="t6-job" data-t6-kind="late parts">
+            <span class="t6-job__ic" title="เครื่องปรับอากาศ"><svg class="t6-ic t6-ic--lg" aria-hidden="true"><use href="#t6-i-snow"></use></svg></span>
+            <div class="t6-job__main">
+              <a class="t6-job__title" href="detail.html">เครื่องปรับอากาศ ชั้น 3 ไม่เย็น</a>
+              <p class="t6-job__meta"><b>SR-202505-0098</b> · อาคาร A ห้อง 301 · สุภาวดี สิทธิ์</p>
+            </div>
+            <div class="t6-job__side">
+              <span><span class="t6-chip t6-chip--amber">รออะไหล่</span></span>
+              <span class="t6-job__prog"><span>ความคืบหน้า 60%</span><span class="t6-meter" role="img" aria-label="ความคืบหน้า 60%"><i style="--v:60%"></i></span></span>
+              <span class="t6-job__due is-late"><b>เกิน 2 วัน</b>13 พ.ค. 2568</span>
+            </div>
+            <svg class="t6-ic t6-job__go" aria-hidden="true"><use href="#t6-i-chev-r"></use></svg>
+          </li>
+          <li class="t6-job" data-t6-kind="late doing">
+            <span class="t6-job__ic t6-job__ic--violet" title="เครือข่าย"><svg class="t6-ic t6-ic--lg" aria-hidden="true"><use href="#t6-i-wifi"></use></svg></span>
+            <div class="t6-job__main">
+              <a class="t6-job__title" href="detail.html">ระบบเครือข่าย ชั้น 2 ช้า</a>
+              <p class="t6-job__meta"><b>SR-202505-0094</b> · อาคาร A ชั้น 2 · อนุชา พรหมมา</p>
+            </div>
+            <div class="t6-job__side">
+              <span><span class="t6-chip t6-chip--blue">กำลังซ่อม</span></span>
+              <span class="t6-job__prog"><span>ความคืบหน้า 45%</span><span class="t6-meter" role="img" aria-label="ความคืบหน้า 45%"><i style="--v:45%"></i></span></span>
+              <span class="t6-job__due is-late"><b>เกิน 2 วัน</b>13 พ.ค. 2568</span>
+            </div>
+            <svg class="t6-ic t6-job__go" aria-hidden="true"><use href="#t6-i-chev-r"></use></svg>
+          </li>
+          <li class="t6-job" data-t6-kind="late wait">
+            <span class="t6-job__ic t6-job__ic--grey" title="เครื่องพิมพ์"><svg class="t6-ic t6-ic--lg" aria-hidden="true"><use href="#t6-i-printer"></use></svg></span>
+            <div class="t6-job__main">
+              <a class="t6-job__title" href="detail.html">เครื่องพิมพ์ กระดาษติด</a>
+              <p class="t6-job__meta"><b>SR-202505-0107</b> · อาคาร B ชั้น 2 · เอกชัย นามวง</p>
+            </div>
+            <div class="t6-job__side">
+              <span><span class="t6-chip t6-chip--amber">รอช่างเริ่มงาน</span></span>
+              <span class="t6-job__prog"><span>ความคืบหน้า 15%</span><span class="t6-meter" role="img" aria-label="ความคืบหน้า 15%"><i style="--v:15%"></i></span></span>
+              <span class="t6-job__due is-late"><b>เกิน 1 วัน</b>14 พ.ค. 2568</span>
+            </div>
+            <svg class="t6-ic t6-job__go" aria-hidden="true"><use href="#t6-i-chev-r"></use></svg>
+          </li>
+          <li class="t6-job" data-t6-kind="doing">
+            <span class="t6-job__ic" title="เครื่องปรับอากาศ"><svg class="t6-ic t6-ic--lg" aria-hidden="true"><use href="#t6-i-snow"></use></svg></span>
+            <div class="t6-job__main">
+              <a class="t6-job__title" href="detail.html">เครื่องปรับอากาศ ห้องประชุมใหญ่ มีน้ำหยด</a>
+              <p class="t6-job__meta"><b>SR-202505-0152</b> · อาคาร A ชั้น 2 · กัลยา แสงดี</p>
+            </div>
+            <div class="t6-job__side">
+              <span><span class="t6-chip t6-chip--blue">กำลังซ่อม</span></span>
+              <span class="t6-job__prog"><span>ความคืบหน้า 70%</span><span class="t6-meter" role="img" aria-label="ความคืบหน้า 70%"><i style="--v:70%"></i></span></span>
+              <span class="t6-job__due"><b>อีก 1 วัน</b>16 พ.ค. 2568</span>
+            </div>
+            <svg class="t6-ic t6-job__go" aria-hidden="true"><use href="#t6-i-chev-r"></use></svg>
+          </li>
+          <li class="t6-job" data-t6-kind="check">
+            <span class="t6-job__ic t6-job__ic--amber" title="ระบบไฟฟ้า"><svg class="t6-ic t6-ic--lg" aria-hidden="true"><use href="#t6-i-bulb"></use></svg></span>
+            <div class="t6-job__main">
+              <a class="t6-job__title" href="detail.html">ไฟห้องประชุม ไม่ติด</a>
+              <p class="t6-job__meta"><b>SR-202505-0123</b> · อาคาร A ห้อง 305 · กัลยา แสงดี</p>
+            </div>
+            <div class="t6-job__side">
+              <span><span class="t6-chip t6-chip--green">รอตรวจรับ</span></span>
+              <span class="t6-job__prog"><span>ความคืบหน้า 90%</span><span class="t6-meter t6-meter--green" role="img" aria-label="ความคืบหน้า 90%"><i style="--v:90%"></i></span></span>
+              <span class="t6-job__due is-today"><b>ครบวันนี้</b>15 พ.ค. 2568</span>
+            </div>
+            <svg class="t6-ic t6-job__go" aria-hidden="true"><use href="#t6-i-chev-r"></use></svg>
+          </li>
+          <li class="t6-job" data-t6-kind="wait">
+            <span class="t6-job__ic t6-job__ic--green" title="คอมพิวเตอร์"><svg class="t6-ic t6-ic--lg" aria-hidden="true"><use href="#t6-i-laptop"></use></svg></span>
+            <div class="t6-job__main">
+              <a class="t6-job__title" href="detail.html">Notebook แบตเตอรี่เสื่อม</a>
+              <p class="t6-job__meta"><b>SR-202505-0153</b> · อาคาร A ห้อง 402 · ธนพล รุ่งเรือง</p>
+            </div>
+            <div class="t6-job__side">
+              <span><span class="t6-chip t6-chip--amber">รอมอบหมาย</span></span>
+              <span class="t6-job__prog"><span>ความคืบหน้า 0%</span><span class="t6-meter" role="img" aria-label="ความคืบหน้า 0%"><i style="--v:0%"></i></span></span>
+              <span class="t6-job__due"><b>อีก 5 วัน</b>20 พ.ค. 2568</span>
+            </div>
+            <svg class="t6-ic t6-job__go" aria-hidden="true"><use href="#t6-i-chev-r"></use></svg>
+          </li>
+        </ul>
+        <div class="t6-empty" data-t6-empty="t6-jobs" hidden>
+          <img src="../assets/art/magnifier.svg" alt="">
+          <b>ไม่พบใบแจ้งซ่อมที่ตรงกับเงื่อนไข</b>
+          <span>ลองเลือก "ทั้งหมด" หรือเปลี่ยนตัวกรอง</span>
+        </div>
+      </div>
+
+      <div class="t6-card__foot">
+        <span>เรียงตามวันครบกำหนด · งานที่เกินกำหนดขึ้นก่อน</span>
+        <a class="t6-link" href="list.html">ดูใบแจ้งซ่อมทั้ง 26 ใบ<svg class="t6-ic" aria-hidden="true"><use href="#t6-i-arrow"></use></svg></a>
+      </div>
+    </article>
+
+    <article class="t6-card t6-card--col" aria-labelledby="t6-queue-title">
+      <div class="t6-card__head" style="margin-bottom:8px">
+        <h2 class="t6-h3" id="t6-queue-title">รอคุณตรวจรับ / อนุมัติ</h2>
+        <span class="t6-chip t6-chip--blue t6-chip--plain">5 รายการ</span>
+      </div>
+      <ul class="t6-queue">
+        <li class="t6-queue__item">
+          <span class="t6-queue__ic"><img src="../assets/art/seal.svg" alt=""></span>
+          <span><span class="t6-queue__no">SR-202505-0123</span><a class="t6-queue__title" href="detail.html">ตรวจรับงาน: ไฟห้องประชุม ไม่ติด</a><span class="t6-queue__meta">สำนักงานกลาง · รูปหลังซ่อม 2 ไฟล์</span></span>
+          <span class="t6-queue__time">2 ชม.</span>
+        </li>
+        <li class="t6-queue__item">
+          <span class="t6-queue__ic"><img src="../assets/art/box.svg" alt=""></span>
+          <span><span class="t6-queue__no">SR-202505-0098</span><a class="t6-queue__title" href="detail.html">อนุมัติซื้ออะไหล่: คอมเพรสเซอร์ 24,000 BTU</a><span class="t6-queue__meta">สำนักงานกลาง · ใบเสนอราคา.pdf</span></span>
+          <span class="t6-queue__time">5 ชม.</span>
+        </li>
+        <li class="t6-queue__item">
+          <span class="t6-queue__ic"><img src="../assets/art/calendar.svg" alt=""></span>
+          <span><span class="t6-queue__no">PM-2568-014</span><a class="t6-queue__title" href="#" data-t6-demo="ตรวจรับงาน PM-2568-014 (ยังไม่รวมในตัวอย่าง)">ตรวจรับงาน PM: เครื่องปรับอากาศ อาคาร B</a><span class="t6-queue__meta">อาคาร B · checklist-PM-014.pdf</span></span>
+          <span class="t6-queue__time">1 วัน</span>
+        </li>
+        <li class="t6-queue__item">
+          <span class="t6-queue__ic"><img src="../assets/art/docs.svg" alt=""></span>
+          <span><span class="t6-queue__no">SR-202505-0116</span><a class="t6-queue__title" href="#" data-t6-demo="คำขอเปลี่ยนเครื่องใหม่ SR-202505-0116 (ยังไม่รวมในตัวอย่าง)">ขอเปลี่ยนเครื่องใหม่: คอมพิวเตอร์ เปิดไม่ติด</a><span class="t6-queue__meta">ฝ่ายบุคคล · ยังไม่แนบผลตรวจเช็ก</span></span>
+          <span class="t6-queue__time">1 วัน</span>
+        </li>
+        <li class="t6-queue__item">
+          <span class="t6-queue__ic"><img src="../assets/art/clipboard.svg" alt=""></span>
+          <span><span class="t6-queue__no">SR-202505-0147</span><a class="t6-queue__title" href="#" data-t6-demo="SR-202505-0147 (ยังไม่รวมในตัวอย่าง)">รอผู้แจ้งประเมิน: โคมไฟทางเดิน ชั้น 1</a><span class="t6-queue__meta">ฝ่ายบุคคล · ปิดงาน 14 พ.ค. 2568</span></span>
+          <span class="t6-queue__time t6-queue__time--late">2 วัน</span>
+        </li>
+      </ul>
+      <div class="t6-card__foot">
+        <span>เรียงตามเวลาที่รอ</span>
+        <a class="t6-link" href="#" data-t6-demo="หน้าคิวตรวจรับ / อนุมัติ (ยังไม่รวมในตัวอย่าง)">ดูคิวทั้งหมด<svg class="t6-ic" aria-hidden="true"><use href="#t6-i-arrow"></use></svg></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== CHART + PM CHECKLIST ===== -->
+  <section class="t6-sec t6-grid-3" aria-label="สถิติและแผน PM">
+    <article class="t6-card t6-chart-card" aria-labelledby="t6-chart-title">
+      <div class="t6-card__head">
+        <div>
+          <h2 class="t6-h3" id="t6-chart-title">แจ้งซ่อม vs ปิดงาน ตามอาคาร</h2>
+          <p class="t6-count">หน่วย: ใบ · 1–15 พ.ค. 2568</p>
+        </div>
+        <div class="t6-keys"><span><i></i>แจ้งซ่อม 128</span><span><i class="is-b"></i>ปิดงาน 102</span></div>
+      </div>
+      <div class="t6-chart" role="img" aria-label="อาคาร A แจ้งซ่อม 52 ปิดงาน 44, อาคาร B แจ้งซ่อม 38 ปิดงาน 30, อาคาร C แจ้งซ่อม 24 ปิดงาน 18, ภายนอก แจ้งซ่อม 14 ปิดงาน 10">
+        <div class="t6-chart__y" aria-hidden="true"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span></div>
+        <div class="t6-chart__plot" aria-hidden="true">
+          <div class="t6-chart__grp"><span class="t6-bar" style="--v:86.7%"><span class="t6-bar__v">52</span></span><span class="t6-bar t6-bar--b" style="--v:73.3%"><span class="t6-bar__v">44</span></span></div>
+          <div class="t6-chart__grp"><span class="t6-bar" style="--v:63.3%"><span class="t6-bar__v">38</span></span><span class="t6-bar t6-bar--b" style="--v:50%"><span class="t6-bar__v">30</span></span></div>
+          <div class="t6-chart__grp"><span class="t6-bar" style="--v:40%"><span class="t6-bar__v">24</span></span><span class="t6-bar t6-bar--b" style="--v:30%"><span class="t6-bar__v">18</span></span></div>
+          <div class="t6-chart__grp"><span class="t6-bar" style="--v:23.3%"><span class="t6-bar__v">14</span></span><span class="t6-bar t6-bar--b" style="--v:16.7%"><span class="t6-bar__v">10</span></span></div>
+        </div>
+        <div class="t6-chart__x" aria-hidden="true"><span>อาคาร A</span><span>อาคาร B</span><span>อาคาร C</span><span>ภายนอก</span></div>
+      </div>
+    </article>
+
+    <article class="t6-card" aria-labelledby="t6-urgent-title">
+      <div class="t6-card__head" style="margin-bottom:6px">
+        <h2 class="t6-h3" id="t6-urgent-title">งานค้างตามความเร่งด่วน</h2>
+        <img src="../assets/art/bolt.svg" alt="" width="34" height="34" style="filter:var(--t6-art-shadow)">
+      </div>
+      <p class="t6-big t6-num">26<small>ใบค้าง · ทุกหน่วยงาน</small></p>
+      <div class="t6-stack" role="img" aria-label="ด่วนมาก 3 ด่วน 7 ปกติ 12 ไม่เร่งด่วน 4">
+        <span style="--v:3;--c:var(--t6-red)"></span>
+        <span style="--v:7;--c:var(--t6-amber)"></span>
+        <span style="--v:12;--c:var(--t6-accent)"></span>
+        <span style="--v:4;--c:#aab5c9"></span>
+      </div>
+      <ul class="t6-legend">
+        <li><i style="--c:var(--t6-red)"></i>ด่วนมาก<b>3</b></li>
+        <li><i style="--c:var(--t6-amber)"></i>ด่วน<b>7</b></li>
+        <li><i style="--c:var(--t6-accent)"></i>ปกติ<b>12</b></li>
+        <li><i style="--c:#aab5c9"></i>ไม่เร่งด่วน<b>4</b></li>
+      </ul>
+      <dl class="t6-minis">
+        <div><dt>เวลาเฉลี่ยจนปิดงาน</dt><dd class="t6-num">1.8 <small>วัน</small></dd></div>
+        <div><dt>ซ่อมซ้ำเดือนนี้</dt><dd class="t6-num">3 <small>ใบ</small></dd></div>
+        <div><dt>ความพึงพอใจผู้แจ้ง</dt><dd class="t6-num">4.6 <small>/ 5</small></dd></div>
+      </dl>
+    </article>
+
+    <article class="t6-card" id="t6-pm" aria-labelledby="t6-pm-title">
+      <div class="t6-card__head" style="margin-bottom:6px">
+        <h2 class="t6-h3" id="t6-pm-title">แผน PM 7 วันข้างหน้า</h2>
+        <span class="t6-chip t6-chip--green t6-chip--plain">ครบกำหนด 5</span>
+      </div>
+      <ul class="t6-checks">
+        <li class="is-done"><span class="t6-check" aria-label="ทำแล้ว"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-check"></use></svg></span><span><b>เครื่องปรับอากาศ อาคาร B</b><small>PM-2568-014 · ส่งผลแล้ว รอตรวจรับ</small></span><span class="t6-when">14 พ.ค.</span></li>
+        <li><span class="t6-check t6-check--todo" aria-label="ยังไม่ทำ"></span><span><b>ลิฟต์โดยสาร อาคาร A</b><small>PM-2568-015 · บริษัทผู้ดูแลลิฟต์</small></span><span class="t6-when">16 พ.ค.</span></li>
+        <li><span class="t6-check t6-check--todo" aria-label="ยังไม่ทำ"></span><span><b>UPS ห้อง Server ชั้น 4</b><small>PM-2568-016 · ทีมไฟฟ้า</small></span><span class="t6-when">17 พ.ค.</span></li>
+        <li><span class="t6-check t6-check--todo" aria-label="ยังไม่ทำ"></span><span><b>ปั๊มน้ำ อาคาร C</b><small>PM-2568-017 · ทีมประปา</small></span><span class="t6-when">19 พ.ค.</span></li>
+        <li><span class="t6-check t6-check--todo" aria-label="ยังไม่ทำ"></span><span><b>ระบบแจ้งเหตุเพลิงไหม้ อาคาร B</b><small>PM-2568-018 · ทีมไฟฟ้า</small></span><span class="t6-when">20 พ.ค.</span></li>
+        <li><span class="t6-check t6-check--todo" aria-label="ยังไม่ทำ"></span><span><b>เครื่องกำเนิดไฟฟ้าสำรอง</b><small>PM-2568-019 · ทีมไฟฟ้า</small></span><span class="t6-when">21 พ.ค.</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ===== QUICK LINKS ===== -->
+  <section class="t6-sec" aria-labelledby="t6-tiles-title">
+    <div class="t6-sec__head t6-sec__head--center">
+      <h2 class="t6-h2" id="t6-tiles-title">ทางลัดที่ใช้บ่อย</h2>
+    </div>
+    <ul class="t6-tiles">
+      <li><div class="t6-tile"><img class="t6-tile__art" src="../assets/art/clipboard.svg" alt=""><a class="t6-h3 t6-tile__title" href="form.html">แจ้งซ่อมใหม่</a><p class="t6-tile__text">กรอกอาการ สถานที่ แนบรูป แล้วส่งให้หัวหน้างานได้ในหน้าเดียว</p></div></li>
+      <li><div class="t6-tile"><img class="t6-tile__art" src="../assets/art/docs.svg" alt=""><a class="t6-h3 t6-tile__title" href="list.html">รายการแจ้งซ่อม</a><p class="t6-tile__text">ค้นหาและกรองใบแจ้งซ่อมทั้งหมดตามสถานะ อาคาร หรือช่าง</p></div></li>
+      <li><div class="t6-tile"><img class="t6-tile__art" src="../assets/art/calendar.svg" alt=""><a class="t6-h3 t6-tile__title" href="#" data-t6-demo="หน้าแผน PM (ยังไม่รวมในตัวอย่าง)">แผนบำรุงรักษา PM</a><p class="t6-tile__text">ดูรอบ PM ที่ใกล้ถึง ส่งผลตรวจเช็ก และตรวจรับงาน PM</p></div></li>
+      <li><div class="t6-tile"><img class="t6-tile__art" src="../assets/art/box.svg" alt=""><a class="t6-h3 t6-tile__title" href="#" data-t6-demo="หน้าทะเบียนครุภัณฑ์ (ยังไม่รวมในตัวอย่าง)">ทะเบียนครุภัณฑ์</a><p class="t6-tile__text">ประวัติการซ่อมของครุภัณฑ์แต่ละชิ้น โอนย้าย และรอจำหน่าย</p></div></li>
+      <li><div class="t6-tile"><img class="t6-tile__art" src="../assets/art/chart.svg" alt=""><a class="t6-h3 t6-tile__title" href="starter.html">รายงานและสถิติ</a><p class="t6-tile__text">สรุปงานซ่อมรายเดือน ค่าซ่อม และงานที่เสร็จตาม SLA</p></div></li>
+      <li><div class="t6-tile"><img class="t6-tile__art" src="../assets/art/book.svg" alt=""><a class="t6-h3 t6-tile__title" href="#" data-t6-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)">คู่มือการใช้งาน</a><p class="t6-tile__text">ขั้นตอนแจ้งซ่อม มอบหมายงาน ตรวจรับ และอนุมัติอะไหล่</p></div></li>
+    </ul>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="t6-sec t6-faq" aria-labelledby="t6-faq-title">
+    <h2 class="t6-faq__title" id="t6-faq-title">คำถาม<br>ที่พบบ่อย</h2>
+    <div class="t6-acc">
+      <details>
+        <summary><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg>แจ้งซ่อมแล้ว ช่างจะเข้ามาเมื่อไร</summary>
+        <p class="t6-acc__body">หัวหน้างานมอบหมายช่างภายใน 4 ชั่วโมงทำการ งานด่วนมากภายใน 1 ชั่วโมง เมื่อมีช่างรับงาน ระบบจะแจ้งผู้แจ้งทางอีเมล</p>
+      </details>
+      <details>
+        <summary><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg>ติดตามสถานะใบแจ้งซ่อมได้ที่ไหน</summary>
+        <p class="t6-acc__body">เปิดเมนู รายการแจ้งซ่อม แล้วค้นหาด้วยเลขที่ใบแจ้ง เช่น SR-202505-0098 หรือชื่อสถานที่</p>
+      </details>
+      <details>
+        <summary><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg>ซ่อมแล้วยังใช้งานไม่ได้ ต้องทำอย่างไร</summary>
+        <p class="t6-acc__body">ตอนตรวจรับให้กด "ไม่รับงาน" และเขียนอาการที่ยังพบ ใบแจ้งจะกลับไปที่ช่างคนเดิมและนับเป็นงานซ่อมซ้ำ</p>
+      </details>
+      <details>
+        <summary><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg>ใครเป็นผู้อนุมัติซื้ออะไหล่</summary>
+        <p class="t6-acc__body">ค่าอะไหล่ไม่เกิน 10,000 บาท หัวหน้างานอนุมัติ เกินจากนั้นส่งต่อให้ผู้อำนวยการกองอนุมัติ</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING BAND ===== -->
+  <section class="t6-cta" aria-labelledby="t6-cta-title">
+    <div>
+      <h2 class="t6-cta__title" id="t6-cta-title">มีอะไรเสียอีกไหม<br>แจ้งซ่อมได้ในหนึ่งนาที</h2>
+      <a class="t6-btn t6-btn--ink t6-btn--lg" href="form.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg>แจ้งซ่อมใหม่</a>
+      <p class="t6-cta__note">หรือโทรศูนย์ซ่อมบำรุง ต่อ 1150 ในเวลาราชการ</p>
+    </div>
+    <div class="t6-cta__stage" aria-hidden="true">
+      <span class="t6-orbit"></span>
+      <img class="t6-art" src="../assets/art/clipboard.svg" alt="" style="width:150px;left:calc(50% - 75px);top:10px;--r:-6deg">
+      <img class="t6-art" src="../assets/art/gear.svg" alt="" style="width:74px;right:6%;top:0;--d:-3s">
+      <img class="t6-art" src="../assets/art/wrench.svg" alt="" style="width:92px;left:4%;top:16px;--r:-8deg;--d:-5s">
+      <svg class="t6-spark" style="right:20%;bottom:16%"><use href="#t6-i-spark"></use></svg>
+      <span class="t6-bead t6-bead--sun" style="left:22%;bottom:10%"></span>
+    </div>
+  </section>
+
+  <footer class="t6-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+
+</body>
+</html>

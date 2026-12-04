@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไม่พบหน้า (404) | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 6 : error.html  (404, no menu)
+
+  Same page for other errors: change the code, the title, the lead and the illustration, e.g.
+    403  "ไม่มีสิทธิ์เข้าถึงหน้านี้"  -> ask the system admin for access      (art: seal.svg)
+    500  "ระบบขัดข้องชั่วคราว"       -> try again in a few minutes, show a ref. no. (art: gear.svg)
+    503  "ปิดปรับปรุงระบบ"          -> show the time the system is back       (art: wrench.svg)
+  The search box sends ?q=… to list.html, which fills its search field from it.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t6-ui.css">
+<script src="../assets/t6-ui.js"></script>
+</head>
+<body class="t6-body">
+<a class="t6-skip" href="#t6-main">ข้ามไปยังเนื้อหา</a>
+<header class="t6-auth-top">
+  <a class="t6-brand" href="dashboard.html" aria-label="SMMS แจ้งซ่อม">
+    <span class="t6-brand__mark" aria-hidden="true"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-wrench"></use></svg></span>
+    <span class="t6-brand__text"><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+  </a>
+  <button type="button" class="t6-icon-btn" data-t6-theme-toggle aria-label="เปลี่ยนโหมดสี">
+    <svg class="t6-ic t6-theme-ic--moon" aria-hidden="true"><use href="#t6-i-moon"></use></svg>
+    <svg class="t6-ic t6-theme-ic--sun" aria-hidden="true"><use href="#t6-i-sun"></use></svg>
+  </button>
+</header>
+
+<main class="t6-error" id="t6-main" tabindex="-1">
+  <div class="t6-error__stage" aria-hidden="true">
+    <span class="t6-orb" style="width:220px;aspect-ratio:1;left:60px;top:12px"></span>
+    <img class="t6-art" src="../assets/art/docs.svg" alt="" style="width:118px;left:58px;top:44px;--r:-10deg;--d:-2s">
+    <img class="t6-art" src="../assets/art/magnifier.svg" alt="" style="width:150px;left:142px;top:62px;--r:6deg">
+    <svg class="t6-spark" style="left:30px;top:30px"><use href="#t6-i-spark"></use></svg>
+    <svg class="t6-spark t6-spark--blue" style="right:36px;top:18px"><use href="#t6-i-spark"></use></svg>
+    <span class="t6-bead" style="right:30px;bottom:40px"></span>
+    <span class="t6-bead t6-bead--blue" style="left:40px;bottom:30px"></span>
+  </div>
+  <p class="t6-error__code" aria-hidden="true">404</p>
+  <h1 class="t6-error__title">ไม่พบหน้าที่คุณต้องการ</h1>
+  <p class="t6-error__lead">ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว (ข้อผิดพลาด 404) ลองค้นหาเลขที่ใบแจ้งซ่อม หรือกลับไปหน้าแรก</p>
+  <form class="t6-search" role="search" action="list.html">
+    <svg class="t6-ic" aria-hidden="true"><use href="#t6-i-search"></use></svg>
+    <label class="t6-sr-only" for="t6-err-q">ค้นหาใบแจ้งซ่อม</label>
+    <input type="search" id="t6-err-q" name="q" placeholder="เช่น SR-202505-0098" autocomplete="off">
+    <button type="submit" class="t6-btn t6-btn--ink t6-btn--sm">ค้นหา</button>
+  </form>
+  <div class="t6-error__actions">
+    <a class="t6-btn t6-btn--ink" href="dashboard.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-home"></use></svg>กลับหน้าแรก</a>
+    <button type="button" class="t6-btn t6-btn--soft" onclick="history.back()"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-arrow-l"></use></svg>ย้อนกลับ</button>
+  </div>
+  <nav class="t6-error__links" aria-label="ลิงก์ที่ใช้บ่อย">
+    <a class="t6-btn t6-btn--ghost t6-btn--sm" href="list.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-doc"></use></svg>รายการแจ้งซ่อม</a>
+    <a class="t6-btn t6-btn--ghost t6-btn--sm" href="form.html"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-plus"></use></svg>แจ้งซ่อมใหม่</a>
+    <a class="t6-btn t6-btn--ghost t6-btn--sm" href="#" data-t6-demo="คู่มือการใช้งาน (ยังไม่รวมในตัวอย่าง)"><svg class="t6-ic" aria-hidden="true"><use href="#t6-i-help"></use></svg>คู่มือการใช้งาน</a>
+  </nav>
+</main>
+<p class="t6-auth-foot">ติดปัญหาการใช้งาน โทร 1150 · SMMS เวอร์ชัน 1.0.0</p>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # UI Template สำหรับระบบงานภายในองค์กร
 
-ชุด UI template 4 แบบ สำหรับใช้เป็น "แบบ" ให้ AI (เช่น Claude Code) สร้างระบบใหม่ หรือปรับหน้าจอระบบเดิมให้หน้าตาเหมือนกันทั้งระบบ
+ชุด UI template 6 แบบ สำหรับใช้เป็น "แบบ" ให้ AI (เช่น Claude Code) สร้างระบบใหม่ หรือปรับหน้าจอระบบเดิมให้หน้าตาเหมือนกันทั้งระบบ
 
 - เป็น HTML + CSS + JavaScript ล้วน ไม่ต้อง build และไม่พึ่ง framework
 - แต่ละชุดมี CSS 1 ไฟล์ + JS 1 ไฟล์ แยกจากกันเด็ดขาด
@@ -15,6 +15,8 @@
 | [Template 2](template2/) | เมนูแบบแท็บด้านบน สีฟ้าสด พื้นลายตาราง | Inter + Noto Sans Thai | `t2-` / `window.T2` | หน้าแรก, login, dashboard, list, form | ครบชุดหลัก |
 | [Template 3](template3/) | ออกแบบ Template 1 ใหม่ให้ดูนุ่มและเรียบขึ้น | IBM Plex Sans Thai | `t3-` / `window.T3` | dashboard | ตัวอย่าง (ยังไม่ครบ) |
 | [Template 4](template4/) | โทน "สตูดิโอ" อบอุ่น พื้นครีม/ดำ สีแดงคอรัล กล่องแดงเน้นคำ แถบตัวเลขสีเหลือง | Anuphan | `t4-` / `window.T4` | 8 หน้า | ครบชุด |
+| [Template 5](template5/) | "Workspace" ขาว-ส้ม การ์ดลอย ไอคอนเมนูหลายสี ตัวเลขสีสด มีหน้าทำงาน 3 ช่องสำหรับแบบตรวจเช็ก | Prompt | `t5-` / `window.T5` | 9 หน้า | ครบชุด |
+| [Template 6](template6/) | "Soft shelf" ฟ้าอ่อน เมนูเม็ดยาด้านบน (ไม่มีเมนูซ้าย) การ์ดขาวมุมโค้งมาก ภาพประกอบ 3 มิติแบบดินปั้น ดูเป็นมิตร | Prompt + IBM Plex Sans Thai | `t6-` / `window.T6` | 8 หน้า | ครบชุด |
 
 ### Template 1 — DS UI Kit
 
@@ -54,6 +56,27 @@
 - มีเมนูย่อย, select แบบพิมพ์ค้นหา, ปฏิทินไทย (พ.ศ.), ตรวจช่องบังคับในฟอร์ม, หน้าต่างยืนยัน
 - คู่มือ + prompt สำเร็จรูป: [`template4/README.md`](template4/README.md) (หัวข้อ 10)
 
+### Template 5 — Workspace
+
+| โหมดสว่าง | โหมดมืด |
+|---|---|
+| ![Template 5 โหมดสว่าง](docs/screenshots/template5-light.png) | ![Template 5 โหมดมืด](docs/screenshots/template5-dark.png) |
+
+- หน้า: `dashboard` `list` `form` `detail` `checklist` (หน้าทำงาน 3 ช่อง: หมวด / รายการ / ฟอร์มคำตอบ) `login` `error` `print` (เอกสาร A4) `starter`
+- มีเมนูย่อย, ย่อเมนูเหลือแต่ไอคอน, select แบบพิมพ์ค้นหา, ปฏิทินไทย (พ.ศ.), ตรวจช่องบังคับ, บันทึกฉบับร่างอัตโนมัติ (ตัวอย่าง), หน้าต่างยืนยัน
+- คู่มือ + prompt สำเร็จรูป: [`template5/README.md`](template5/README.md) (หัวข้อ 10)
+
+### Template 6 — Soft shelf
+
+| โหมดสว่าง | โหมดมืด |
+|---|---|
+| ![Template 6 โหมดสว่าง](docs/screenshots/template6-light.png) | ![Template 6 โหมดมืด](docs/screenshots/template6-dark.png) |
+
+- หน้า: `dashboard` `list` `form` `detail` `login` `error` `print` (เอกสาร A4) `starter`
+- เมนูอยู่แถบบน (เหมาะกับระบบที่มีเมนูไม่เกิน 6 รายการ) · ภาพประกอบ SVG 11 ภาพที่วาดขึ้นสำหรับชุดนี้ใน `assets/art/`
+- มี select แบบพิมพ์ค้นหา, ปฏิทินไทย (พ.ศ.), ตรวจช่องบังคับ, ขั้นตอนการกรอกด้านข้างฟอร์ม, บันทึกฉบับร่างอัตโนมัติ (ตัวอย่าง), หน้าต่างยืนยัน
+- คู่มือ + prompt สำเร็จรูป: [`template6/README.md`](template6/README.md) (หัวข้อ 10)
+
 ## โครงสร้าง repo
 
 ```
@@ -65,7 +88,9 @@ template/
 ├─ template1/           assets/ (ds-ui.css, ds-ui.js) · pages/ · examples/
 ├─ template2/           README.md · assets/ (t2-ui.css, t2-ui.js, logo.svg) · pages/
 ├─ template3/           assets/ (t3-ui.css, t3-ui.js) · pages/dashboard.html
-└─ template4/           README.md · assets/ (t4-ui.css, t4-ui.js) · pages/
+├─ template4/           README.md · assets/ (t4-ui.css, t4-ui.js) · pages/
+├─ template5/           README.md · assets/ (t5-ui.css, t5-ui.js) · pages/
+└─ template6/           README.md · assets/ (t6-ui.css, t6-ui.js, art/) · pages/
 ```
 
 ## เปิดดูตัวอย่าง
@@ -87,6 +112,8 @@ git clone https://github.com/NarakTH/template.git C:\inetpub\wwwroot\template
    - Template 1 → [`PROMPTS.md`](PROMPTS.md)
    - Template 2 → [`template2/README.md`](template2/README.md) หัวข้อ 10
    - Template 4 → [`template4/README.md`](template4/README.md) หัวข้อ 10
+   - Template 5 → [`template5/README.md`](template5/README.md) หัวข้อ 10
+   - Template 6 → [`template6/README.md`](template6/README.md) หัวข้อ 10
 3. แทนค่าในวงเล็บ `{...}` ให้ครบ เช่น ชื่อระบบ, stack, ฐานข้อมูล, รายการหน้า
 4. ให้ AI ทำทีละขั้น วางแผนก่อน แล้วทำ layout กลาง แล้วจึงทำทีละหน้า และสำรองหรือ commit งานเดิมก่อนเริ่มเสมอ
 
@@ -102,8 +129,8 @@ UI ทั้งหมดใช้ Template 4 ที่ C:\inetpub\wwwroot\templa
 
 ## ข้อควรรู้
 
-- **ห้ามผสมชุด:** คลาส `ds-` `t2-` `t3-` `t4-` และไฟล์ CSS/JS ของแต่ละชุดใช้ร่วมกันไม่ได้
+- **ห้ามผสมชุด:** คลาส `ds-` `t2-` `t3-` `t4-` `t5-` `t6-` และไฟล์ CSS/JS ของแต่ละชุดใช้ร่วมกันไม่ได้
 - **ข้อมูลสมมติ:** ชื่อระบบ (SMMS, Service Hub), ชื่อคน, อีเมล, เลขที่เอกสาร และตัวเลขทั้งหมดในหน้าตัวอย่างเป็นข้อมูลสมมติ ต้องแทนด้วยข้อมูลจริงก่อนใช้งาน
 - **ฟอนต์:** ทุกชุดโหลดฟอนต์จาก Google Fonts เครื่องที่ไม่มีอินเทอร์เน็ตต้องเก็บไฟล์ฟอนต์ไว้ในระบบเอง
-- **ค่าที่จำในเบราว์เซอร์:** โหมดสี การย่อเมนู และเมนูย่อยที่เปิดค้างไว้ จำไว้ใน `localStorage` (เช่น `t4-theme`, `t4-nav`)
-- **ที่มาของหน้าตา:** Template 2 ได้แรงบันดาลใจจาก gsd.opdc.go.th และ Template 4 จาก tubhool.com โดยไม่ได้นำโลโก้ ข้อความ หรือรูปของต้นฉบับมาใช้ รายละเอียดอยู่ในหัวข้อ 1 ของ README แต่ละชุด
+- **ค่าที่จำในเบราว์เซอร์:** โหมดสี การย่อเมนู และเมนูย่อยที่เปิดค้างไว้ จำไว้ใน `localStorage` (เช่น `t4-theme`, `t5-side`)
+- **ที่มาของหน้าตา:** Template 2 ได้แรงบันดาลใจจาก gsd.opdc.go.th, Template 4 จาก tubhool.com, Template 5 จากภาพหน้าจอระบบที่ปรึกษาที่ผู้ใช้ส่งมา และ Template 6 จาก bookscap.com โดยไม่ได้นำโลโก้ ข้อความ หรือรูปของต้นฉบับมาใช้ (ภาพประกอบของ Template 6 วาดขึ้นใหม่ทั้งหมด) รายละเอียดอยู่ในหัวข้อ 1 ของ README แต่ละชุด
