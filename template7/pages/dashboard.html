@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพรวม | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 7 : dashboard.html  (ภาพรวม)  — PREVIEW, the only page so far
+
+  Look: "สมุดเดคอ" (decorated notebook): graph paper, one pastel sheet per
+  subject under patterned tape, photos with a white rim, headings over a
+  highlighter stroke, ruled white slips, die-cut stickers. The rules are at the
+  top of assets/t7-ui.css.
+
+  Same SMMS sample data as Templates 1 and 3-6: every name, number and date is
+  SAMPLE data that a real system renders on the server. The three photos
+  (assets/photos) and the stickers (assets/stickers) were drawn for this kit; in
+  a real system the photo is the picture attached to the ticket.
+
+  Shell: a.t7-skip, header.t7-top (brand, nav#t7-nav, actions, pop-overs),
+         main#t7-main.t7-wrap, footer.t7-foot
+  Page:  .t7-hero (title + date, .t7-kpis slip, stickers)
+         .t7-grid of .t7-sheet:
+           3 photo sheets, one per stage of the work (sky, sun, grape)
+           PM planner, two columns wide (mint) · approvals (coral)
+           chart by building / by type (aqua) · most repaired (peach) · urgency (lime)
+  Charts are plain HTML: --v = length of the bar in %, --n = share of a part.
+  Icons: <use href="#t7-i-NAME">, the sprite comes from t7-ui.js.
+  Demo only: elements with data-t7-demo show a toast; remove in a real system.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/t7-ui.css">
+<script src="../assets/t7-ui.js"></script>
+</head>
+<body class="t7-body">
+<a class="t7-skip" href="#t7-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR. Each menu item carries the colour class of its subject; aria-current="page" on the item of this page ===== -->
+<header class="t7-top">
+  <div class="t7-wrap t7-top__in">
+    <a class="t7-brand" href="dashboard.html" aria-label="SMMS ระบบแจ้งซ่อม หน้าภาพรวม">
+      <img class="t7-st" src="../assets/stickers/wrench.svg" alt="" width="46" height="46">
+      <span><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t7-nav" id="t7-nav" aria-label="เมนูหลัก">
+      <a class="t7-nav__link t7-indigo" href="dashboard.html" aria-current="page">ภาพรวม</a>
+      <a class="t7-nav__link t7-sky" href="#" data-t7-demo="ตัวอย่างชุดนี้มีเฉพาะหน้าภาพรวม ยังไม่มีหน้ารายการแจ้งซ่อม">รายการแจ้งซ่อม<span class="t7-nav__n" aria-label="เกินกำหนด 9 ใบ" title="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t7-nav__link t7-mint" href="#" data-t7-demo="ตัวอย่างชุดนี้มีเฉพาะหน้าภาพรวม ยังไม่มีหน้าแผน PM">แผน PM</a>
+      <a class="t7-nav__link t7-peach" href="#" data-t7-demo="ตัวอย่างชุดนี้มีเฉพาะหน้าภาพรวม ยังไม่มีหน้าครุภัณฑ์">ครุภัณฑ์</a>
+      <a class="t7-nav__link t7-aqua" href="#" data-t7-demo="ตัวอย่างชุดนี้มีเฉพาะหน้าภาพรวม ยังไม่มีหน้ารายงาน">รายงาน</a>
+    </nav>
+
+    <div class="t7-top__end">
+      <a class="t7-round t7-top__search" href="#" data-t7-demo="ตัวอย่างชุดนี้มีเฉพาะหน้าภาพรวม ยังไม่มีหน้าค้นหา" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหาใบแจ้งซ่อม"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-search"></use></svg></a>
+      <button type="button" class="t7-round" data-t7-theme-toggle aria-label="เปลี่ยนเป็นโหมดมืด">
+        <svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg>
+        <svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg>
+      </button>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-round" data-t7-pop="t7-noti" aria-expanded="false" aria-controls="t7-noti" aria-label="การแจ้งเตือน ใหม่ 3 รายการ" title="การแจ้งเตือน">
+          <svg class="t7-ic" aria-hidden="true"><use href="#t7-i-bell"></use></svg><span class="t7-round__n" aria-hidden="true">3</span>
+        </button>
+        <div class="t7-pop t7-sun" id="t7-noti" hidden>
+          <p class="t7-pop__head">การแจ้งเตือน <small>ใหม่ 3 รายการ</small></p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0098 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/box.svg" alt=""><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16&nbsp;พ.ค. ให้ <span class="t7-code">SR-202505-0098</span><small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0153 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/battery.svg" alt=""><span>แจ้งซ่อมใหม่ Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="เปิดงาน PM-2568-014 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร&nbsp;B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-user" data-t7-pop="t7-user-pop" aria-expanded="false" aria-controls="t7-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t7-avatar" aria-hidden="true">สช</span>
+          <span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t7-pop t7-pop--sm t7-indigo" id="t7-user-pop" hidden>
+          <p class="t7-pop__head">สมชาย ใจดี</p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าข้อมูลของฉัน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="คู่มือการใช้งาน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+            <li class="t7-phone"><button type="button" class="t7-pop__item" data-t7-theme-toggle><svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg><svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg><span class="t7-only-light">โหมดมืด</span><span class="t7-only-dark">โหมดสว่าง</span></button></li>
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t7-pop__item" href="#" data-t7-demo="ออกจากระบบ (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t7-btn t7-btn--hot t7-top__cta" href="#" data-t7-demo="ตัวอย่างชุดนี้มีเฉพาะหน้าภาพรวม ยังไม่มีแบบฟอร์มแจ้งซ่อม"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t7-round t7-menu-btn" data-t7-menu aria-expanded="false" aria-controls="t7-nav" aria-label="เปิดเมนู"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t7-wrap" id="t7-main">
+
+  <!-- ===== TODAY: title, date, the four figures. --x --y --w --r place a sticker; --far / --mid / --near = the order they leave in when there is less room ===== -->
+  <section class="t7-hero" aria-labelledby="t7-title">
+    <div class="t7-stickers t7-stickers--l" aria-hidden="true">
+      <img class="t7-st t7-st--near" src="../assets/stickers/toolbox.svg" alt="" style="--x:6px;--y:20px;--w:112px;--r:-7deg;--i:1">
+      <img class="t7-st t7-st--mid" src="../assets/stickers/bolt.svg" alt="" style="--x:138px;--y:-6px;--w:62px;--r:6deg;--i:3">
+      <img class="t7-st t7-st--mid" src="../assets/stickers/pencil.svg" alt="" style="--x:130px;--y:74px;--w:66px;--i:5">
+      <img class="t7-st t7-st--far" src="../assets/stickers/gear.svg" alt="" style="--x:214px;--y:32px;--w:60px;--r:10deg;--i:7">
+    </div>
+
+    <div class="t7-hero__mid">
+      <h1 class="t7-hero__title" id="t7-title">งานซ่อมวันนี้ <span class="t7-date">พฤหัสบดีที่ 15 พ.ค. 2568</span></h1>
+      <div class="t7-kpis">
+        <a class="t7-kpi t7-sky" href="#" data-t7-demo="รายการแจ้งซ่อมเดือนนี้ (ยังไม่มีในตัวอย่าง)"><span class="t7-kpi__label">แจ้งซ่อมเดือนนี้</span><span class="t7-kpi__num"><b>128</b>ใบ</span></a>
+        <a class="t7-kpi t7-sun" href="#" data-t7-demo="รายการที่ยังไม่ปิดงาน (ยังไม่มีในตัวอย่าง)"><span class="t7-kpi__label">ยังไม่ปิดงาน</span><span class="t7-kpi__num"><b>26</b>ใบ</span></a>
+        <a class="t7-kpi t7-kpi--red t7-coral" href="#" data-t7-demo="รายการที่เกินกำหนด (ยังไม่มีในตัวอย่าง)"><span class="t7-kpi__label">เกินกำหนด</span><span class="t7-kpi__num"><b>9</b>ใบ</span></a>
+        <a class="t7-kpi t7-mint" href="#t7-pm"><span class="t7-kpi__label">PM ใน 7 วัน</span><span class="t7-kpi__num"><b>5</b>รายการ</span></a>
+        <a class="t7-btn t7-btn--sun" href="#" data-t7-demo="รายการที่เกินกำหนด 9 ใบ (ยังไม่มีในตัวอย่าง)">ดูงานเกินกำหนด</a>
+      </div>
+    </div>
+
+    <div class="t7-stickers t7-stickers--r" aria-hidden="true">
+      <img class="t7-st t7-st--near" src="../assets/stickers/clipboard.svg" alt="" style="--x:6px;--y:14px;--w:114px;--r:6deg;--i:2">
+      <img class="t7-st t7-st--mid" src="../assets/stickers/bulb.svg" alt="" style="--x:140px;--y:-8px;--w:64px;--r:-8deg;--i:4">
+      <img class="t7-st t7-st--mid" src="../assets/stickers/magnifier.svg" alt="" style="--x:134px;--y:76px;--w:62px;--r:4deg;--i:6">
+      <img class="t7-st t7-st--far" src="../assets/stickers/plane.svg" alt="" style="--x:212px;--y:28px;--w:66px;--i:8">
+    </div>
+  </section>
+
+  <div class="t7-grid">
+
+    <!-- ===== STAGE 1 ===== the photo is the picture of the most urgent ticket of the stage, the first row of the slip is the same ticket -->
+    <article class="t7-sheet t7-sheet--lift t7-sky" aria-labelledby="t7-s1">
+      <div class="t7-sheet__in t7-sheet__in--photo">
+        <figure class="t7-photo">
+          <img src="../assets/photos/job-printer.svg" alt="เครื่องพิมพ์มีกระดาษยับติดอยู่ที่ช่องจ่ายกระดาษ ไฟเตือนสีแดงติด" width="640" height="320">
+          <span class="t7-label" style="--label:#0a66a8"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-camera"></use></svg>รูปจากผู้แจ้ง</span>
+          <figcaption class="t7-photo__cap"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0107 (ยังไม่มีในตัวอย่าง)">เครื่องพิมพ์ กระดาษติด อาคาร&nbsp;B ชั้น&nbsp;2</a></figcaption>
+        </figure>
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-s1">รับแจ้งและมอบหมาย</h2><p class="t7-sum"><b>15</b>ใบ</p></div>
+        <div class="t7-sheet__acts">
+          <a class="t7-btn t7-btn--dash" href="#" data-t7-demo="ใบแจ้งซ่อมขั้นรับแจ้งทั้ง 15 ใบ (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-list"></use></svg>ดูทั้งหมด</a>
+          <a class="t7-btn t7-btn--hot t7-btn--stick" href="#" data-t7-demo="หน้ามอบหมายช่าง (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-user-plus"></use></svg>มอบหมายช่าง</a>
+        </div>
+        <div class="t7-slip t7-slip--ruled">
+          <p class="t7-slip__head"><span><span class="t7-hl t7-hl--wait">รอมอบหมาย 4</span><span class="t7-hl t7-hl--wait">รอช่างเริ่มงาน 11</span></span><span>กำหนดเสร็จ</span></p>
+          <ul>
+            <li class="t7-row is-first"><img class="t7-st" src="../assets/stickers/printer.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0107 (ยังไม่มีในตัวอย่าง)">เครื่องพิมพ์ กระดาษติด</a><small>SR-202505-0107 · อาคาร&nbsp;B ชั้น&nbsp;2</small></div><span class="t7-hl t7-hl--late">เกิน 1 วัน</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/laptop.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0116 (ยังไม่มีในตัวอย่าง)">คอมพิวเตอร์ เปิดไม่ติด</a><small>SR-202505-0116 · อาคาร&nbsp;A ชั้น&nbsp;1</small></div><span class="t7-hl t7-hl--wait">วันนี้</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/laptop.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0115 (ยังไม่มีในตัวอย่าง)">Notebook จอดับ</a><small>SR-202505-0115 · อาคาร&nbsp;A ชั้น&nbsp;4</small></div><span class="t7-hl t7-hl--wait">วันนี้</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/chair.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0125 (ยังไม่มีในตัวอย่าง)">เก้าอี้สำนักงาน ล้อชำรุด</a><small>SR-202505-0125 · อาคาร&nbsp;B ชั้น&nbsp;1</small></div><span class="t7-hl t7-hl--wait">วันนี้</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/battery.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0153 (ยังไม่มีในตัวอย่าง)">Notebook แบตเตอรี่เสื่อม</a><small>SR-202505-0153 · อาคาร&nbsp;A ห้อง&nbsp;402</small></div><span class="t7-hl t7-hl--none">อีก 5 วัน</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== STAGE 2 ===== -->
+    <article class="t7-sheet t7-sheet--lift t7-sun" aria-labelledby="t7-s2">
+      <div class="t7-sheet__in t7-sheet__in--photo">
+        <figure class="t7-photo">
+          <img src="../assets/photos/job-aircon.svg" alt="เครื่องปรับอากาศเปิดฝาค้างไว้ น้ำหยดลงถังด้านล่าง มีบันไดและกล่องเครื่องมืออยู่ข้าง ๆ" width="640" height="320">
+          <span class="t7-label" style="--label:#8a4b00"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-camera"></use></svg>รูปจากช่าง</span>
+          <figcaption class="t7-photo__cap"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0098 (ยังไม่มีในตัวอย่าง)">เครื่องปรับอากาศ ชั้น&nbsp;3 ไม่เย็น ห้อง&nbsp;301</a></figcaption>
+        </figure>
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-s2">กำลังซ่อม</h2><p class="t7-sum"><b>8</b>ใบ</p></div>
+        <div class="t7-sheet__acts">
+          <a class="t7-btn t7-btn--dash" href="#" data-t7-demo="ใบแจ้งซ่อมขั้นกำลังซ่อมทั้ง 8 ใบ (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-list"></use></svg>ดูทั้งหมด</a>
+          <a class="t7-btn t7-btn--hot t7-btn--stick" href="#" data-t7-demo="หน้าบันทึกความคืบหน้า (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-edit"></use></svg>บันทึกความคืบหน้า</a>
+        </div>
+        <div class="t7-slip t7-slip--ruled">
+          <p class="t7-slip__head"><span><span class="t7-hl t7-hl--doing">กำลังซ่อม 5</span><span class="t7-hl t7-hl--wait">รออะไหล่ 3</span></span><span>กำหนดเสร็จ</span></p>
+          <ul>
+            <li class="t7-row is-first"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0098 (ยังไม่มีในตัวอย่าง)">เครื่องปรับอากาศ ชั้น&nbsp;3 ไม่เย็น</a><small>SR-202505-0098 · รออะไหล่</small></div><span class="t7-hl t7-hl--late">เกิน 2 วัน</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/router.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0094 (ยังไม่มีในตัวอย่าง)">ระบบเครือข่าย ชั้น&nbsp;2 ช้า</a><small>SR-202505-0094 · อาคาร&nbsp;A ชั้น&nbsp;2</small></div><span class="t7-hl t7-hl--late">เกิน 2 วัน</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0152 (ยังไม่มีในตัวอย่าง)">เครื่องปรับอากาศ ห้องประชุมใหญ่ มีน้ำหยด</a><small>SR-202505-0152 · อาคาร&nbsp;A ชั้น&nbsp;2</small></div><span class="t7-hl t7-hl--none">อีก 1 วัน</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/tap.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0139 (ยังไม่มีในตัวอย่าง)">ก๊อกน้ำ ห้องน้ำชั้น&nbsp;1 รั่ว</a><small>SR-202505-0139 · อาคาร&nbsp;C ชั้น&nbsp;1</small></div><span class="t7-hl t7-hl--none">อีก 2 วัน</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== STAGE 3 ===== -->
+    <article class="t7-sheet t7-sheet--lift t7-grape t7-sheet--last" aria-labelledby="t7-s3">
+      <div class="t7-sheet__in t7-sheet__in--photo">
+        <figure class="t7-photo">
+          <img src="../assets/photos/job-meeting-room.svg" alt="ห้องประชุมหลังซ่อม โคมไฟทั้งสามดวงติดสว่างเหนือโต๊ะประชุม" width="640" height="320">
+          <span class="t7-label" style="--label:#0b7249"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-check"></use></svg>รูปหลังซ่อม</span>
+          <figcaption class="t7-photo__cap"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0123 (ยังไม่มีในตัวอย่าง)">ไฟห้องประชุม ไม่ติด ห้อง&nbsp;305</a></figcaption>
+        </figure>
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-s3">รอตรวจรับ</h2><p class="t7-sum"><b>3</b>ใบ</p></div>
+        <div class="t7-sheet__acts">
+          <a class="t7-btn t7-btn--dash" href="#" data-t7-demo="ใบแจ้งซ่อมขั้นรอตรวจรับทั้ง 3 ใบ (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-list"></use></svg>ดูทั้งหมด</a>
+          <a class="t7-btn t7-btn--hot t7-btn--stick" href="#" data-t7-demo="หน้าตรวจรับงาน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-check"></use></svg>ตรวจรับงาน</a>
+        </div>
+        <div class="t7-slip t7-slip--ruled">
+          <p class="t7-slip__head"><span><span class="t7-hl t7-hl--done">ซ่อมเสร็จแล้ว 3</span></span><span>กำหนดเสร็จ</span></p>
+          <ul>
+            <li class="t7-row is-first"><img class="t7-st" src="../assets/stickers/bulb.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0123 (ยังไม่มีในตัวอย่าง)">ไฟห้องประชุม ไม่ติด</a><small>SR-202505-0123 · อาคาร&nbsp;A ห้อง&nbsp;305</small></div><span class="t7-hl t7-hl--wait">วันนี้</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/door.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0131 (ยังไม่มีในตัวอย่าง)">ประตูห้องเก็บเอกสาร ปิดไม่สนิท</a><small>SR-202505-0131 · อาคาร&nbsp;C ชั้น&nbsp;1</small></div><span class="t7-hl t7-hl--none">อีก 1 วัน</span></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/fan.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0136 (ยังไม่มีในตัวอย่าง)">พัดลมดูดอากาศ ห้องครัว เสียงดัง</a><small>SR-202505-0136 · อาคาร&nbsp;B ชั้น&nbsp;1</small></div><span class="t7-hl t7-hl--none">อีก 3 วัน</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== PM: the next seven days as a planner ===== -->
+    <article class="t7-sheet t7-sheet--two t7-wide t7-mint" id="t7-pm" aria-labelledby="t7-pm-title">
+      <div class="t7-sheet__in">
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-pm-title">แผน PM 7 วันข้างหน้า</h2>
+          <a class="t7-btn t7-btn--dash" href="#" data-t7-demo="หน้าแผน PM ทั้งเดือน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-list"></use></svg>ดูแผนทั้งเดือน</a></div>
+        <div class="t7-slip">
+          <ol class="t7-plan">
+            <li class="t7-day is-today"><p class="t7-day__date"><b>15</b>วันนี้</p><p class="t7-day__none"><span>ไม่มีงาน PM</span></p></li>
+            <li class="t7-day"><p class="t7-day__date"><b>16</b>ศ.</p><a class="t7-day__job" href="#" data-t7-demo="เปิดงาน PM-2568-015 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/lift.svg" alt=""><b>ลิฟต์โดยสาร อาคาร&nbsp;A</b><small>บริษัทผู้ดูแลลิฟต์</small><span class="t7-day__time">09:00 น.</span></a></li>
+            <li class="t7-day is-off"><p class="t7-day__date"><b>17</b>ส.</p><a class="t7-day__job" href="#" data-t7-demo="เปิดงาน PM-2568-016 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/battery.svg" alt=""><b>UPS ห้อง Server ชั้น&nbsp;4</b><small>ทีมไฟฟ้า</small><span class="t7-day__time">08:00 น.</span></a></li>
+            <li class="t7-day is-off"><p class="t7-day__date"><b>18</b>อา.</p><p class="t7-day__none"><span>ไม่มีงาน PM</span></p></li>
+            <li class="t7-day"><p class="t7-day__date"><b>19</b>จ.</p><a class="t7-day__job" href="#" data-t7-demo="เปิดงาน PM-2568-017 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/tap.svg" alt=""><b>ปั๊มน้ำ อาคาร&nbsp;C</b><small>ทีมประปา</small><span class="t7-day__time">13:30 น.</span></a></li>
+            <li class="t7-day"><p class="t7-day__date"><b>20</b>อ.</p><a class="t7-day__job" href="#" data-t7-demo="เปิดงาน PM-2568-018 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/extinguisher.svg" alt=""><b>ระบบแจ้งเหตุเพลิงไหม้ อาคาร&nbsp;B</b><small>ทีมไฟฟ้า</small><span class="t7-day__time"><span class="t7-hl t7-hl--wait">ยังไม่นัด</span></span></a></li>
+            <li class="t7-day"><p class="t7-day__date"><b>21</b>พ.</p><a class="t7-day__job" href="#" data-t7-demo="เปิดงาน PM-2568-019 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/bolt.svg" alt=""><b>เครื่องกำเนิดไฟฟ้าสำรอง</b><small>ทีมไฟฟ้า</small><span class="t7-day__time"><span class="t7-hl t7-hl--wait">ยังไม่นัด</span></span></a></li>
+          </ol>
+          <div class="t7-plan__foot"><span>PM เดือนนี้ทำแล้ว <b>11 จาก 17 รายการ</b></span><span class="t7-meter" role="img" aria-label="ทำแล้ว 11 จาก 17 รายการ"><i style="--v:64.7%"></i></span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== APPROVALS ===== -->
+    <article class="t7-sheet t7-coral" aria-labelledby="t7-ap-title">
+      <div class="t7-sheet__in">
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-ap-title">รอคุณตรวจและอนุมัติ</h2><p class="t7-sum"><b>5</b>เรื่อง</p></div>
+        <div class="t7-slip t7-slip--ruled" style="--row:67px">
+          <ul>
+            <li class="t7-row" style="border-top:0"><img class="t7-st" src="../assets/stickers/bulb.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0123 (ยังไม่มีในตัวอย่าง)">ไฟห้องประชุม ไม่ติด</a><small>SR-202505-0123 · รอ&nbsp;2&nbsp;ชม.</small></div><button type="button" class="t7-btn t7-btn--dash t7-btn--sm" data-t7-demo="หน้าตรวจรับงาน SR-202505-0123 (ยังไม่มีในตัวอย่าง)">ตรวจรับ</button></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/box.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0098 (ยังไม่มีในตัวอย่าง)">คอมเพรสเซอร์ 24,000&nbsp;BTU</a><small>SR-202505-0098 · รอ&nbsp;5&nbsp;ชม.</small></div><button type="button" class="t7-btn t7-btn--dash t7-btn--sm" data-t7-demo="หน้าอนุมัติซื้ออะไหล่ SR-202505-0098 (ยังไม่มีในตัวอย่าง)">อนุมัติซื้อ</button></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดงาน PM-2568-014 (ยังไม่มีในตัวอย่าง)">เครื่องปรับอากาศ อาคาร&nbsp;B</a><small>PM-2568-014 · รอ&nbsp;1&nbsp;วัน</small></div><button type="button" class="t7-btn t7-btn--dash t7-btn--sm" data-t7-demo="หน้าตรวจรับงาน PM-2568-014 (ยังไม่มีในตัวอย่าง)">ตรวจรับ PM</button></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/laptop.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0116 (ยังไม่มีในตัวอย่าง)">คอมพิวเตอร์ เปิดไม่ติด</a><small>ขอเปลี่ยนเครื่อง · ยังไม่แนบผลตรวจ</small></div><button type="button" class="t7-btn t7-btn--dash t7-btn--sm" data-t7-demo="หน้าคำขอเปลี่ยนเครื่อง SR-202505-0116 (ยังไม่มีในตัวอย่าง)">พิจารณา</button></li>
+            <li class="t7-row"><img class="t7-st" src="../assets/stickers/star.svg" alt=""><div class="t7-row__main"><a href="#" data-t7-demo="เปิดใบแจ้งซ่อม SR-202505-0147 (ยังไม่มีในตัวอย่าง)">โคมไฟทางเดิน ชั้น&nbsp;1</a><small>รอผู้แจ้งให้คะแนน 2 วันแล้ว</small></div><button type="button" class="t7-btn t7-btn--dash t7-btn--sm" data-t7-demo="ส่งข้อความเตือนผู้แจ้งแล้ว (ตัวอย่าง)">เตือนผู้แจ้ง</button></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== CHART: closed and still open, by building or by type ===== -->
+    <article class="t7-sheet t7-aqua" aria-labelledby="t7-ch-title">
+      <div class="t7-sheet__in">
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-ch-title">แจ้งซ่อมเดือนนี้</h2>
+          <div class="t7-seg" role="group" aria-label="แบ่งตาม"><button type="button" class="t7-seg__btn" data-t7-show="t7-ch-1 t7-tb-1" aria-pressed="true">อาคาร</button><button type="button" class="t7-seg__btn" data-t7-show="t7-ch-2 t7-tb-2" aria-pressed="false">ประเภท</button></div></div>
+        <div class="t7-slip">
+          <p class="t7-keys" aria-hidden="true"><span><i style="--k:var(--t7-v-done)"></i>ปิดงานแล้ว</span><span><i style="--k:var(--t7-v-open)"></i>ยังไม่ปิดงาน</span></p>
+          <ul class="t7-bars" id="t7-ch-1" style="--a:var(--t7-v-done);--b:var(--t7-v-open)">
+            <li tabindex="0" data-t7-tip-title="อาคาร A" data-t7-tip="ปิดงานแล้ว:44 ใบ|ยังไม่ปิดงาน:8 ใบ|แจ้งทั้งหมด:52 ใบ" data-t7-tip-keys="--t7-v-done,--t7-v-open"><b>อาคาร&nbsp;A</b><small><strong>52</strong> ใบ ยังไม่ปิด <strong>8</strong></small><span class="t7-bar" style="--v:100%" aria-hidden="true"><i style="--n:44;--k:var(--a)"></i><i style="--n:8;--k:var(--b)"></i></span></li>
+            <li tabindex="0" data-t7-tip-title="อาคาร B" data-t7-tip="ปิดงานแล้ว:30 ใบ|ยังไม่ปิดงาน:8 ใบ|แจ้งทั้งหมด:38 ใบ" data-t7-tip-keys="--t7-v-done,--t7-v-open"><b>อาคาร&nbsp;B</b><small><strong>38</strong> ใบ ยังไม่ปิด <strong>8</strong></small><span class="t7-bar" style="--v:73.1%" aria-hidden="true"><i style="--n:30;--k:var(--a)"></i><i style="--n:8;--k:var(--b)"></i></span></li>
+            <li tabindex="0" data-t7-tip-title="อาคาร C" data-t7-tip="ปิดงานแล้ว:18 ใบ|ยังไม่ปิดงาน:6 ใบ|แจ้งทั้งหมด:24 ใบ" data-t7-tip-keys="--t7-v-done,--t7-v-open"><b>อาคาร&nbsp;C</b><small><strong>24</strong> ใบ ยังไม่ปิด <strong>6</strong></small><span class="t7-bar" style="--v:46.2%" aria-hidden="true"><i style="--n:18;--k:var(--a)"></i><i style="--n:6;--k:var(--b)"></i></span></li>
+            <li tabindex="0" data-t7-tip-title="ภายนอกอาคาร" data-t7-tip="ปิดงานแล้ว:10 ใบ|ยังไม่ปิดงาน:4 ใบ|แจ้งทั้งหมด:14 ใบ" data-t7-tip-keys="--t7-v-done,--t7-v-open"><b>ภายนอกอาคาร</b><small><strong>14</strong> ใบ ยังไม่ปิด <strong>4</strong></small><span class="t7-bar" style="--v:26.9%" aria-hidden="true"><i style="--n:10;--k:var(--a)"></i><i style="--n:4;--k:var(--b)"></i></span></li>
+          </ul>
+          <ul class="t7-bars" id="t7-ch-2" style="--a:var(--t7-v-done);--b:var(--t7-v-open)" hidden>
+            <li tabindex="0" data-t7-tip-title="คอมพิวเตอร์และเครื่องพิมพ์" data-t7-tip="ปิดงานแล้ว:33 ใบ|ยังไม่ปิดงาน:8 ใบ|แจ้งทั้งหมด:41 ใบ" data-t7-tip-keys="--t7-v-done,--t7-v-open"><b>คอมพิวเตอร์และเครื่องพิมพ์</b><small><strong>41</strong> ใบ ยังไม่ปิด <strong>8</strong></small><span class="t7-bar" style="--v:100%" aria-hidden="true"><i style="--n:33;--k:var(--a)"></i><i style="--n:8;--k:var(--b)"></i></span></li>
+            <li tabindex="0" data-t7-tip-title="ไฟฟ้าและแสงสว่าง" data-t7-tip="ปิดงานแล้ว:28 ใบ|ยังไม่ปิดงาน:6 ใบ|แจ้งทั้งหมด:34 ใบ" data-t7-tip-keys="--t7-v-done,--t7-v-open"><b>ไฟฟ้าและแสงสว่าง</b><small><strong>34</strong> ใบ ยังไม่ปิด <strong>6</strong></small><span class="t7-bar" style="--v:82.9%" aria-hidden="true"><i style="--n:28;--k:var(--a)"></i><i style="--n:6;--k:var(--b)"></i></span></li>
+            <li tabindex="0" data-t7-tip-title="เครื่องปรับอากาศ" data-t7-tip="ปิดงานแล้ว:22 ใบ|ยังไม่ปิดงาน:7 ใบ|แจ้งทั้งหมด:29 ใบ" data-t7-tip-keys="--t7-v-done,--t7-v-open"><b>เครื่องปรับอากาศ</b><small><strong>29</strong> ใบ ยังไม่ปิด <strong>7</strong></small><span class="t7-bar" style="--v:70.7%" aria-hidden="true"><i style="--n:22;--k:var(--a)"></i><i style="--n:7;--k:var(--b)"></i></span></li>
+            <li tabindex="0" data-t7-tip-title="ประปา ประตู และเฟอร์นิเจอร์" data-t7-tip="ปิดงานแล้ว:19 ใบ|ยังไม่ปิดงาน:5 ใบ|แจ้งทั้งหมด:24 ใบ" data-t7-tip-keys="--t7-v-done,--t7-v-open"><b>ประปา ประตู และเฟอร์นิเจอร์</b><small><strong>24</strong> ใบ ยังไม่ปิด <strong>5</strong></small><span class="t7-bar" style="--v:58.5%" aria-hidden="true"><i style="--n:19;--k:var(--a)"></i><i style="--n:5;--k:var(--b)"></i></span></li>
+          </ul>
+          <details class="t7-more"><summary>ดูเป็นตาราง</summary>
+            <table class="t7-board" id="t7-tb-1">
+              <thead><tr><th scope="col">อาคาร</th><th scope="col" class="is-num">แจ้ง</th><th scope="col" class="is-num">ปิดงาน</th><th scope="col" class="is-num">ยังไม่ปิด</th></tr></thead>
+              <tbody>
+                <tr><td>อาคาร&nbsp;A</td><td class="is-num">52</td><td class="is-num">44</td><td class="is-num">8</td></tr>
+                <tr><td>อาคาร&nbsp;B</td><td class="is-num">38</td><td class="is-num">30</td><td class="is-num">8</td></tr>
+                <tr><td>อาคาร&nbsp;C</td><td class="is-num">24</td><td class="is-num">18</td><td class="is-num">6</td></tr>
+                <tr><td>ภายนอกอาคาร</td><td class="is-num">14</td><td class="is-num">10</td><td class="is-num">4</td></tr>
+                <tr><td class="is-key">รวม</td><td class="is-num is-key">128</td><td class="is-num is-key">102</td><td class="is-num is-key">26</td></tr>
+              </tbody>
+            </table>
+            <table class="t7-board" id="t7-tb-2" hidden>
+              <thead><tr><th scope="col">ประเภท</th><th scope="col" class="is-num">แจ้ง</th><th scope="col" class="is-num">ปิดงาน</th><th scope="col" class="is-num">ยังไม่ปิด</th></tr></thead>
+              <tbody>
+                <tr><td>คอมพิวเตอร์และเครื่องพิมพ์</td><td class="is-num">41</td><td class="is-num">33</td><td class="is-num">8</td></tr>
+                <tr><td>ไฟฟ้าและแสงสว่าง</td><td class="is-num">34</td><td class="is-num">28</td><td class="is-num">6</td></tr>
+                <tr><td>เครื่องปรับอากาศ</td><td class="is-num">29</td><td class="is-num">22</td><td class="is-num">7</td></tr>
+                <tr><td>ประปา ประตู และเฟอร์นิเจอร์</td><td class="is-num">24</td><td class="is-num">19</td><td class="is-num">5</td></tr>
+                <tr><td class="is-key">รวม</td><td class="is-num is-key">128</td><td class="is-num is-key">102</td><td class="is-num is-key">26</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== BOARD: most repaired ===== -->
+    <article class="t7-sheet t7-peach" aria-labelledby="t7-top-title">
+      <div class="t7-sheet__in">
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-top-title">ครุภัณฑ์ที่ซ่อมบ่อย</h2><p class="t7-sum">ปีงบประมาณ 2568</p></div>
+        <div class="t7-slip t7-slip--ruled" style="--row:46px">
+          <table class="t7-board">
+            <thead><tr><th scope="col" class="is-rank">อันดับ</th><th scope="col">ครุภัณฑ์</th><th scope="col" class="is-num">ครั้ง</th><th scope="col" class="is-num">ค่าซ่อม (บาท)</th></tr></thead>
+            <tbody>
+              <tr class="is-1"><td class="is-rank"><span class="t7-medal">1</span></td><td>เครื่องพิมพ์ อาคาร&nbsp;B ชั้น&nbsp;2</td><td class="is-num is-key">6</td><td class="is-num">4,200</td></tr>
+              <tr class="is-2"><td class="is-rank"><span class="t7-medal">2</span></td><td>เครื่องปรับอากาศ ห้อง&nbsp;301</td><td class="is-num is-key">5</td><td class="is-num">18,500</td></tr>
+              <tr class="is-3"><td class="is-rank"><span class="t7-medal">3</span></td><td>ลิฟต์โดยสาร อาคาร&nbsp;A</td><td class="is-num is-key">4</td><td class="is-num">32,000</td></tr>
+              <tr><td class="is-rank">4</td><td>ปั๊มน้ำ อาคาร&nbsp;C</td><td class="is-num is-key">3</td><td class="is-num">7,800</td></tr>
+              <tr><td class="is-rank">5</td><td>UPS ห้อง Server ชั้น&nbsp;4</td><td class="is-num is-key">3</td><td class="is-num">2,400</td></tr>
+              <tr><td class="is-rank">6</td><td>พัดลมดูดอากาศ ห้องครัว</td><td class="is-num is-key">2</td><td class="is-num">1,900</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== URGENCY + SERVICE ===== -->
+    <article class="t7-sheet t7-lime" aria-labelledby="t7-ur-title">
+      <div class="t7-sheet__in">
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-ur-title">ความเร่งด่วน</h2><p class="t7-sum">ยังไม่ปิดงาน <b>26</b>ใบ</p></div>
+        <div class="t7-slip t7-slip--ruled" style="--row:66px">
+          <div class="t7-stack" role="img" aria-label="ด่วนมาก 3 ใบ ด่วน 7 ใบ ปกติ 12 ใบ ไม่เร่งด่วน 4 ใบ">
+            <i style="--n:3;--k:var(--t7-v-u1)">3</i><i style="--n:7;--k:var(--t7-v-u2);--t:#232d4f">7</i><i style="--n:12;--k:var(--t7-v-u3)">12</i><i style="--n:4;--k:var(--t7-v-u4);--t:#232d4f">4</i>
+          </div>
+          <p class="t7-keys" style="padding-top:10px" aria-hidden="true"><span><i style="--k:var(--t7-v-u1)"></i>ด่วนมาก</span><span><i style="--k:var(--t7-v-u2)"></i>ด่วน</span><span><i style="--k:var(--t7-v-u3)"></i>ปกติ</span><span><i style="--k:var(--t7-v-u4)"></i>ไม่เร่งด่วน</span></p>
+          <dl class="t7-figs">
+            <div class="t7-fig"><img class="t7-st" src="../assets/stickers/calendar.svg" alt=""><dt>เวลาเฉลี่ยจนปิดงาน<small>เป้าหมายไม่เกิน 3 วัน</small></dt><dd><b>1.8</b> วัน</dd></div>
+            <div class="t7-fig"><img class="t7-st" src="../assets/stickers/wrench.svg" alt=""><dt>ซ่อมซ้ำเดือนนี้<small>แจ้งอาการเดิมภายใน 30 วัน</small></dt><dd><b>3</b> ใบ</dd></div>
+            <div class="t7-fig"><img class="t7-st" src="../assets/stickers/star.svg" alt=""><dt>ความพึงพอใจของผู้แจ้ง<small>จากผู้ให้คะแนน 87 คน</small></dt><dd><b>4.6</b> จาก 5</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="t7-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+
+</body>
+</html>
