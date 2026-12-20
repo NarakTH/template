@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light" data-view="desk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template ทั้งหมด</title>
+<!-- =========================================================================
+  index.html : every kit on one page   (http://localhost/template/)
+
+  The pictures are the real pages, scaled down in inert iframes, so they are
+  never out of date. The bar changes page, colours and screen of all kits at
+  once. A click opens that page full size and usable, in the same colours; the
+  saved theme of a kit (localStorage) is never touched.
+
+  New kit               one entry in KITS (script below), one .tile--N rule, its digit in
+                        the font link, and the two rules that count to seven kits
+                        (the row of phones, the last card that lies down)
+  New page in a kit     its file name in `has` (pages with a tab) or `more`
+  State is in the address: #page=form&theme=dark&view=phone&kit=4
+  This page loads no CSS of any kit and is not itself a template.
+  Opened as a file (no web server) the colours of the pictures cannot be
+  switched: the browser does not let one file reach into another.
+========================================================================== -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' rx='3' fill='%230d2a5c'/%3E%3Crect x='18' width='14' height='14' rx='3' fill='%230088e0'/%3E%3Crect y='18' width='14' height='14' rx='3' fill='%23e8453c'/%3E%3Crect x='18' y='18' width='14' height='14' rx='3' fill='%23ffc91a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500&display=swap">
+<!-- only the digits, for the number tiles: each in the typeface of its kit -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@700&family=Inter:wght@800&family=Kanit:wght@600&family=Prompt:wght@600;900&text=1234567&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --wall: #f0f2f5; --card: #ffffff; --ink: #14171c; --ink-2: #4f5765; --line: #d3d8e0; --hover: #dfe3ea; --field: #7f8897;
+  --focus: #0b5cd6; --part: #ffe3a0; --part-ink: #553800;
+  --frame: 0 0 0 1px rgba(20, 23, 28, .13), 0 1px 2px rgba(20, 23, 28, .14), 0 14px 22px -16px rgba(20, 23, 28, .5);
+  --pad: clamp(16px, 2.1vw, 32px);
+  --ui: "IBM Plex Sans Thai", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+  --read: "IBM Plex Sans Thai Looped", "IBM Plex Sans Thai", "Noto Sans Thai", Tahoma, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --wall: #111317; --card: #1b1e24; --ink: #f2f4f7; --ink-2: #aab2c0; --line: #31363f; --hover: #272b33; --field: #737c8b;
+  --focus: #7db1ff; --part: #574009; --part-ink: #ffe7b0;
+  --frame: 0 0 0 1px rgba(255, 255, 255, .16), 0 14px 22px -14px #000;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 400 16px/1.55 var(--ui); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+h1, h2, p, fieldset, table { margin: 0; padding: 0; border: 0; }
+a { color: inherit; }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.ic { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 30; left: 16px; top: -80px; padding: 10px 18px; border-radius: 10px; background: var(--ink); color: var(--wall); font-weight: 500; }
+.skip:focus { top: 10px; }
+
+/* ---------- head: the title, or the choice of kit while one page is open ---------- */
+.intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px; max-width: 1840px; margin: auto; padding: 20px var(--pad) 6px; }
+.intro h1 { font-size: 32px; font-weight: 700; line-height: 1.3; }
+.intro p { color: var(--ink-2); font-family: var(--read); }
+.strip { display: flex; align-items: center; gap: 10px 22px; padding: 10px var(--pad) 8px; }
+.is-one .bar__in { padding-top: 4px; }
+.strip__name { font-size: 18px; font-weight: 400; white-space: nowrap; }
+.strip__name b { font-weight: 700; }
+.strip__name span { color: var(--ink-2); }
+.link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 15px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--field); font-size: 15.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.link:hover { background: var(--hover); }
+.strip .link:last-child { margin-left: auto; }
+.pick { display: flex; gap: 10px; }
+.pick label { position: relative; display: block; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick input:checked + .tile { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+.pick input:focus-visible + .tile { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- the bar ---------- */
+.bar { position: sticky; z-index: 20; top: 0; background: var(--wall); border-bottom: 1px solid var(--line); }
+.bar__in { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; max-width: 1840px; margin: auto; padding: 8px var(--pad); }
+.tabs { display: flex; gap: 2px; min-width: 0; margin-left: -14px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.sets { display: flex; gap: 12px; }
+.seg { display: flex; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--field); }
+.opt { position: relative; display: block; flex: none; }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opt span { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 15.5px; font-weight: 500; white-space: nowrap; }
+.opt:hover span { background: var(--hover); }
+.opt input:checked + span { background: var(--ink); color: var(--wall); }
+.opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: -3px; }
+.hint { max-width: 1840px; margin: auto; padding: 12px var(--pad) 0; color: var(--ink-2); }
+html:not(.is-file) .hint { display: none; }
+
+/* ---------- the number of a kit: in its own colour, shape and typeface ---------- */
+.tile { flex: none; display: grid; place-items: center; width: 42px; height: 42px; color: #fff; font-size: 24px; line-height: 1; }
+.tile--1 { background: #0d2a5c; border-radius: 9px; font-family: Kanit, var(--ui); font-weight: 600; }
+.tile--2 { background: #0088e0; border-radius: 6px; font-family: Inter, var(--ui); font-weight: 800; }
+.tile--3 { background: linear-gradient(140deg, #0b1632 10%, #2f5fe3); border-radius: 12px; font-weight: 700; }
+.tile--4 { background: #e8453c; border-radius: 13px; font-family: Anuphan, var(--ui); font-weight: 700; }
+.tile--5 { background: #fff2e8; border: 2px solid #f97316; border-radius: 13px; color: #c2410c; font-family: Prompt, var(--ui); font-weight: 600; }
+.tile--6 { background: #1b2130; border-radius: 50%; font-family: Prompt, var(--ui); font-weight: 600; }
+.tile--7 { background: #ffe45c; border: 3px solid #fff; border-radius: 9px; box-shadow: 0 1px 4px rgba(35, 45, 79, .45); color: #232d4f; font-family: Prompt, var(--ui); font-weight: 900; rotate: -5deg; }
+[data-theme="dark"] .tile--1, [data-theme="dark"] .tile--6 { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .4); }
+
+/* ---------- the wall ---------- */
+.wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 28px; max-width: 1840px; margin: auto; padding: 24px var(--pad) 56px; }
+.kit { position: relative; min-width: 0; }
+.stage { position: relative; aspect-ratio: 1280 / 800; overflow: hidden; border-radius: 10px; background: var(--card); box-shadow: var(--frame); transition: box-shadow .15s; }
+.stage iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform: scale(var(--k, .3)); transform-origin: 0 0; opacity: 0; pointer-events: none; }
+.stage iframe.is-on, .one iframe.is-on { opacity: 1; transition: opacity .25s; }
+.none { display: grid; place-content: center; gap: 2px; height: 100%; padding: 16px; color: var(--ink-2); font-family: var(--read); text-align: center; }
+.stage:has(.none) { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+.cap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 13px; padding: 14px 2px 0; }
+.kit h2 { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.kit h2 a { text-decoration: none; }
+.kit h2 a[href]::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 12px; }            /* the whole card is the link */
+.kit h2 a:focus-visible { outline: none; }
+.kit h2 a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 5px; }
+.kit h2 span { color: var(--ink-2); font-weight: 400; }
+.kit h2 .ic { margin-left: auto; color: var(--ink-2); }
+.kit h2 a:not([href]) ~ .ic { display: none; }
+.kit:hover h2 a[href] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.kit:hover h2 a[href] ~ .ic { color: var(--ink); }
+.kit:hover .stage:not(:has(.none)) { box-shadow: 0 0 0 2.5px var(--ink), 0 18px 26px -16px rgba(20, 23, 28, .6); }
+.use { font-family: var(--read); text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 3px; color: var(--ink-2); font-size: 14.5px; }
+.part { padding: 1px 9px; border-radius: 5px; background: var(--part); color: var(--part-ink); font-weight: 500; }
+
+/* ---------- which kit has which page ---------- */
+.pages { grid-column: span 2; align-self: start; min-width: 0; }
+.pages h2 { font-size: 19px; font-weight: 700; line-height: 1.35; }
+.pages > p { margin-bottom: 10px; color: var(--ink-2); font-family: var(--read); }
+.pages table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.pages th { padding: 0 4px 7px; color: var(--ink-2); font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.pages td, .pages tbody th { height: 44px; padding: 3px 4px; border-top: 1px solid var(--line); text-align: center; }
+.pages th:first-child, .pages th:last-child, .pages td:last-child { text-align: left; }
+.pages tbody th { color: var(--ink); font-size: 15px; }
+.pages tbody th > span { display: flex; align-items: center; gap: 10px; }
+.pages .tile { scale: .74; margin: -6px; }
+.pages td { color: var(--field); }
+.pages td:last-child { padding-left: 14px; }
+.yes { display: inline-grid; place-items: center; width: 44px; height: 34px; border-radius: 8px; color: var(--ink); }
+.yes .ic { width: 20px; height: 20px; stroke-width: 2.6; }
+.yes:hover { background: var(--ink); color: var(--wall); }
+.yes b { font-weight: 400; }
+.more { margin-right: 12px; color: var(--ink); text-decoration-color: var(--field); text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap; }
+.more:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+/* ---------- one page, full size and usable ---------- */
+.is-one body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.one { flex: 1; display: grid; min-height: 0; background: var(--card); }
+.one iframe { display: block; width: 100%; height: 100%; border: 0; opacity: 0; }
+[data-view="phone"] .one { place-items: center; padding: 14px; background: none; }
+[data-view="phone"] .one iframe { width: 390px; max-width: 100%; height: min(844px, 100%); }
+
+/* ---------- phone screens: all seven in one row ---------- */
+[data-view="phone"] .wall { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 34px 26px; padding-top: 30px; }
+[data-view="phone"] .stage { aspect-ratio: 390 / 844; }
+[data-view="phone"] .stage iframe { width: 390px; height: 844px; }
+[data-view="phone"] .stage, [data-view="phone"] .one iframe { border-radius: 20px; box-shadow: 0 0 0 5px #23272f, 0 18px 26px -14px rgba(20, 23, 28, .55); }
+[data-view="phone"] .stage:has(.none) { box-shadow: 0 0 0 1.5px var(--line); }
+[data-view="phone"] .kit:hover .stage:not(:has(.none)) { box-shadow: 0 0 0 5px var(--focus), 0 18px 26px -14px rgba(20, 23, 28, .55); }
+[data-view="phone"] .cap { padding-top: 18px; }
+[data-view="phone"] .use, [data-view="phone"] .facts { display: none; }
+[data-view="phone"] .kit h2 { display: block; font-size: 17px; }
+[data-view="phone"] .kit h2 span { display: block; font-size: 15px; }
+[data-view="phone"] .kit h2 .ic { display: none; }
+[data-view="phone"] .pages { grid-column: 1 / -1; }
+
+/* ---------- narrower windows ---------- */
+@media (min-width: 900px) and (max-width: 1079.98px) { .sets .opt span { width: 46px; padding: 0; justify-content: center; gap: 0; font-size: 0; } .sets .ic { width: 20px; height: 20px; } }
+@media (max-width: 1159.98px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:not([data-view="phone"]) .kit:nth-child(7) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: center; }   /* seven into two columns: the last one lies down */
+  .pages { grid-column: 1 / -1; }
+  [data-view="phone"] .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1039.98px) {
+  #tab { width: 46px; padding: 0; justify-content: center; gap: 0; font-size: 0; }
+  #tab .ic { width: 20px; height: 20px; }
+  .strip__name span { display: none; }
+}
+@media (max-width: 899.98px) {
+  .bar { top: -52px; }                                  /* two rows; only the row of tabs stays while scrolling */
+  .bar__in { flex-wrap: wrap; }
+  .sets { order: -1; width: 100%; }
+}
+@media (max-width: 759.98px) {
+  .intro { padding-top: 16px; }
+  .intro h1 { font-size: 28px; }
+  .sets { gap: 6px; }
+  .sets .opt span { padding: 0 10px; }
+  .tabs { width: calc(100% + var(--pad) * 2); margin: 0 calc(var(--pad) * -1); padding: 0 calc(var(--pad) + 14px) 0 4px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
+  .wall, html:not([data-view="phone"]) .kit:nth-child(7) { grid-template-columns: minmax(0, 1fr); }
+  html:not([data-view="phone"]) .kit:nth-child(7) { display: block; }
+  [data-view="phone"] .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-view="phone"] .cap { gap: 0 9px; }
+  [data-view="phone"] .cap .tile { width: 34px; height: 34px; font-size: 20px; }
+  .strip { flex-wrap: wrap; }
+  .strip__name, .is-one .sets { display: none; }
+  .pick { order: 3; width: 100%; justify-content: space-between; gap: 0; padding: 4px 2px; }
+  .pick .tile { width: 38px; height: 38px; font-size: 22px; }
+  /* the table becomes a list of links */
+  .pages thead { display: none; }
+  .pages table, .pages tbody, .pages td, .pages tbody th { display: block; }
+  .pages tr, .pages td:last-child:has(a) { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .pages tr { padding: 10px 0; border-top: 1px solid var(--line); }
+  .pages td, .pages tbody th { height: auto; padding: 0; border: 0; text-align: left; }
+  .pages tbody th { width: 100%; }
+  .pages td:last-child { padding: 0; }
+  .pages td:not(:has(a)) { display: none; }
+  .yes { display: block; width: auto; height: auto; text-decoration: underline; text-decoration-color: var(--field); text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap; }
+  .yes, .more { margin: 0; line-height: 34px; }
+  .yes:hover { background: none; color: inherit; }
+  .yes .ic { display: none; }
+}
+@media (max-width: 359.98px) { .sets .opt span { width: 46px; padding: 0; justify-content: center; gap: 0; font-size: 0; } .sets .ic { width: 20px; height: 20px; } }
+@media (min-width: 760px) { .yes b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#wall">ข้ามไปยังภาพตัวอย่าง</a>
+
+<header>
+  <div class="intro">
+    <h1>Template ทั้งหมด</h1>
+    <p>เทียบหน้าเดียวกันของทุกชุด เลือกหน้า สี และจอได้จากแถบด้านล่าง กดที่ภาพเพื่อเปิดหน้าจริง</p>
+  </div>
+  <div class="strip" hidden>
+    <button type="button" class="link" id="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>ดูทุกชุด</button>
+    <fieldset class="pick"><legend class="sr">ชุด</legend></fieldset>
+    <h1 class="strip__name"></h1>
+    <a class="link" id="tab" target="_blank" rel="noopener" title="เปิดในแท็บใหม่">เปิดในแท็บใหม่<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+  </div>
+</header>
+
+<form class="bar" onsubmit="return false">
+  <div class="bar__in">
+    <fieldset class="tabs"><legend class="sr">หน้า</legend></fieldset>
+    <div class="sets">
+      <fieldset class="seg"><legend class="sr">สี</legend>
+        <label class="opt" title="สว่าง"><input type="radio" name="theme" value="light"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>สว่าง</span></label>
+        <label class="opt" title="มืด"><input type="radio" name="theme" value="dark"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>มืด</span></label>
+      </fieldset>
+      <fieldset class="seg"><legend class="sr">จอ</legend>
+        <label class="opt" title="จอคอม"><input type="radio" name="view" value="desk"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>จอคอม</span></label>
+        <label class="opt" title="มือถือ"><input type="radio" name="view" value="phone"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>มือถือ</span></label>
+      </fieldset>
+    </div>
+  </div>
+</form>
+<p class="hint">เปิดหน้านี้จากไฟล์โดยตรง ภาพตัวอย่างจึงใช้สีตามค่าของเครื่อง ถ้าอยากสลับสีให้เปิดผ่านเว็บเซิร์ฟเวอร์</p>
+
+<main class="wall" id="wall"></main>
+<section class="one" aria-label="หน้าจริง" hidden></section>
+<noscript><p class="hint" style="display:block!important">หน้านี้ต้องใช้ JavaScript</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+  /* the pages with a tab, in the order of the bar and the table */
+  var PAGES = [['dashboard', 'ภาพรวม'], ['list', 'รายการ'], ['form', 'แบบฟอร์ม'], ['detail', 'รายละเอียด'], ['login', 'เข้าสู่ระบบ'], ['error', 'ไม่พบหน้า'], ['print', 'พิมพ์ A4']];
+  var FULL = 'dashboard list form detail login error print';
+  /* more = the other pages: [file, name, folder when it is not pages/] */
+  var KITS = [
+    { n: 1, nick: 'DS UI Kit', use: 'เหมาะกับระบบงานทางการ ข้อมูลแน่น เมนูหลายชั้น', facts: 'เมนูซ้าย · ฟอนต์ Kanit', has: FULL, more: [['intranet', 'อินทราเน็ต', 'examples'], ['components', 'คลังคอมโพเนนต์'], ['starter', 'หน้าเปล่า']] },
+    { n: 2, nick: 'Service Hub', use: 'เหมาะกับเว็บรวมบริการ มีหน้าแรกก่อนเข้าสู่ระบบ', facts: 'เมนูแท็บด้านบน · ฟอนต์ Inter กับ Noto Sans Thai', has: 'dashboard list form login', more: [['index', 'หน้าแรก']] },
+    { n: 3, nick: 'SMMS แบบใหม่', use: 'งานแบบเดียวกับ Template 1 แต่หน้าตานุ่มและเรียบกว่า', facts: 'เมนูซ้าย · ฟอนต์ IBM Plex Sans Thai', has: 'dashboard', more: [] },
+    { n: 4, nick: 'สตูดิโอ', use: 'เหมาะกับระบบเมนูหลายชั้นที่อยากให้ดูอบอุ่น', facts: 'เมนูซ้าย · ฟอนต์ Anuphan', has: FULL, more: [['starter', 'หน้าเปล่า']] },
+    { n: 5, nick: 'Workspace', use: 'เหมาะกับงานตรวจเช็กและประเมิน มีหน้าทำงาน 3 ช่อง', facts: 'เมนูซ้าย · ฟอนต์ Prompt', has: FULL, more: [['checklist', 'แบบตรวจเช็ก'], ['starter', 'หน้าเปล่า']] },
+    { n: 6, nick: 'Soft shelf', use: 'เหมาะกับระบบให้คนทั่วไปแจ้งเรื่อง เมนูไม่เกิน 6 รายการ', facts: 'เมนูด้านบน · ฟอนต์ Prompt กับ IBM Plex Sans Thai', has: FULL, more: [['starter', 'หน้าเปล่า']] },
+    { n: 7, nick: 'สมุดเดคอ', use: 'เหมาะกับระบบกิจกรรม หรือระบบภายในที่อยากให้ดูสนุก', facts: 'เมนูด้านบน · ฟอนต์ Prompt', has: 'dashboard', more: [] }
+  ];
+  var WIDTH = { desk: 1280, phone: 390 };
+
+  var root = document.documentElement, $ = function (s) { return document.querySelector(s); };
+  var wall = $('#wall'), one = $('.one'), strip = $('.strip'), newTab = $('#tab');
+  var S = { page: 'dashboard', theme: 'light', view: 'desk', kit: 0 };
+  var onWall = '', inOne = '', wallY = 0, opener = null;
+
+  function all(sel, fn, ctx) { Array.prototype.forEach.call((ctx || document).querySelectorAll(sel), fn); }
+  function pair(list, key) { return (list || []).filter(function (x) { return x[0] === key; })[0]; }
+  function kitOf(n) { return KITS.filter(function (k) { return k.n === n; })[0]; }
+  function path(k, page) {
+    var m = pair(k.more, page);
+    return m || k.has.split(' ').indexOf(page) > -1 ? 'template' + k.n + '/' + (m && m[2] || 'pages') + '/' + page + '.html' : '';
+  }
+  function label(k, page) { return (pair(PAGES, page) || pair(k.more, page))[1]; }
+
+  /* ---------- frames ---------- */
+  function paint(f) {
+    var d = f.contentDocument;
+    if (!d) { root.classList.add('is-file'); return; }             /* opened as a file: out of reach */
+    d.documentElement.setAttribute('data-theme', S.theme);
+    try {                                                         /* the kit's own function moves its icons and labels along; what it has saved is put back */
+      var w = f.contentWindow, id = /template(\d+)/.exec(w.location.pathname)[1], kit = w[id === '1' ? 'DS' : 'T' + id];
+      var key = (id === '1' ? 'ds' : 't' + id) + '-theme', old = localStorage.getItem(key);
+      (kit.setTheme || kit.theme.set)(S.theme, 'os');
+      if (old === null) localStorage.removeItem(key); else localStorage.setItem(key, old);
+    } catch (e) { /* not loaded yet: the load event comes back here */ }
+  }
+  function frame(url, title) {
+    var f = document.createElement('iframe');
+    f.title = title; f.src = url;
+    f.addEventListener('load', function () { paint(f); f.classList.add('is-on'); });
+    return f;
+  }
+  function none(text) { var p = document.createElement('p'); p.className = 'none'; p.textContent = text; return p; }
+  function fit() { all('.stage', function (s) { if (s.clientWidth) s.style.setProperty('--k', s.clientWidth / WIDTH[S.view]); }); }
+
+  /* ---------- build once ---------- */
+  $('.tabs').insertAdjacentHTML('beforeend', PAGES.map(function (p) { return '<label class="opt"><input type="radio" name="page" value="' + p[0] + '"><span>' + p[1] + '</span></label>'; }).join(''));
+  $('.pick').insertAdjacentHTML('beforeend', KITS.map(function (k) { return '<label title="Template ' + k.n + ' ' + k.nick + '"><input type="radio" name="kit" value="' + k.n + '" aria-label="Template ' + k.n + ' ' + k.nick + '"><span class="tile tile--' + k.n + '" aria-hidden="true">' + k.n + '</span></label>'; }).join(''));
+  wall.innerHTML = KITS.map(function (k) {
+    return '<article class="kit" data-kit="' + k.n + '"><div class="stage" inert></div><div class="cap"><span class="tile tile--' + k.n + '" aria-hidden="true">' + k.n + '</span><div>' +
+      '<h2><a data-open="' + k.n + '">Template ' + k.n + '</a> <span>' + k.nick + '</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></h2>' +
+      '<p class="use">' + k.use + '</p><p class="facts"><span>' + k.facts + '</span>' + (k.has === 'dashboard' ? '<b class="part">มีเฉพาะหน้าภาพรวม</b>' : '') + '</p></div></div></article>';
+  }).join('') +
+    '<section class="pages" aria-labelledby="pages-h"><h2 id="pages-h">หน้าที่มีในแต่ละชุด</h2><p>กดเพื่อเปิดหน้านั้นเต็มจอ</p><table><thead><tr><th scope="col">ชุด</th>' +
+    PAGES.map(function (p) { return '<th scope="col">' + p[1] + '</th>'; }).join('') + '<th scope="col">&ensp;หน้าอื่น</th></tr></thead><tbody>' +
+    KITS.map(function (k) {
+      var link = function (page, cls, inner) { return '<a class="' + cls + '" data-open="' + k.n + '" data-page="' + page + '" href="' + path(k, page) + '" title="Template ' + k.n + ' ' + label(k, page) + '">' + inner + '</a>'; };
+      return '<tr><th scope="row"><span><span class="tile tile--' + k.n + '" aria-hidden="true">' + k.n + '</span>Template ' + k.n + '</span></th>' +
+        PAGES.map(function (p) { return '<td>' + (path(k, p[0]) ? link(p[0], 'yes', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>' + p[1] + '</b>') : '<span aria-label="ไม่มี">–</span>') + '</td>'; }).join('') +
+        '<td>' + (k.more.map(function (m) { return link(m[0], 'more', m[1]); }).join('') || '<span aria-label="ไม่มี">–</span>') + '</td></tr>';
+    }).join('') + '</tbody></table></section>';
+
+  /* ---------- the two views ---------- */
+  function showWall(back) {
+    if (back) { one.hidden = true; one.textContent = ''; inOne = ''; strip.hidden = true; $('.intro').hidden = false; root.classList.remove('is-one'); wall.hidden = false; }
+    if (onWall !== S.page) {
+      onWall = S.page;
+      all('.kit', function (el) {
+        var k = kitOf(+el.getAttribute('data-kit')), url = path(k, S.page), stage = el.querySelector('.stage'), a = el.querySelector('h2 a');
+        stage.textContent = '';
+        if (!url) { a.removeAttribute('href'); stage.appendChild(none('ชุดนี้ยังไม่มีหน้านี้')); return; }
+        a.href = url;
+        var f = frame(url, 'ตัวอย่าง Template ' + k.n + ' ' + label(k, S.page)); f.setAttribute('scrolling', 'no'); f.tabIndex = -1; f.loading = 'lazy'; stage.appendChild(f);
+      });
+    }
+    fit();
+    if (back) { window.scrollTo(0, wallY); if (opener) opener.focus({ preventScroll: true }); }
+  }
+  function showOne(first) {
+    var k = kitOf(S.kit), url = path(k, S.page);
+    if (first) { wallY = window.scrollY; wall.hidden = true; $('.intro').hidden = true; strip.hidden = false; one.hidden = false; root.classList.add('is-one'); }
+    $('.strip__name').innerHTML = '<b>Template ' + k.n + '</b> <span>' + k.nick + (pair(PAGES, S.page) ? '' : ' · ' + label(k, S.page)) + '</span>';
+    newTab.hidden = !url; if (url) newTab.href = url;
+    if (url && inOne === url) return;
+    inOne = url; one.textContent = '';
+    if (!url) { one.appendChild(none('Template ' + k.n + ' ยังไม่มีหน้านี้')); return; }
+    var f = frame(url, 'Template ' + k.n + ' ' + label(k, S.page));
+    f.addEventListener('load', function () { follow(f); });
+    one.appendChild(f);
+  }
+  /* a link or the light/dark button inside the page was used: the bar goes along */
+  function follow(f) {
+    try {
+      var w = f.contentWindow, html = w.document.documentElement, m = /template(\d+)\/\w+\/([\w-]+)\.html$/.exec(w.location.pathname);
+      w.addEventListener('pagehide', function () { f.classList.remove('is-on'); });
+      new MutationObserver(function () {
+        var t = html.getAttribute('data-theme');
+        if (t !== S.theme && (t === 'light' || t === 'dark')) go({ theme: t });
+      }).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+      var k = m && kitOf(+m[1]), url = k && path(k, m[2]);
+      if (url && url !== inOne) { inOne = url; go({ kit: k.n, page: m[2] }); }
+    } catch (e) { /* opened as a file */ }
+  }
+
+  /* ---------- state ---------- */
+  function go(to, moved) {                                        /* moved = the address is right already (back, forward, typed) */
+    var was = { kit: S.kit, theme: S.theme };
+    Object.keys(to).forEach(function (key) { S[key] = to[key]; });
+    if (!pair(PAGES, S.page) && !(S.kit && path(kitOf(S.kit), S.page))) S.page = 'dashboard';      /* a page without a tab belongs to one kit, full size */
+    root.setAttribute('data-theme', S.theme); root.setAttribute('data-view', S.view);
+    all('.bar input, .pick input', function (i) { i.checked = String(S[i.name]) === i.value; });
+    if (S.kit) showOne(!was.kit); else showWall(!!was.kit);
+    if (was.theme !== S.theme) all('iframe', paint);
+    var q = []; if (S.page !== 'dashboard') q.push('page=' + S.page); if (S.theme !== 'light') q.push('theme=' + S.theme); if (S.view !== 'desk') q.push('view=' + S.view); if (S.kit) q.push('kit=' + S.kit);
+    document.title = (S.kit ? 'Template ' + S.kit + ' ' + kitOf(S.kit).nick + ' | ' : '') + 'Template ทั้งหมด';
+    try { history[!moved && !was.kit !== !S.kit ? 'pushState' : 'replaceState'](null, '', q.length ? '#' + q.join('&') : location.pathname + location.search); } catch (e) { /* opened as a file */ }
+  }
+  function fromAddress() {
+    var q = {}; location.hash.slice(1).split('&').forEach(function (x) { var p = x.split('='); q[p[0]] = p[1]; });
+    var kit = kitOf(+q.kit) ? +q.kit : 0, known = pair(PAGES, q.page) || (kit && path(kitOf(kit), q.page || ''));
+    return { page: known ? q.page : 'dashboard', theme: q.theme === 'dark' ? 'dark' : 'light', view: q.view === 'phone' ? 'phone' : 'desk', kit: kit };
+  }
+
+  document.addEventListener('change', function (e) {
+    var i = e.target; if (i.type !== 'radio') return;
+    var to = {}; to[i.name] = i.name === 'kit' ? +i.value : i.value; go(to);
+    if (i.name === 'page') i.closest('.opt').scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#back')) { go({ kit: 0 }); return; }
+    var a = e.target.closest('a[data-open][href]');
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;      /* Ctrl+click still opens the page in a new tab */
+    e.preventDefault(); opener = a;
+    go({ kit: +a.getAttribute('data-open'), page: a.getAttribute('data-page') || S.page });
+    $('.pick input:checked').focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.kit) go({ kit: 0 }); });
+  window.addEventListener('popstate', function () { go(fromAddress(), true); });
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(wall); else window.addEventListener('resize', fit);
+  go(fromAddress(), true);
+})();
+</script>
+</body>
+</html>
