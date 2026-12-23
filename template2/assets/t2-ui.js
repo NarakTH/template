@@ -1,11 +1,11 @@
 /*!
- * t2-ui.js v1.0.0 - Template 2 runtime (vanilla JS, ES2018, no dependencies). Pair with assets/t2-ui.css.
+ * t2-ui.js v1.1.0 - Template 2 runtime (vanilla JS, ES2018, no dependencies). Pair with assets/t2-ui.css.
  * Owns the icon sprite and every interactive behaviour of the kit. Public API: window.T2 only.
  *
  * ---------------------------------------------------------------------------------------------------------
  * INCLUDE - in <head>, NOT defer/async (the saved theme is applied before first paint):
- *   <link rel="stylesheet" href="/template/template2/assets/t2-ui.css?v=1.0.0">
- *   <script src="/template/template2/assets/t2-ui.js?v=1.0.0"></script>
+ *   <link rel="stylesheet" href="/template/template2/assets/t2-ui.css?v=1.1.0">
+ *   <script src="/template/template2/assets/t2-ui.js?v=1.1.0"></script>
  * Included twice? The second copy is ignored. A data-theme written by the server on <html> wins over the
  * saved choice (localStorage "t2-theme").
  *
@@ -44,11 +44,21 @@
  *                               Required checkboxes are not covered. DEMO ONLY (remove in a real system):
  *                                 data-t2-demo-redirect="dashboard.html"  valid -> busy button, then go there
  *                                 data-t2-demo-success="alert-id"         valid -> show that element
+ *                                 data-t2-demo-toast="message"            valid -> close the dialog around the
+ *                                                                         form, clear it, show the message
  *                               Never put credentials in the redirect URL; the demo never reads values.
+ *     data-t2-required-if="name=value"  on a control: required only while the field [name] has that value;
+ *                               the .t2-req mark of its field follows. The server checks the same rule.
+ *   data-t2-print               Button: opens the print dialog of the browser.
+ *   data-t2-fit                 .t2-paper (A4): shrinks to the width of a narrow screen; printing is not affected.
+ *   data-t2-back                <a href="dashboard.html" data-t2-back>: one page back; the href is used when
+ *                               the page was opened directly.
+ *   data-t2-demo="message"      DEMO ONLY: a click shows the message. For parts that have no page yet.
  *
  * FUNCTIONS
  *   T2.setTheme('light'|'dark')   T2.theme()   T2.refresh(root?)   T2.renderDonut(figure)
- *   T2.openDialog(id)             T2.icons (name -> SVG inner markup, extend before DOMContentLoaded)
+ *   T2.openDialog(id)             T2.toast('บันทึกแล้ว')
+ *   T2.icons (name -> SVG inner markup, extend before DOMContentLoaded)
  */
 (function () {
   'use strict';
@@ -122,6 +132,7 @@
     'pencil': '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
     'phone': '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
     'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect width="12" height="8" x="6" y="14" rx="1"/>',
     'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     'save': '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
     'search': '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
@@ -251,11 +262,31 @@
     chart.innerHTML = html;
   }
 
-  /* ---- 6. Dialogs ---- */
+  /* ---- 6. Dialogs, toast, A4 paper ---- */
   function openDialog(id) {
     var dlg = doc.getElementById(id);
     if (dlg && typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
     return dlg;
+  }
+  var toastBox = null, toastTimer = 0;
+  function toast(message) {
+    if (!toastBox) {
+      toastBox = doc.createElement('div');
+      toastBox.className = 't2-toast';
+      toastBox.setAttribute('role', 'status');
+      doc.body.appendChild(toastBox);
+    }
+    toastBox.textContent = message;
+    toastBox.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastBox.hidden = true; }, 3200);
+  }
+  function fitPaper() {
+    doc.querySelectorAll('[data-t2-fit]').forEach(function (sheet) {
+      sheet.style.zoom = '';
+      var room = sheet.parentNode.clientWidth - 24;
+      if (room > 0 && sheet.offsetWidth > room) sheet.style.zoom = (room / sheet.offsetWidth).toFixed(3);
+    });
   }
 
   /* ---- 7. Form validation (+ demo submit) ---- */
@@ -268,9 +299,20 @@
     var err = fieldOf(control).querySelector('.t2-error');
     if (err) err.hidden = !invalid;
   }
+  function syncRequired(form) {
+    form.querySelectorAll('[data-t2-required-if]').forEach(function (c) {
+      var rule = c.getAttribute('data-t2-required-if').split('=');
+      var source = form.elements[rule[0]];
+      c.required = !!source && source.value === rule[1];
+      var mark = fieldOf(c).querySelector('.t2-req');
+      if (mark) mark.hidden = !c.required;
+      if (!c.required) setInvalid(c, false);
+    });
+  }
   function validate(form) {
     var first = null;
     var seen = {};
+    syncRequired(form);
     form.querySelectorAll('input, select, textarea').forEach(function (c) {
       if (!c.willValidate || (!c.required && !c.value) || c.type === 'checkbox') return;
       if (c.type === 'radio') { if (seen[c.name]) return; seen[c.name] = true; }
@@ -341,6 +383,14 @@
     var closer = t.closest('[data-t2-dialog-close]');
     if (closer) { var d = closer.closest('dialog'); if (d) d.close(closer.value || ''); return; }
 
+    if (t.closest('[data-t2-print]')) { window.print(); return; }
+
+    var back = t.closest('[data-t2-back]');
+    if (back) { if (window.history.length > 1 && doc.referrer) { e.preventDefault(); window.history.back(); } return; }
+
+    var demo = t.closest('[data-t2-demo]');
+    if (demo) { e.preventDefault(); toast(demo.getAttribute('data-t2-demo')); return; }
+
     if (t.matches('dialog.t2-dialog')) {
       var rect = t.getBoundingClientRect();
       var inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
@@ -358,6 +408,7 @@
   doc.addEventListener('change', function (e) {
     var t = e.target;
     if (!(t instanceof Element)) return;
+    if (t.form && t.form.querySelector('[data-t2-required-if]')) syncRequired(t.form);
     if (t.getAttribute('aria-invalid') === 'true' && !isEmptyInvalid(t)) setInvalid(t, false);
     if (t.matches('[data-t2-dropzone] input[type="file"]')) {
       var list = fieldOf(t.closest('[data-t2-dropzone]')).querySelector('[data-t2-file-list]');
@@ -389,8 +440,16 @@
     if (!validate(form)) { e.preventDefault(); return; }
     var redirect = form.getAttribute('data-t2-demo-redirect');
     var success = form.getAttribute('data-t2-demo-success');
-    if (!redirect && !success) return;
+    var message = form.getAttribute('data-t2-demo-toast');
+    if (!redirect && !success && !message) return;
     e.preventDefault();
+    if (message) {
+      var dlg = form.closest('dialog');
+      if (dlg) dlg.close();
+      form.reset();
+      syncRequired(form);
+      toast(message);
+    }
     if (success) {
       var box = doc.getElementById(success);
       if (box) { box.hidden = false; box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
@@ -408,13 +467,22 @@
     s.querySelectorAll('[data-t2-donut]').forEach(renderDonut);
     initShots(s);
     s.querySelectorAll('[data-t2-accordion]').forEach(accSyncAllButton);
+    s.querySelectorAll('form').forEach(syncRequired);
     syncThemeButtons();
+    fitPaper();
+    s.querySelectorAll('.t2-appnav__link[aria-current="page"]').forEach(function (tab) {
+      var row = tab.closest('.t2-appnav__list');   // narrow screen: bring the current tab into view
+      if (!row) return;
+      var a = tab.getBoundingClientRect(), b = row.getBoundingClientRect();
+      row.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+    });
   }
 
   function init() {
     injectSprite();
     if ('ResizeObserver' in window) shotObserver = new ResizeObserver(function (entries) { entries.forEach(function (en) { fitShot(en.target); }); });
     else window.addEventListener('resize', function () { doc.querySelectorAll('[data-t2-shot]').forEach(fitShot); });
+    window.addEventListener('resize', fitPaper);
     refresh(doc);
     if (window.matchMedia) {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -426,12 +494,13 @@
   else init();
 
   window.T2 = {
-    version: '1.0.0',
+    version: '1.1.0',
     icons: ICONS,
     theme: theme,
     setTheme: setTheme,
     refresh: refresh,
     renderDonut: renderDonut,
-    openDialog: openDialog
+    openDialog: openDialog,
+    toast: toast
   };
 })();

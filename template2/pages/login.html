@@ -23,6 +23,7 @@
       section.t2-auth__card       2 columns from 1024px, stacked below
         div.t2-auth__brand        primary panel: logo, title, text, note
         form.t2-auth__form        kicker, heading, fields, submit
+    dialog#dlg-forgot             whom to ask for a new password
 ========================================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,7 +85,7 @@
 
       <div class="t2-auth__row">
         <label class="t2-check"><input type="checkbox" name="remember"> จดจำการเข้าสู่ระบบ</label>
-        <a class="t2-link" href="#">ลืมรหัสผ่าน?</a>
+        <button type="button" class="t2-link-btn" data-t2-dialog-open="dlg-forgot">ลืมรหัสผ่าน?</button>
       </div>
 
       <button class="t2-btn t2-btn--primary t2-btn--lg t2-btn--block" type="submit" data-busy-label="กำลังเข้าสู่ระบบ…">เข้าสู่ระบบ</button>
@@ -94,5 +95,19 @@
 
   </section>
 </main>
+
+<!-- Forgotten password: accounts are kept by the administrator of each agency -->
+<dialog class="t2-dialog" id="dlg-forgot" aria-labelledby="dlg-forgot-title">
+  <div class="t2-dialog__body">
+    <span class="t2-icon-tile t2-icon-tile--md"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-lock"></use></svg></span>
+    <div>
+      <h2 class="t2-dialog__title" id="dlg-forgot-title">ขอตั้งรหัสผ่านใหม่</h2>
+      <p class="t2-dialog__text">แจ้งชื่อผู้ใช้และหน่วยงานของคุณกับผู้ดูแลระบบ โทร 0 2000 0000 ในวันและเวลาราชการ</p>
+    </div>
+  </div>
+  <div class="t2-dialog__foot">
+    <button type="button" class="t2-btn t2-btn--outline" data-t2-dialog-close autofocus>ปิด</button>
+  </div>
+</dialog>
 </body>
 </html>

@@ -25,7 +25,8 @@
                                Topic / Sub-Topic / Service set by the central office)
           .t2-badge--solid     status label in the row's tone
   Filters submit with GET to the same page; the toggle should map to a field
-  (e.g. incomplete=1) in a real system. The task name links to the edit form.
+  (e.g. incomplete=1) in a real system. The number and the task name open the
+  record (detail.html); editing starts there.
 ========================================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +56,7 @@
             <span class="t2-user__name">นายสมชาย ใจดี</span>
             <span class="t2-user__role">ผู้ประสานหลัก (ผู้ดูแลประจำหน่วยงาน)</span>
           </span>
-          <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md" aria-label="การแจ้งเตือน" title="การแจ้งเตือน">
+          <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md" aria-label="การแจ้งเตือน" title="การแจ้งเตือน" data-t2-demo="แผงการแจ้งเตือน (ยังไม่มีในตัวอย่าง)">
             <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-bell"></use></svg>
           </button>
           <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md t2-theme-toggle" data-t2-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
@@ -71,7 +72,7 @@
       <div class="t2-container t2-container--fluid">
         <ul class="t2-appnav__list">
           <li><a class="t2-appnav__link" href="dashboard.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-layout-dashboard"></use></svg>Dashboard</a></li>
-          <li><a class="t2-appnav__link" href="#"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+          <li><a class="t2-appnav__link" href="starter.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-user"></use></svg>ข้อมูลของฉัน</a></li>
           <li><a class="t2-appnav__link" href="list.html" aria-current="page"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg>งานบริการ</a></li>
         </ul>
       </div>
@@ -94,7 +95,7 @@
           <span class="t2-stat-chip"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-list-tree"></use></svg>หัวข้อย่อย <b class="t2-stat-chip__value">4</b></span>
           <span class="t2-stat-chip"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg>งานบริการ <b class="t2-stat-chip__value">9</b></span>
           <span class="t2-stat-chip"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-circle-check"></use></svg>รออนุมัติ <b class="t2-stat-chip__value">1</b></span>
-          <a class="t2-btn t2-btn--outline t2-btn--md" href="#"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-download"></use></svg>ส่งออก Excel (48)</a>
+          <button type="button" class="t2-btn t2-btn--outline t2-btn--md" data-t2-demo="ส่งออก 48 รายการเป็น Excel แล้ว (ตัวอย่าง)"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-download"></use></svg>ส่งออก Excel (48)</button>
           <a class="t2-btn t2-btn--primary t2-btn--md" href="form.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-plus"></use></svg>เพิ่มงานบริการ</a>
         </div>
       </div>
@@ -164,111 +165,111 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="t2-tone-orange">
-                <td class="t2-table__index">1201</td>
-                <td class="t2-tone-orange"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1201</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">การส่งเสริมการลงทุน</td><td class="t2-tone-green">ขอรับการส่งเสริมการลงทุน</td>
-                <td><a class="t2-link" href="form.html">ยื่นคำขอรับการส่งเสริมการลงทุน</a></td>
+                <td><a class="t2-link" href="detail.html">ยื่นคำขอรับการส่งเสริมการลงทุน</a></td>
                 <td><span class="t2-badge t2-badge--primary">ครบทุกขั้นตอน</span></td>
                 <td>Biz Portal</td><td>สมชาย ใจดี</td><td>วิภา ศรีสุข</td><td>27 ต.ค. 2569</td>
               </tr>
-              <tr class="t2-tone-orange">
-                <td class="t2-table__index">1202</td>
-                <td class="t2-tone-orange"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1202</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">การส่งเสริมการลงทุน</td><td class="t2-tone-green">ขอรับการส่งเสริมการลงทุน</td>
-                <td><a class="t2-link" href="form.html">ขอแก้ไขโครงการที่ได้รับการส่งเสริม</a></td>
+                <td><a class="t2-link" href="detail.html">ขอแก้ไขโครงการที่ได้รับการส่งเสริม</a></td>
                 <td><span class="t2-badge t2-badge--primary">ครบทุกขั้นตอน</span></td>
                 <td>Biz Portal</td><td>สมชาย ใจดี</td><td>วิภา ศรีสุข</td><td>27 ต.ค. 2569</td>
               </tr>
-              <tr class="t2-tone-orange">
-                <td class="t2-table__index">1203</td>
-                <td class="t2-tone-orange"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1203</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">การส่งเสริมการลงทุน</td><td class="t2-tone-green">ขอรับการส่งเสริมการลงทุน</td>
-                <td><a class="t2-link" href="form.html">ขอเปิดดำเนินการตามโครงการ</a></td>
+                <td><a class="t2-link" href="detail.html">ขอเปิดดำเนินการตามโครงการ</a></td>
                 <td><span class="t2-badge t2-badge--info">บางขั้นตอน</span></td>
                 <td>Biz Portal</td><td>สมชาย ใจดี</td><td>วิภา ศรีสุข</td><td>26 ต.ค. 2569</td>
               </tr>
               <tr class="t2-tone-green">
-                <td class="t2-table__index">1204</td>
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1204</a></td>
                 <td class="t2-tone-green"><span class="t2-badge t2-badge--solid">ยืนยันแล้ว</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">การส่งเสริมการลงทุน</td><td class="t2-tone-green">ใช้สิทธิประโยชน์ทางภาษีอากร</td>
-                <td><a class="t2-link" href="form.html">ขอใช้สิทธิยกเว้นอากรขาเข้าเครื่องจักร</a></td>
+                <td><a class="t2-link" href="detail.html">ขอใช้สิทธิยกเว้นอากรขาเข้าเครื่องจักร</a></td>
                 <td><span class="t2-badge t2-badge--primary">ครบทุกขั้นตอน</span></td>
                 <td>NSW</td><td>สมชาย ใจดี</td><td>ธนพล แก้วมณี</td><td>26 ต.ค. 2569</td>
               </tr>
-              <tr class="t2-tone-orange">
-                <td class="t2-table__index">1205</td>
-                <td class="t2-tone-orange"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1205</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">การส่งเสริมการลงทุน</td><td class="t2-tone-green">ใช้สิทธิประโยชน์ทางภาษีอากร</td>
-                <td><a class="t2-link" href="form.html">ขอใช้สิทธิยกเว้นอากรวัตถุดิบเพื่อการส่งออก</a></td>
+                <td><a class="t2-link" href="detail.html">ขอใช้สิทธิยกเว้นอากรวัตถุดิบเพื่อการส่งออก</a></td>
                 <td><span class="t2-badge t2-badge--primary">ครบทุกขั้นตอน</span></td>
                 <td>NSW</td><td>สมชาย ใจดี</td><td>ธนพล แก้วมณี</td><td>25 ต.ค. 2569</td>
               </tr>
-              <tr class="t2-tone-orange">
-                <td class="t2-table__index">1206</td>
-                <td class="t2-tone-orange"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1206</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">การนำเข้าและส่งออก</td><td class="t2-tone-green">อนุญาตนำเข้าเครื่องจักร</td>
-                <td><a class="t2-link" href="form.html">ขออนุญาตนำเข้าเครื่องจักรเพื่อใช้ในโครงการ</a></td>
+                <td><a class="t2-link" href="detail.html">ขออนุญาตนำเข้าเครื่องจักรเพื่อใช้ในโครงการ</a></td>
                 <td><span class="t2-badge t2-badge--info">บางขั้นตอน</span></td>
                 <td>NSW</td><td>สมชาย ใจดี</td><td>ธนพล แก้วมณี</td><td>25 ต.ค. 2569</td>
               </tr>
               <tr class="t2-tone-red">
-                <td class="t2-table__index">1207</td>
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1207</a></td>
                 <td class="t2-tone-red"><span class="t2-badge t2-badge--solid">ขอแก้ไขชื่อ</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">การนำเข้าและส่งออก</td><td class="t2-tone-green">อนุญาตนำเข้าเครื่องจักร</td>
-                <td><a class="t2-link" href="form.html">ขอขยายระยะเวลานำเข้าเครื่องจักร</a></td>
+                <td><a class="t2-link" href="detail.html">ขอขยายระยะเวลานำเข้าเครื่องจักร</a></td>
                 <td><span class="t2-badge t2-badge--info">บางขั้นตอน</span></td>
                 <td>NSW</td><td>สมชาย ใจดี</td><td>ธนพล แก้วมณี</td><td>24 ต.ค. 2569</td>
               </tr>
-              <tr class="t2-tone-orange">
-                <td class="t2-table__index">1208</td>
-                <td class="t2-tone-orange"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1208</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">การนำเข้าและส่งออก</td><td class="t2-tone-green">จำหน่ายและโอนเครื่องจักร</td>
-                <td><a class="t2-link" href="form.html">ขอโอนเครื่องจักรให้ผู้ได้รับการส่งเสริมรายอื่น</a></td>
+                <td><a class="t2-link" href="detail.html">ขอโอนเครื่องจักรให้ผู้ได้รับการส่งเสริมรายอื่น</a></td>
                 <td><span class="t2-badge t2-badge--outline">ยังไม่เป็น e-Service</span></td>
                 <td class="t2-muted">ไม่เชื่อมโยง</td><td>สมชาย ใจดี</td><td>อรวรรณ ทองดี</td><td>24 ต.ค. 2569</td>
               </tr>
-              <tr class="t2-tone-blue">
-                <td class="t2-table__index">1209</td>
-                <td class="t2-tone-blue"><span class="t2-badge t2-badge--solid">รออนุมัติ</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1209</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รออนุมัติ</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">ใบอนุญาตประกอบกิจการ</td><td class="t2-tone-green">ขออนุญาตให้คนต่างด้าวทำงาน</td>
-                <td><a class="t2-link" href="form.html">ขอนำคนต่างด้าวเข้ามาทำงานในตำแหน่งผู้ชำนาญการ</a></td>
+                <td><a class="t2-link" href="detail.html">ขอนำคนต่างด้าวเข้ามาทำงานในตำแหน่งผู้ชำนาญการ</a></td>
                 <td><span class="t2-badge t2-badge--primary">ครบทุกขั้นตอน</span></td>
                 <td>แอปทางรัฐ</td><td>สมชาย ใจดี</td><td>อรวรรณ ทองดี</td><td>23 ต.ค. 2569</td>
               </tr>
               <tr class="t2-tone-green">
-                <td class="t2-table__index">1210</td>
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1210</a></td>
                 <td class="t2-tone-green"><span class="t2-badge t2-badge--solid">ยืนยันแล้ว</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">ใบอนุญาตประกอบกิจการ</td><td class="t2-tone-green">ขออนุญาตให้คนต่างด้าวทำงาน</td>
-                <td><a class="t2-link" href="form.html">ขอต่ออายุการอนุญาตให้คนต่างด้าวทำงาน</a></td>
+                <td><a class="t2-link" href="detail.html">ขอต่ออายุการอนุญาตให้คนต่างด้าวทำงาน</a></td>
                 <td><span class="t2-badge t2-badge--primary">ครบทุกขั้นตอน</span></td>
                 <td>แอปทางรัฐ</td><td>สมชาย ใจดี</td><td>อรวรรณ ทองดี</td><td>23 ต.ค. 2569</td>
               </tr>
-              <tr class="t2-tone-orange">
-                <td class="t2-table__index">1211</td>
-                <td class="t2-tone-orange"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1211</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">วิสาหกิจขนาดกลางและขนาดย่อม</td><td class="t2-tone-green">ขอรับการส่งเสริมสำหรับ SME</td>
-                <td><a class="t2-link" href="form.html">ยื่นคำขอรับการส่งเสริมสำหรับ SME</a></td>
+                <td><a class="t2-link" href="detail.html">ยื่นคำขอรับการส่งเสริมสำหรับ SME</a></td>
                 <td><span class="t2-badge t2-badge--info">บางขั้นตอน</span></td>
                 <td>Biz Portal</td><td>สมชาย ใจดี</td><td>กิตติ พรหมมา</td><td>22 ต.ค. 2569</td>
               </tr>
-              <tr class="t2-tone-orange">
-                <td class="t2-table__index">1212</td>
-                <td class="t2-tone-orange"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
+              <tr class="t2-tone-amber">
+                <td class="t2-table__index"><a class="t2-link" href="detail.html">1212</a></td>
+                <td class="t2-tone-amber"><span class="t2-badge t2-badge--solid">รอยืนยัน Task</span></td>
                 <td>สำนักนายกรัฐมนตรี</td><td>สำนักงานตัวอย่าง</td><td>ส่วนราชการระดับกรมหรือเทียบเท่า</td>
                 <td class="t2-tone-green">การลงทุนและการประกอบธุรกิจ</td><td class="t2-tone-green">วิสาหกิจขนาดกลางและขนาดย่อม</td><td class="t2-tone-green">ขอรับการส่งเสริมสำหรับ SME</td>
-                <td><a class="t2-link" href="form.html">ขอรับคำปรึกษาก่อนยื่นคำขอ</a></td>
+                <td><a class="t2-link" href="detail.html">ขอรับคำปรึกษาก่อนยื่นคำขอ</a></td>
                 <td><span class="t2-badge t2-badge--outline">ยังไม่เป็น e-Service</span></td>
                 <td class="t2-muted">ไม่เชื่อมโยง</td><td>สมชาย ใจดี</td><td>กิตติ พรหมมา</td><td>22 ต.ค. 2569</td>
               </tr>

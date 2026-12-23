@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไม่พบหน้าที่ต้องการ | Service Hub</title>
+<!-- =========================================================================
+  Template 2 : error.html (no tabs, so the server can send it when nothing else works)
+
+  div.t2-errpage               header of the public site, card, footer
+    section.t2-auth__card      the card of login.html: panel with the number | text,
+                               search (GET list.html?q=...), ways out
+  a[data-t2-back]              one page back; its href is used when there is none
+
+  The same page for other errors: change the number, the title and the sentence,
+  and leave the search out.
+    403  คุณไม่มีสิทธิ์เปิดหน้านี้     ถ้าต้องใช้งาน ให้ผู้ดูแลระบบของหน่วยงานเปิดสิทธิ์ให้
+    500  ระบบขัดข้อง               เราได้รับรายงานแล้ว ลองใหม่อีกครั้งใน 5 นาที
+    503  ปิดปรับปรุงระบบ            เปิดใช้งานอีกครั้งเวลา 13:00 น.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/t2-ui.css">
+<script src="../assets/t2-ui.js"></script>
+</head>
+<body class="t2-body">
+<a class="t2-skip-link" href="#t2-main">ข้ามไปยังเนื้อหาหลัก</a>
+<div class="t2-page t2-grid-bg">
+  <div class="t2-container t2-page__inner t2-errpage">
+
+    <header class="t2-site-header">
+      <a class="t2-brand" href="dashboard.html">
+        <img class="t2-brand__logo" src="../assets/logo.svg" alt="" width="44" height="44">
+        <span class="t2-brand__text">
+          <span class="t2-brand__name">Service Hub</span>
+          <span class="t2-brand__org">ระบบคลังข้อมูลงานบริการ</span>
+        </span>
+      </a>
+      <div class="t2-site-header__actions">
+        <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-theme-toggle" data-t2-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
+          <svg class="t2-ic t2-ic--sun" aria-hidden="true"><use href="#t2-i-sun"></use></svg>
+          <svg class="t2-ic t2-ic--moon" aria-hidden="true"><use href="#t2-i-moon"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="t2-errpage__main" id="t2-main">
+      <section class="t2-auth__card" aria-labelledby="err-title">
+        <div class="t2-auth__brand">
+          <p class="t2-errpage__code">404</p>
+          <p class="t2-auth__text">ที่อยู่นี้ไม่มีหน้าอยู่ในระบบ</p>
+        </div>
+        <div class="t2-auth__form">
+          <div>
+            <h1 class="t2-auth__heading" id="err-title">ไม่พบหน้าที่คุณต้องการ</h1>
+            <p class="t2-auth__sub">หน้านี้อาจถูกย้ายหรือลบไปแล้ว หรือพิมพ์ที่อยู่ไม่ครบ ลองค้นด้วยชื่องานหรือเลขลำดับ</p>
+          </div>
+          <form class="t2-errpage__find" role="search" action="list.html" method="get">
+            <label class="t2-search">
+              <span class="t2-sr-only">ค้นหางานบริการ</span>
+              <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-search"></use></svg>
+              <input class="t2-input" type="search" name="q" placeholder="เช่น นำเข้าเครื่องจักร หรือ 1206">
+            </label>
+            <button type="submit" class="t2-btn t2-btn--primary t2-btn--md">ค้นหา</button>
+          </form>
+          <div class="t2-errpage__links">
+            <a class="t2-btn t2-btn--outline" href="dashboard.html" data-t2-back><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-arrow-left"></use></svg>ย้อนกลับ</a>
+            <a class="t2-btn t2-btn--outline" href="dashboard.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-layout-dashboard"></use></svg>Dashboard</a>
+            <a class="t2-btn t2-btn--outline" href="list.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg>งานบริการ</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="t2-site-footer">
+      <span>© 2569 สำนักงานตัวอย่าง</span>
+      <span>ยังหาไม่พบ ติดต่อผู้ดูแลระบบ โทร 0 2000 0000</span>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

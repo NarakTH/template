@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชื่อหน้า | Service Hub</title>
+<!-- =========================================================================
+  Template 2 : starter.html (APP SHELL + nothing)
+
+  Copy this file to start a new page behind the login. Header, tabs and footer are
+  the same on every page: change them in all of them, or make them one include in
+  the real system (dashboard.html says where to cut).
+
+    1. <title>, h1, the sentence under it and the last item of the breadcrumb
+    2. aria-current="page" on the tab this page belongs to. The tab "ข้อมูลของฉัน"
+       opens this file until it has a page of its own.
+    3. put cards in place of .t2-slot: section.t2-card, side by side in .t2-grid--2
+       or --3, main + side column in .t2-grid--side. Parts: README.md, section 6
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/t2-ui.css">
+<script src="../assets/t2-ui.js"></script>
+</head>
+<body class="t2-body t2-grid-bg">
+<a class="t2-skip-link" href="#t2-main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<div class="t2-app">
+
+  <!-- ===== APP HEADER (shared layout) ===== -->
+  <header class="t2-appbar">
+    <div class="t2-container t2-container--fluid">
+      <div class="t2-appbar__row">
+        <a class="t2-brand t2-brand--app" href="dashboard.html">
+          <img class="t2-brand__logo" src="../assets/logo.svg" alt="" width="44" height="44">
+          <span class="t2-brand__text">
+            <span class="t2-brand__name">Service Hub</span>
+            <span class="t2-brand__org">ระบบคลังข้อมูลงานบริการ</span>
+          </span>
+        </a>
+        <div class="t2-appbar__actions">
+          <span class="t2-user">
+            <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-shield-check"></use></svg>
+            <span class="t2-user__name">นายสมชาย ใจดี</span>
+            <span class="t2-user__role">ผู้ประสานหลัก (ผู้ดูแลประจำหน่วยงาน)</span>
+          </span>
+          <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md" aria-label="การแจ้งเตือน" title="การแจ้งเตือน" data-t2-demo="แผงการแจ้งเตือน (ยังไม่มีในตัวอย่าง)">
+            <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-bell"></use></svg>
+          </button>
+          <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md t2-theme-toggle" data-t2-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
+            <svg class="t2-ic t2-ic--sun" aria-hidden="true"><use href="#t2-i-sun"></use></svg>
+            <svg class="t2-ic t2-ic--moon" aria-hidden="true"><use href="#t2-i-moon"></use></svg>
+          </button>
+          <a class="t2-btn t2-btn--info t2-btn--md" href="login.html" aria-label="ออกจากระบบ">
+            <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-log-out"></use></svg><span class="t2-hide-mobile">ออกจากระบบ</span></a>
+        </div>
+      </div>
+    </div>
+    <nav class="t2-appnav" aria-label="เมนูหลัก">
+      <div class="t2-container t2-container--fluid">
+        <ul class="t2-appnav__list">
+          <li><a class="t2-appnav__link" href="dashboard.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-layout-dashboard"></use></svg>Dashboard</a></li>
+          <li><a class="t2-appnav__link" href="starter.html" aria-current="page"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+          <li><a class="t2-appnav__link" href="list.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg>งานบริการ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="t2-main" id="t2-main">
+    <div class="t2-container t2-container--fluid t2-stack t2-stack--lg">
+
+      <!-- Page head -->
+      <div class="t2-page-head">
+        <div class="t2-page-head__main">
+          <nav class="t2-breadcrumb" aria-label="เส้นทาง">
+            <ol class="t2-breadcrumb__list">
+              <li><a href="dashboard.html">Dashboard</a></li>
+              <li><span aria-current="page">ชื่อหน้า</span></li>
+            </ol>
+          </nav>
+          <h1 class="t2-page-head__title">ชื่อหน้า</h1>
+          <p class="t2-page-head__desc">บอกสั้น ๆ ว่าหน้านี้ใช้ทำอะไร</p>
+        </div>
+        <div class="t2-page-head__actions">
+          <button type="button" class="t2-btn t2-btn--outline t2-btn--md" data-t2-demo="ปุ่มรองของหน้านี้ (ตัวอย่าง)">ปุ่มรอง</button>
+          <button type="button" class="t2-btn t2-btn--primary t2-btn--md" data-t2-demo="ปุ่มหลักของหน้านี้ (ตัวอย่าง)"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-plus"></use></svg>ปุ่มหลัก</button>
+        </div>
+      </div>
+
+      <section class="t2-card" aria-labelledby="one-title">
+        <div class="t2-card__head">
+          <span class="t2-icon-tile"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-layers"></use></svg></span>
+          <h2 class="t2-card__title" id="one-title">หัวข้อของการ์ด</h2>
+        </div>
+        <div class="t2-slot">
+          <span class="t2-icon-tile t2-icon-tile--lg"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-layout-grid"></use></svg></span>
+          <p class="t2-slot__title">วางเนื้อหาตรงนี้</p>
+          <p>ลบกล่องนี้ แล้วคัดลอกตาราง ฟอร์ม หรือกราฟจากหน้าอื่นของชุดมาวางแทน</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="t2-app-footer">
+    <div class="t2-container t2-container--fluid t2-app-footer__row">
+      <span>© 2569 สำนักงานตัวอย่าง · Service Hub v1.0</span>
+      <span>ข้อมูล ณ 27 ต.ค. 2569 10:30 น.</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พิมพ์แบบยืนยันข้อมูล ลำดับ 1201 | Service Hub</title>
+<!-- =========================================================================
+  Template 2 : print.html (one A4 sheet to sign: record 1201 of detail.html)
+
+  Black on white in both themes. The bar at the top does not print. On a narrow
+  screen the sheet shrinks to fit (data-t2-fit); the printed size does not change.
+
+  header.t2-printbar           back, title, theme, print (data-t2-print)
+  article.t2-paper             one sheet. A second one: another .t2-paper with
+                               style="break-before:page"
+    --t2-doc-font --t2-doc-size  typeface and base size, everything else is in em.
+                               For the official typeface installed on the PC:
+                               style="--t2-doc-font:'TH Sarabun New';--t2-doc-size:18px"
+    .t2-doc-check(--on)        a box to tick / ticked
+    .t2-doc-line               a dotted line to write on
+  SAMPLE data. Dates on paper: dd/mm/yyyy of the Buddhist era.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/t2-ui.css">
+<script src="../assets/t2-ui.js"></script>
+</head>
+<body class="t2-body">
+<header class="t2-printbar">
+  <a class="t2-btn t2-btn--outline t2-btn--icon t2-btn--md" href="detail.html" aria-label="กลับไปหน้ารายละเอียด" title="กลับไปหน้ารายละเอียด"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-arrow-left"></use></svg></a>
+  <p class="t2-printbar__text"><span class="t2-printbar__title">แบบยืนยันข้อมูลงานบริการ ลำดับ 1201</span><span class="t2-printbar__note">กระดาษ A4 แนวตั้ง</span></p>
+  <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md t2-theme-toggle" data-t2-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
+    <svg class="t2-ic t2-ic--sun" aria-hidden="true"><use href="#t2-i-sun"></use></svg>
+    <svg class="t2-ic t2-ic--moon" aria-hidden="true"><use href="#t2-i-moon"></use></svg>
+  </button>
+  <button type="button" class="t2-btn t2-btn--primary t2-btn--md" data-t2-print><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-printer"></use></svg>พิมพ์</button>
+</header>
+
+<main class="t2-paper-wrap" id="t2-main">
+  <article class="t2-paper" data-t2-fit>
+    <header class="t2-doc-head">
+      <div class="t2-doc-org"><img src="../assets/logo.svg" alt=""><p><b>สำนักงานตัวอย่าง</b><small>Service Hub ระบบคลังข้อมูลงานบริการ</small></p></div>
+      <div class="t2-doc-title"><h1>แบบยืนยันข้อมูลงานบริการ</h1><b>ลำดับ 1201</b></div>
+    </header>
+
+    <dl class="t2-doc-meta">
+      <div><dt>รหัสงานบริการ</dt><dd>SV-1002</dd></div>
+      <div><dt>แก้ไขล่าสุด</dt><dd>27/10/2569 09:12 น.</dd></div>
+      <div><dt>ผู้กรอก</dt><dd>วิภา ศรีสุข</dd></div>
+      <div><dt>สถานะวันที่พิมพ์</dt><dd>รอยืนยัน Task</dd></div>
+    </dl>
+
+    <section>
+      <h2 class="t2-doc-h">1. ข้อมูลงานบริการ</h2>
+      <dl class="t2-doc-grid">
+        <div class="t2-doc-grid__span"><dt>ชื่องาน (Task)</dt><dd>ยื่นคำขอรับการส่งเสริมการลงทุน</dd></div>
+        <div class="t2-doc-grid__span"><dt>งานบริการ</dt><dd>ขอรับการส่งเสริมการลงทุน</dd></div>
+        <div><dt>หัวข้อ</dt><dd>การลงทุนและการประกอบธุรกิจ</dd></div>
+        <div><dt>หัวข้อย่อย</dt><dd>การส่งเสริมการลงทุน</dd></div>
+        <div><dt>หน่วยงาน</dt><dd>สำนักงานตัวอย่าง</dd></div>
+        <div><dt>สังกัด</dt><dd>สำนักนายกรัฐมนตรี</dd></div>
+        <div class="t2-doc-grid__span"><dt>กฎหมาย</dt><dd>พระราชบัญญัติตัวอย่าง พ.ศ. 2560 มาตรา 12</dd></div>
+        <div class="t2-doc-grid__span"><dt>คำอธิบาย</dt><dd>ผู้ประกอบการยื่นคำขอรับสิทธิประโยชน์ด้านการลงทุน แนบแผนธุรกิจและงบลงทุน แล้วติดตามผลการพิจารณาได้ทางออนไลน์</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="t2-doc-h">2. ช่องทางและการเชื่อมโยง</h2>
+      <dl class="t2-doc-grid">
+        <div class="t2-doc-grid__span"><dt>สถานะ e-Service</dt><dd class="t2-doc-checks"><span class="t2-doc-check t2-doc-check--on">ครบทุกขั้นตอน</span><span class="t2-doc-check">บางขั้นตอน</span><span class="t2-doc-check">ยังไม่เป็น e-Service</span></dd></div>
+        <div class="t2-doc-grid__span"><dt>กลุ่มเชื่อมโยง</dt><dd class="t2-doc-checks"><span class="t2-doc-check">แอปทางรัฐ</span><span class="t2-doc-check t2-doc-check--on">Biz Portal</span><span class="t2-doc-check">NSW</span><span class="t2-doc-check">ไม่เชื่อมโยง</span></dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="t2-doc-h">3. สิ่งที่แก้ไขครั้งนี้</h2>
+      <table class="t2-doc-table">
+        <thead><tr><th scope="col" style="width:22%">ข้อมูล</th><th scope="col" style="width:39%">เดิม</th><th scope="col">แก้เป็น</th></tr></thead>
+        <tbody>
+          <tr><td>ชื่องาน (Task)</td><td>ยื่นขอส่งเสริมการลงทุน</td><td>ยื่นคำขอรับการส่งเสริมการลงทุน</td></tr>
+          <tr><td>สถานะ e-Service</td><td>บางขั้นตอน</td><td>ครบทุกขั้นตอน</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="t2-doc-h">4. ผลการตรวจ <small>ผู้ประสานหลักกรอก</small></h2>
+      <p class="t2-doc-checks"><span class="t2-doc-check">ข้อมูลถูกต้อง ส่งผู้อนุมัติตรวจ</span><span class="t2-doc-check">ขอให้แก้ไขตามรายละเอียดข้างล่าง</span></p>
+      <div class="t2-doc-line"></div>
+      <div class="t2-doc-line"></div>
+      <div class="t2-doc-line"></div>
+      <div class="t2-doc-line"></div>
+      <div class="t2-doc-line"></div>
+    </section>
+
+    <section class="t2-doc-sign">
+      <div><i></i>( วิภา ศรีสุข )<small>ผู้กรอกข้อมูล</small><small>วันที่ ........ / ........ / ............</small></div>
+      <div><i></i>( สมชาย ใจดี )<small>ผู้ประสานหลัก</small><small>วันที่ ........ / ........ / ............</small></div>
+      <div><i></i>( ........................................ )<small>ผู้อนุมัติ</small><small>วันที่ ........ / ........ / ............</small></div>
+    </section>
+
+    <footer class="t2-doc-foot"><span>พิมพ์จาก Service Hub เมื่อ 27/10/2569 10:30 น. โดย สมชาย ใจดี</span><span>แบบฟอร์ม SH-F01 หน้า 1/1</span></footer>
+  </article>
+</main>
+</body>
+</html>

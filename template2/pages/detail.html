@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลำดับ 1201 ยื่นคำขอรับการส่งเสริมการลงทุน | Service Hub</title>
+<!-- =========================================================================
+  Template 2 : detail.html (APP SHELL + one record)
+
+  Shell copied unchanged from form.html; the "งานบริการ" tab stays current.
+  The record is row 1201 of list.html, in the same groups and words as form.html.
+  Names, dates and files are SAMPLE data.
+
+  CONTENT
+    page head                  breadcrumb, h1, status + service + last change; print, edit
+    ol.t2-track                4 steps: --done, aria-current="step", still to come
+    div.t2-grid--side          main column + side column (stacked below 1024px)
+      section.t2-tone-amber    what waits for this person: old and new value side by
+                               side, the reason, and the one primary button of the page
+      dl.t2-kv                 the record; toned rows = set by the central office,
+                               as the green columns of list.html
+      ul.t2-files              attached files
+      ul.t2-people             who to ask
+      form + ol.t2-log         add a note; what happened, newest first
+    dialog#dlg-confirm         the decision. The note becomes required when the
+                               record is sent back (data-t2-required-if)
+  DEMO ONLY: data-t2-demo and data-t2-demo-toast show a message instead of saving;
+  remove them in a real system (method="post" + action + CSRF token).
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/t2-ui.css">
+<script src="../assets/t2-ui.js"></script>
+</head>
+<body class="t2-body t2-grid-bg">
+<a class="t2-skip-link" href="#t2-main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<div class="t2-app">
+
+  <!-- ===== APP HEADER (shared layout) ===== -->
+  <header class="t2-appbar">
+    <div class="t2-container t2-container--fluid">
+      <div class="t2-appbar__row">
+        <a class="t2-brand t2-brand--app" href="dashboard.html">
+          <img class="t2-brand__logo" src="../assets/logo.svg" alt="" width="44" height="44">
+          <span class="t2-brand__text">
+            <span class="t2-brand__name">Service Hub</span>
+            <span class="t2-brand__org">ระบบคลังข้อมูลงานบริการ</span>
+          </span>
+        </a>
+        <div class="t2-appbar__actions">
+          <span class="t2-user">
+            <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-shield-check"></use></svg>
+            <span class="t2-user__name">นายสมชาย ใจดี</span>
+            <span class="t2-user__role">ผู้ประสานหลัก (ผู้ดูแลประจำหน่วยงาน)</span>
+          </span>
+          <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md" aria-label="การแจ้งเตือน" title="การแจ้งเตือน" data-t2-demo="แผงการแจ้งเตือน (ยังไม่มีในตัวอย่าง)">
+            <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-bell"></use></svg>
+          </button>
+          <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md t2-theme-toggle" data-t2-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
+            <svg class="t2-ic t2-ic--sun" aria-hidden="true"><use href="#t2-i-sun"></use></svg>
+            <svg class="t2-ic t2-ic--moon" aria-hidden="true"><use href="#t2-i-moon"></use></svg>
+          </button>
+          <a class="t2-btn t2-btn--info t2-btn--md" href="login.html" aria-label="ออกจากระบบ">
+            <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-log-out"></use></svg><span class="t2-hide-mobile">ออกจากระบบ</span></a>
+        </div>
+      </div>
+    </div>
+    <nav class="t2-appnav" aria-label="เมนูหลัก">
+      <div class="t2-container t2-container--fluid">
+        <ul class="t2-appnav__list">
+          <li><a class="t2-appnav__link" href="dashboard.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-layout-dashboard"></use></svg>Dashboard</a></li>
+          <li><a class="t2-appnav__link" href="starter.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+          <li><a class="t2-appnav__link" href="list.html" aria-current="page"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg>งานบริการ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="t2-main" id="t2-main">
+    <div class="t2-container t2-container--fluid t2-stack t2-stack--lg">
+
+      <!-- Page head -->
+      <div class="t2-page-head t2-page-head--top">
+        <div class="t2-page-head__main">
+          <nav class="t2-breadcrumb" aria-label="เส้นทาง">
+            <ol class="t2-breadcrumb__list">
+              <li><a href="dashboard.html">Dashboard</a></li>
+              <li><a href="list.html">งานบริการ</a></li>
+              <li><span aria-current="page">ลำดับ 1201</span></li>
+            </ol>
+          </nav>
+          <h1 class="t2-page-head__title t2-page-head__title--sm">ยื่นคำขอรับการส่งเสริมการลงทุน</h1>
+          <p class="t2-scope"><span class="t2-badge t2-badge--solid t2-tone-amber">รอยืนยัน Task</span><span>งานบริการ SV-1002</span><span>แก้ไขล่าสุด 27 ต.ค. 2569 09:12 น.</span></p>
+        </div>
+        <div class="t2-page-head__actions">
+          <a class="t2-btn t2-btn--outline t2-btn--md" href="print.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-printer"></use></svg>พิมพ์</a>
+          <a class="t2-btn t2-btn--outline t2-btn--md" href="form.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-pencil"></use></svg>แก้ไข</a>
+        </div>
+      </div>
+
+      <!-- How far the record is -->
+      <section class="t2-card" aria-label="ขั้นตอนของงานนี้">
+        <ol class="t2-track">
+          <li class="t2-track__step t2-track__step--done">
+            <span class="t2-num"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-check"></use></svg></span>
+            <span><span class="t2-track__title">กรอกข้อมูล<span class="t2-sr-only"> (เสร็จแล้ว)</span></span><span class="t2-track__meta">วิภา ศรีสุข<br>27 ต.ค. 2569 09:12 น.</span></span>
+          </li>
+          <li class="t2-track__step" aria-current="step">
+            <span class="t2-num">2</span>
+            <span><span class="t2-track__title">ผู้ประสานยืนยัน</span><span class="t2-track__meta">รอคุณตรวจ</span></span>
+          </li>
+          <li class="t2-track__step">
+            <span class="t2-num">3</span>
+            <span><span class="t2-track__title">ผู้อนุมัติตรวจ</span><span class="t2-track__meta">ยังไม่ถึง</span></span>
+          </li>
+          <li class="t2-track__step">
+            <span class="t2-num">4</span>
+            <span><span class="t2-track__title">เผยแพร่</span><span class="t2-track__meta">ยังไม่ถึง</span></span>
+          </li>
+        </ol>
+      </section>
+
+      <div class="t2-grid t2-grid--side">
+        <div class="t2-stack t2-stack--lg">
+
+          <!-- What waits for this person -->
+          <section class="t2-card t2-card--flush" aria-labelledby="ask-title">
+            <div class="t2-card__head t2-card__head--bar">
+              <span class="t2-icon-tile t2-tone-amber"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-pen"></use></svg></span>
+              <h2 class="t2-card__title" id="ask-title">แก้ไข 2 จุด รอคุณตรวจ</h2>
+            </div>
+            <div class="t2-table-wrap">
+              <table class="t2-table t2-table--inset">
+                <thead><tr><th scope="col">ข้อมูล</th><th scope="col">เดิม</th><th scope="col">แก้เป็น</th></tr></thead>
+                <tbody>
+                  <tr><td>ชื่องาน (Task)</td><td class="t2-muted">ยื่นขอส่งเสริมการลงทุน</td><td><b>ยื่นคำขอรับการส่งเสริมการลงทุน</b></td></tr>
+                  <tr><td>สถานะ e-Service</td><td class="t2-muted">บางขั้นตอน</td><td><b>ครบทุกขั้นตอน</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="t2-card__foot t2-card__foot--bar">
+              <p>วิภา ศรีสุข แก้ให้ตรงกับคู่มือประชาชนฉบับล่าสุด และเปิดรับชำระเงินออนไลน์แล้ว</p>
+              <button type="button" class="t2-btn t2-btn--primary t2-btn--md" data-t2-dialog-open="dlg-confirm"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-clipboard-check"></use></svg>ตรวจและยืนยัน</button>
+            </div>
+          </section>
+
+          <!-- The record: same groups as form.html -->
+          <section class="t2-card t2-card--flush" aria-labelledby="rec-1">
+            <div class="t2-card__head t2-card__head--bar">
+              <span class="t2-icon-tile"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg></span>
+              <h2 class="t2-card__title" id="rec-1">ข้อมูลงานบริการ</h2>
+            </div>
+            <dl class="t2-kv">
+              <div class="t2-tone-green"><dt>หัวข้อ (Topic)</dt><dd>การลงทุนและการประกอบธุรกิจ</dd></div>
+              <div class="t2-tone-green"><dt>หัวข้อย่อย (Sub-Topic)</dt><dd>การส่งเสริมการลงทุน</dd></div>
+              <div class="t2-tone-green"><dt>งานบริการ (Service)</dt><dd>ขอรับการส่งเสริมการลงทุน (SV-1002)</dd></div>
+              <div><dt>หน่วยงานเจ้าของเรื่อง</dt><dd>สำนักงานตัวอย่าง สำนักนายกรัฐมนตรี</dd></div>
+              <div><dt>ประเภทหน่วยงาน</dt><dd>ส่วนราชการระดับกรมหรือเทียบเท่า</dd></div>
+              <div><dt>กฎหมายที่เกี่ยวข้อง</dt><dd>พระราชบัญญัติตัวอย่าง พ.ศ. 2560 มาตรา 12</dd></div>
+              <div><dt>คำอธิบาย</dt><dd>ผู้ประกอบการยื่นคำขอรับสิทธิประโยชน์ด้านการลงทุน แนบแผนธุรกิจและงบลงทุน แล้วติดตามผลการพิจารณาได้ทางออนไลน์</dd></div>
+            </dl>
+            <div class="t2-card__foot t2-card__foot--bar"><p class="t2-muted">แถวสีเขียวกำหนดโดยส่วนกลาง หน่วยงานแก้เองไม่ได้</p></div>
+          </section>
+
+          <section class="t2-card t2-card--flush" aria-labelledby="rec-2">
+            <div class="t2-card__head t2-card__head--bar">
+              <span class="t2-icon-tile"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-link"></use></svg></span>
+              <h2 class="t2-card__title" id="rec-2">ช่องทางและการเชื่อมโยง</h2>
+            </div>
+            <dl class="t2-kv">
+              <div><dt>สถานะ e-Service</dt><dd><span class="t2-badge t2-badge--primary">ครบทุกขั้นตอน</span> ยื่น ชำระเงิน และรับผลทางออนไลน์ได้ทั้งหมด</dd></div>
+              <div><dt>กลุ่มเชื่อมโยง</dt><dd>Biz Portal ตั้งแต่ปีงบประมาณ 2569</dd></div>
+              <div><dt>ช่องทางออนไลน์</dt><dd>service.example.go.th/1201</dd></div>
+            </dl>
+          </section>
+
+          <section class="t2-card" aria-labelledby="rec-3">
+            <div class="t2-card__head">
+              <span class="t2-icon-tile"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-upload"></use></svg></span>
+              <h2 class="t2-card__title" id="rec-3">เอกสารประกอบ</h2>
+            </div>
+            <ul class="t2-files">
+              <li><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg><span class="t2-files__name">คู่มือประชาชน ขอรับการส่งเสริมการลงทุน.pdf</span><span class="t2-files__size">1.2 MB</span>
+                <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--sm" aria-label="ดาวน์โหลดคู่มือประชาชน" title="ดาวน์โหลด" data-t2-demo="ดาวน์โหลดคู่มือประชาชน (ตัวอย่าง)"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-download"></use></svg></button></li>
+              <li><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg><span class="t2-files__name">แบบคำขอรับการส่งเสริม.docx</span><span class="t2-files__size">84 KB</span>
+                <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--sm" aria-label="ดาวน์โหลดแบบคำขอรับการส่งเสริม" title="ดาวน์โหลด" data-t2-demo="ดาวน์โหลดแบบคำขอรับการส่งเสริม (ตัวอย่าง)"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-download"></use></svg></button></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="t2-stack t2-stack--lg">
+
+          <section class="t2-card t2-card--flush" aria-labelledby="people-title">
+            <div class="t2-card__head t2-card__head--bar">
+              <span class="t2-icon-tile"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-users"></use></svg></span>
+              <h2 class="t2-card__title" id="people-title">ผู้เกี่ยวข้อง</h2>
+            </div>
+            <ul class="t2-people">
+              <li><span class="t2-avatar t2-tone-sky" aria-hidden="true">วภ</span>
+                <span class="t2-people__main"><span class="t2-people__name">วิภา ศรีสุข</span><span class="t2-people__role">ผู้กรอก โทร 0 2000 0000 ต่อ 102</span></span>
+                <a class="t2-btn t2-btn--outline t2-btn--icon" href="tel:020000000,102" aria-label="โทรหา วิภา ศรีสุข" title="โทรหา วิภา ศรีสุข"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-phone"></use></svg></a></li>
+              <li><span class="t2-avatar" aria-hidden="true">สช</span>
+                <span class="t2-people__main"><span class="t2-people__name">สมชาย ใจดี (คุณ)</span><span class="t2-people__role">ผู้ประสานหลัก</span></span></li>
+              <li><span class="t2-avatar" aria-hidden="true"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-shield-check"></use></svg></span>
+                <span class="t2-people__main"><span class="t2-people__name">ผู้อนุมัติส่วนกลาง</span><span class="t2-people__role">โทร 0 2000 0000 ต่อ 200</span></span>
+                <a class="t2-btn t2-btn--outline t2-btn--icon" href="tel:020000000,200" aria-label="โทรหาผู้อนุมัติส่วนกลาง" title="โทรหาผู้อนุมัติส่วนกลาง"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-phone"></use></svg></a></li>
+            </ul>
+          </section>
+
+          <section class="t2-card t2-card--flush" aria-labelledby="log-title">
+            <div class="t2-card__head t2-card__head--bar">
+              <span class="t2-icon-tile"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-history"></use></svg></span>
+              <h2 class="t2-card__title" id="log-title">บันทึกและประวัติ</h2>
+            </div>
+            <form class="t2-card__body" novalidate data-t2-validate data-t2-demo-toast="เพิ่มบันทึกแล้ว (ตัวอย่าง)">
+              <div class="t2-field">
+                <label class="t2-label" for="note-text">เพิ่มบันทึก</label>
+                <textarea class="t2-textarea t2-textarea--sm" id="note-text" name="note" maxlength="300" required aria-describedby="note-err" placeholder="ผู้เกี่ยวข้องทุกคนเห็นข้อความนี้"></textarea>
+                <p class="t2-error" id="note-err" hidden><svg class="t2-ic t2-ic--sm" aria-hidden="true"><use href="#t2-i-circle-alert"></use></svg>กรุณาพิมพ์ข้อความก่อนบันทึก</p>
+                <button type="submit" class="t2-btn t2-btn--secondary">บันทึก</button>
+              </div>
+            </form>
+            <div class="t2-card__body">
+              <ol class="t2-log" reversed>
+                <li class="t2-log__item t2-tone-amber"><time class="t2-log__time" datetime="2026-10-27T09:12">27 ต.ค. 2569 09:12 น.</time><p class="t2-log__title">ส่งให้ผู้ประสานยืนยัน</p><p class="t2-log__text">วิภา ศรีสุข</p></li>
+                <li class="t2-log__item"><time class="t2-log__time" datetime="2026-10-27T08:55">27 ต.ค. 2569 08:55 น.</time><p class="t2-log__title">แก้ชื่องานและสถานะ e-Service</p><p class="t2-log__text">วิภา ศรีสุข</p></li>
+                <li class="t2-log__item"><time class="t2-log__time" datetime="2026-10-26T15:20">26 ต.ค. 2569 15:20 น.</time><p class="t2-log__title">แนบคู่มือประชาชนฉบับใหม่</p><p class="t2-log__text">วิภา ศรีสุข</p></li>
+                <li class="t2-log__item"><time class="t2-log__time" datetime="2026-10-20T10:05">20 ต.ค. 2569 10:05 น.</time><p class="t2-log__title">กำหนดหัวข้อและหัวข้อย่อย</p><p class="t2-log__text">เจ้าหน้าที่ส่วนกลาง</p></li>
+                <li class="t2-log__item"><time class="t2-log__time" datetime="2026-10-12T13:40">12 ต.ค. 2569 13:40 น.</time><p class="t2-log__title">สร้างรายการ</p><p class="t2-log__text">วิภา ศรีสุข</p></li>
+              </ol>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="t2-app-footer">
+    <div class="t2-container t2-container--fluid t2-app-footer__row">
+      <span>© 2569 สำนักงานตัวอย่าง · Service Hub v1.0</span>
+      <span>ข้อมูล ณ 27 ต.ค. 2569 10:30 น.</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- The decision (opened by the primary button) -->
+<dialog class="t2-dialog t2-dialog--wide" id="dlg-confirm" aria-labelledby="dlg-confirm-title">
+  <form novalidate data-t2-validate data-t2-demo-toast="บันทึกผลการตรวจแล้ว (ตัวอย่าง)">
+    <div class="t2-dialog__body t2-dialog__body--stack">
+      <div>
+        <h2 class="t2-dialog__title" id="dlg-confirm-title">ตรวจงานลำดับ 1201</h2>
+        <p class="t2-dialog__text">ยื่นคำขอรับการส่งเสริมการลงทุน</p>
+      </div>
+      <fieldset class="t2-field">
+        <legend class="t2-label">ผลการตรวจ<span class="t2-req" aria-hidden="true">*</span></legend>
+        <div class="t2-options t2-options--2">
+          <label class="t2-option"><input type="radio" name="decision" value="ok" required aria-describedby="decision-err">
+            <span><span class="t2-option__title">ข้อมูลถูกต้อง</span><span class="t2-option__text">ส่งต่อให้ผู้อนุมัติตรวจ</span></span></label>
+          <label class="t2-option"><input type="radio" name="decision" value="back">
+            <span><span class="t2-option__title">ขอให้แก้ไข</span><span class="t2-option__text">ส่งกลับให้ วิภา ศรีสุข</span></span></label>
+        </div>
+        <p class="t2-error" id="decision-err" hidden><svg class="t2-ic t2-ic--sm" aria-hidden="true"><use href="#t2-i-circle-alert"></use></svg>กรุณาเลือกผลการตรวจ</p>
+      </fieldset>
+      <div class="t2-field">
+        <label class="t2-label" for="decision-note">ข้อความถึงผู้กรอก<span class="t2-req" aria-hidden="true" hidden>*</span></label>
+        <textarea class="t2-textarea" id="decision-note" name="note" maxlength="300" aria-describedby="decision-note-hint decision-note-err" data-t2-required-if="decision=back"></textarea>
+        <p class="t2-hint" id="decision-note-hint">ถ้าขอให้แก้ไข ต้องบอกว่าแก้ตรงไหน</p>
+        <p class="t2-error" id="decision-note-err" hidden><svg class="t2-ic t2-ic--sm" aria-hidden="true"><use href="#t2-i-circle-alert"></use></svg>กรุณาบอกสิ่งที่ต้องแก้</p>
+      </div>
+    </div>
+    <div class="t2-dialog__foot">
+      <button type="button" class="t2-btn t2-btn--outline" data-t2-dialog-close>ยกเลิก</button>
+      <button type="submit" class="t2-btn t2-btn--primary">บันทึกผลการตรวจ</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

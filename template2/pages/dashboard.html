@@ -10,7 +10,7 @@
   Layout and look follow the GSD Tools dashboard (gsd.opdc.go.th, Oct 2026).
   All names, numbers and dates are SAMPLE data - the server renders the real ones.
 
-  APP SHELL (identical on dashboard.html, list.html, form.html; per page change
+  APP SHELL (identical on dashboard, list, form, detail and starter; per page change
   ONLY the <title>, which .t2-appnav__link has aria-current="page", and the
   content inside main .t2-container). Taken from the post-login pages of the
   source: full-width (.t2-container--fluid), white header + tab row.
@@ -33,7 +33,7 @@
     div.t2-kpis                5 KPI buttons, one pressed (data-t2-pressed-group)
     3 donut cards              figure[data-t2-donut] draws from legend data-value
     column chart / bars / summary table
-    recent requests table
+    recent requests table      the name opens the record (detail.html)
 ========================================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +64,7 @@
             <span class="t2-user__role">ผู้ประสานหลัก (ผู้ดูแลประจำหน่วยงาน)</span>
           </span>
           <!-- Notifications: hook this button to the system's notification panel -->
-          <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md" aria-label="การแจ้งเตือน" title="การแจ้งเตือน">
+          <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md" aria-label="การแจ้งเตือน" title="การแจ้งเตือน" data-t2-demo="แผงการแจ้งเตือน (ยังไม่มีในตัวอย่าง)">
             <svg class="t2-ic" aria-hidden="true"><use href="#t2-i-bell"></use></svg>
           </button>
           <button type="button" class="t2-btn t2-btn--ghost t2-btn--icon t2-btn--md t2-theme-toggle" data-t2-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
@@ -82,7 +82,7 @@
       <div class="t2-container t2-container--fluid">
         <ul class="t2-appnav__list">
           <li><a class="t2-appnav__link" href="dashboard.html" aria-current="page"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-layout-dashboard"></use></svg>Dashboard</a></li>
-          <li><a class="t2-appnav__link" href="#"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+          <li><a class="t2-appnav__link" href="starter.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-user"></use></svg>ข้อมูลของฉัน</a></li>
           <li><a class="t2-appnav__link" href="list.html"><svg class="t2-ic" aria-hidden="true"><use href="#t2-i-file-text"></use></svg>งานบริการ</a></li>
         </ul>
       </div>
@@ -299,7 +299,7 @@
             <tbody>
               <tr>
                 <td class="t2-table__code">SV-1002</td>
-                <td><span class="t2-table__primary">ขอรับการส่งเสริมการลงทุน</span><span class="t2-table__sub">สำนักนายกรัฐมนตรี</span></td>
+                <td><a class="t2-table__primary" href="detail.html">ขอรับการส่งเสริมการลงทุน</a><span class="t2-table__sub">สำนักนายกรัฐมนตรี</span></td>
                 <td>แก้ไขชื่อขั้นตอนงาน</td>
                 <td>วิภา ศรีสุข</td>
                 <td class="t2-nowrap">27 ต.ค. 2569 09:12</td>
@@ -307,7 +307,7 @@
               </tr>
               <tr>
                 <td class="t2-table__code">SV-5001</td>
-                <td><span class="t2-table__primary">ขอใบอนุญาตทำงานของคนต่างด้าว</span><span class="t2-table__sub">กระทรวงแรงงาน</span></td>
+                <td><a class="t2-table__primary" href="detail.html">ขอใบอนุญาตทำงานของคนต่างด้าว</a><span class="t2-table__sub">กระทรวงแรงงาน</span></td>
                 <td>เพิ่มขั้นตอนงาน</td>
                 <td>ธนพล แก้วมณี</td>
                 <td class="t2-nowrap">26 ต.ค. 2569 16:40</td>
@@ -315,7 +315,7 @@
               </tr>
               <tr>
                 <td class="t2-table__code">SV-8001</td>
-                <td><span class="t2-table__primary">ขอใบอนุญาตประกอบกิจการโรงงาน</span><span class="t2-table__sub">กระทรวงอุตสาหกรรม</span></td>
+                <td><a class="t2-table__primary" href="detail.html">ขอใบอนุญาตประกอบกิจการโรงงาน</a><span class="t2-table__sub">กระทรวงอุตสาหกรรม</span></td>
                 <td>ปรับสถานะ e-Service</td>
                 <td>อรวรรณ ทองดี</td>
                 <td class="t2-nowrap">26 ต.ค. 2569 11:05</td>
@@ -323,7 +323,7 @@
               </tr>
               <tr>
                 <td class="t2-table__code">SV-3001</td>
-                <td><span class="t2-table__primary">ขออนุญาตเปิดสถานพยาบาล</span><span class="t2-table__sub">กระทรวงสาธารณสุข</span></td>
+                <td><a class="t2-table__primary" href="detail.html">ขออนุญาตเปิดสถานพยาบาล</a><span class="t2-table__sub">กระทรวงสาธารณสุข</span></td>
                 <td>เพิ่มงานบริการใหม่</td>
                 <td>กิตติ พรหมมา</td>
                 <td class="t2-nowrap">25 ต.ค. 2569 14:22</td>
@@ -331,7 +331,7 @@
               </tr>
               <tr>
                 <td class="t2-table__code">SV-2002</td>
-                <td><span class="t2-table__primary">ขอใบอนุญาตขับรถยนต์</span><span class="t2-table__sub">กระทรวงคมนาคม</span></td>
+                <td><a class="t2-table__primary" href="detail.html">ขอใบอนุญาตขับรถยนต์</a><span class="t2-table__sub">กระทรวงคมนาคม</span></td>
                 <td>แก้ไขช่องทางเชื่อมโยง</td>
                 <td>สุดารัตน์ บุญมี</td>
                 <td class="t2-nowrap">25 ต.ค. 2569 10:48</td>
