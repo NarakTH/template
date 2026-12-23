@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชื่อหน้า | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 7 : starter.html  (หน้าเปล่า)
+
+  Copy this file to start a new page. The bar at the top, its pop-overs and the
+  footer are the same in every page: change them in all of them (or make them one
+  include in the real system).
+
+  1. <title>, h1 and the lead line
+  2. aria-current="page" on the menu item of this page ("true" when the page only
+     belongs to that item, as a ticket belongs to the list)
+  3. one colour class for the subject of the page: on .t7-head and on the sheet
+  4. put sheets into .t7-grid (three in a row, .t7-wide = two) or .t7-cols (a wide
+     and a narrow column). Parts to copy: README.md, section 6
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/t7-ui.css">
+<script src="../assets/t7-ui.js"></script>
+</head>
+<body class="t7-body">
+<a class="t7-skip" href="#t7-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR. Each menu item carries the colour class of its subject; aria-current="page" on the item of this page ===== -->
+<header class="t7-top">
+  <div class="t7-wrap t7-top__in">
+    <a class="t7-brand" href="dashboard.html" aria-label="SMMS ระบบแจ้งซ่อม หน้าภาพรวม">
+      <img class="t7-st" src="../assets/stickers/wrench.svg" alt="" width="46" height="46">
+      <span><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t7-nav" id="t7-nav" aria-label="เมนูหลัก">
+      <a class="t7-nav__link t7-indigo" href="dashboard.html">ภาพรวม</a>
+      <a class="t7-nav__link t7-sky" href="list.html">รายการแจ้งซ่อม<span class="t7-nav__n" aria-label="เกินกำหนด 9 ใบ" title="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t7-nav__link t7-mint" href="#" data-t7-demo="หน้าแผน PM (ยังไม่มีในตัวอย่าง)">แผน PM</a>
+      <a class="t7-nav__link t7-peach" href="#" data-t7-demo="หน้าครุภัณฑ์ (ยังไม่มีในตัวอย่าง)">ครุภัณฑ์</a>
+      <a class="t7-nav__link t7-aqua" href="starter.html" aria-current="page">รายงาน</a>
+    </nav>
+
+    <div class="t7-top__end">
+      <a class="t7-round t7-top__search" href="list.html#t7-q" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหาใบแจ้งซ่อม"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-search"></use></svg></a>
+      <button type="button" class="t7-round" data-t7-theme-toggle aria-label="เปลี่ยนเป็นโหมดมืด">
+        <svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg>
+        <svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg>
+      </button>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-round" data-t7-pop="t7-noti" aria-expanded="false" aria-controls="t7-noti" aria-label="การแจ้งเตือน ใหม่ 3 รายการ" title="การแจ้งเตือน">
+          <svg class="t7-ic" aria-hidden="true"><use href="#t7-i-bell"></use></svg><span class="t7-round__n" aria-hidden="true">3</span>
+        </button>
+        <div class="t7-pop t7-sun" id="t7-noti" hidden>
+          <p class="t7-pop__head">การแจ้งเตือน <small>ใหม่ 3 รายการ</small></p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="detail.html"><img class="t7-st" src="../assets/stickers/box.svg" alt=""><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16&nbsp;พ.ค. ให้ <span class="t7-code">SR-202505-0098</span><small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="detail.html"><img class="t7-st" src="../assets/stickers/battery.svg" alt=""><span>แจ้งซ่อมใหม่ Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="เปิดงาน PM-2568-014 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร&nbsp;B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-user" data-t7-pop="t7-user-pop" aria-expanded="false" aria-controls="t7-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t7-avatar" aria-hidden="true">สช</span>
+          <span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t7-pop t7-pop--sm t7-indigo" id="t7-user-pop" hidden>
+          <p class="t7-pop__head">สมชาย ใจดี</p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าข้อมูลของฉัน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="คู่มือการใช้งาน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+            <li class="t7-phone"><button type="button" class="t7-pop__item" data-t7-theme-toggle><svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg><svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg><span class="t7-only-light">โหมดมืด</span><span class="t7-only-dark">โหมดสว่าง</span></button></li>
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t7-pop__item" href="login.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t7-btn t7-btn--hot t7-top__cta" href="form.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t7-round t7-menu-btn" data-t7-menu aria-expanded="false" aria-controls="t7-nav" aria-label="เปิดเมนู"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t7-wrap" id="t7-main">
+
+  <section class="t7-head t7-aqua">
+    <div class="t7-head__text">
+      <h1 class="t7-h1"><span>ชื่อหน้า</span></h1>
+      <p class="t7-lead">บอกสั้น ๆ ว่าหน้านี้ใช้ทำอะไร</p>
+    </div>
+    <div class="t7-stickers t7-stickers--l t7-head__art" aria-hidden="true">
+      <img class="t7-st" src="../assets/stickers/chart.svg" alt="" style="--x:0px;--y:4px;--w:84px;--r:-5deg;--i:1">
+      <img class="t7-st" src="../assets/stickers/pencil.svg" alt="" style="--x:94px;--y:24px;--w:58px;--r:4deg;--i:2">
+      <img class="t7-st" src="../assets/stickers/star.svg" alt="" style="--x:160px;--y:0px;--w:56px;--r:8deg;--i:3">
+    </div>
+    <div class="t7-head__acts">
+      <button type="button" class="t7-btn t7-btn--dash" data-t7-demo="ปุ่มของหน้านี้ (ตัวอย่าง)">ปุ่มของหน้านี้</button>
+    </div>
+  </section>
+
+  <section class="t7-sheet t7-sheet--two t7-aqua" aria-labelledby="t7-one">
+    <div class="t7-sheet__in">
+      <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-one">หัวข้อของแผ่นนี้</h2></div>
+      <div class="t7-slip">
+        <div class="t7-place">
+          <img class="t7-st" src="../assets/stickers/clipboard.svg" alt="">
+          <b>วางเนื้อหาตรงนี้</b>
+          <p>ลบกล่องนี้ แล้วคัดลอกตาราง ฟอร์ม หรือกราฟจากหน้าอื่นของชุดมาวางแทน</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="t7-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+</body>
+</html>

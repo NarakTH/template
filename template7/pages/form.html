@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แจ้งซ่อมใหม่ | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 7 : form.html  (แจ้งซ่อมใหม่)
+
+  One sheet per step (.t7-h2--no data-no="1"), every field on a white slip with a
+  border one can see. The steps at the side tick themselves off, the bar with the
+  three buttons stays at the bottom of the screen.
+
+  form#t7-form   data-t7-validate (checks when sent, then while one corrects),
+                 data-t7-autosave, data-t7-ok, data-t7-next
+  .t7-alert      data-t7-summary: the list of what has to be put right
+  .t7-choices    cards with a sticker (radio) · .t7-pills  a few words (radio)
+  .t7-combo      <select data-t7-combo>: type to search the places and units
+  .t7-date-in    Thai calendar, data-t7-date = "today" of the sample. Leave it
+                 empty in a real system
+  .t7-upload     data-t7-files="5" data-t7-mb="5": the pictures chosen are shown
+                 as photos and can be taken away again
+  .t7-note       what helps before one sends it
+
+  In a real system: action + method="post", a CSRF token, and the same checks once
+  more on the server. Names and dates are SAMPLE data.
+  Demo only: elements with data-t7-demo show a toast; remove in a real system.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/t7-ui.css">
+<script src="../assets/t7-ui.js"></script>
+</head>
+<body class="t7-body">
+<a class="t7-skip" href="#t7-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR. Each menu item carries the colour class of its subject; aria-current="page" on the item of this page ===== -->
+<header class="t7-top">
+  <div class="t7-wrap t7-top__in">
+    <a class="t7-brand" href="dashboard.html" aria-label="SMMS ระบบแจ้งซ่อม หน้าภาพรวม">
+      <img class="t7-st" src="../assets/stickers/wrench.svg" alt="" width="46" height="46">
+      <span><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t7-nav" id="t7-nav" aria-label="เมนูหลัก">
+      <a class="t7-nav__link t7-indigo" href="dashboard.html">ภาพรวม</a>
+      <a class="t7-nav__link t7-sky" href="list.html" aria-current="true">รายการแจ้งซ่อม<span class="t7-nav__n" aria-label="เกินกำหนด 9 ใบ" title="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t7-nav__link t7-mint" href="#" data-t7-demo="หน้าแผน PM (ยังไม่มีในตัวอย่าง)">แผน PM</a>
+      <a class="t7-nav__link t7-peach" href="#" data-t7-demo="หน้าครุภัณฑ์ (ยังไม่มีในตัวอย่าง)">ครุภัณฑ์</a>
+      <a class="t7-nav__link t7-aqua" href="starter.html">รายงาน</a>
+    </nav>
+
+    <div class="t7-top__end">
+      <a class="t7-round t7-top__search" href="list.html#t7-q" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหาใบแจ้งซ่อม"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-search"></use></svg></a>
+      <button type="button" class="t7-round" data-t7-theme-toggle aria-label="เปลี่ยนเป็นโหมดมืด">
+        <svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg>
+        <svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg>
+      </button>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-round" data-t7-pop="t7-noti" aria-expanded="false" aria-controls="t7-noti" aria-label="การแจ้งเตือน ใหม่ 3 รายการ" title="การแจ้งเตือน">
+          <svg class="t7-ic" aria-hidden="true"><use href="#t7-i-bell"></use></svg><span class="t7-round__n" aria-hidden="true">3</span>
+        </button>
+        <div class="t7-pop t7-sun" id="t7-noti" hidden>
+          <p class="t7-pop__head">การแจ้งเตือน <small>ใหม่ 3 รายการ</small></p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="detail.html"><img class="t7-st" src="../assets/stickers/box.svg" alt=""><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16&nbsp;พ.ค. ให้ <span class="t7-code">SR-202505-0098</span><small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="detail.html"><img class="t7-st" src="../assets/stickers/battery.svg" alt=""><span>แจ้งซ่อมใหม่ Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="เปิดงาน PM-2568-014 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร&nbsp;B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-user" data-t7-pop="t7-user-pop" aria-expanded="false" aria-controls="t7-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t7-avatar" aria-hidden="true">สช</span>
+          <span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t7-pop t7-pop--sm t7-indigo" id="t7-user-pop" hidden>
+          <p class="t7-pop__head">สมชาย ใจดี</p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าข้อมูลของฉัน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="คู่มือการใช้งาน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+            <li class="t7-phone"><button type="button" class="t7-pop__item" data-t7-theme-toggle><svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg><svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg><span class="t7-only-light">โหมดมืด</span><span class="t7-only-dark">โหมดสว่าง</span></button></li>
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t7-pop__item" href="login.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t7-btn t7-btn--hot t7-top__cta" href="form.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t7-round t7-menu-btn" data-t7-menu aria-expanded="false" aria-controls="t7-nav" aria-label="เปิดเมนู"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t7-wrap" id="t7-main">
+
+  <section class="t7-head t7-peach">
+    <div class="t7-head__text">
+      <ol class="t7-crumbs" aria-label="ตำแหน่งของหน้านี้">
+        <li><a href="list.html">รายการแจ้งซ่อม</a></li>
+        <li aria-current="page">แจ้งซ่อมใหม่</li>
+      </ol>
+      <h1 class="t7-h1"><span>แจ้งซ่อมใหม่</span></h1>
+      <p class="t7-lead">กรอก 3 ส่วน ใช้เวลาประมาณ 1 นาที ช่างจะโทรหาคุณก่อนเข้าไปทุกครั้ง</p>
+    </div>
+    <div class="t7-stickers t7-stickers--l t7-head__art" aria-hidden="true">
+      <img class="t7-st" src="../assets/stickers/toolbox.svg" alt="" style="--x:0px;--y:6px;--w:88px;--r:-6deg;--i:1">
+      <img class="t7-st" src="../assets/stickers/pencil.svg" alt="" style="--x:98px;--y:24px;--w:58px;--r:4deg;--i:2">
+      <img class="t7-st" src="../assets/stickers/phone.svg" alt="" style="--x:164px;--y:4px;--w:62px;--r:5deg;--i:3">
+    </div>
+  </section>
+
+  <form class="t7-cols" id="t7-form" novalidate data-t7-validate data-t7-autosave="t7-draft" data-t7-ok="ส่งใบแจ้งซ่อมแล้ว (ตัวอย่าง)" data-t7-next="list.html">
+    <div class="t7-col">
+      <div class="t7-alert" role="alert" data-t7-summary hidden></div>
+
+      <!-- ===== STEP 1 ===== -->
+      <section class="t7-sheet t7-peach" id="t7-f1" aria-labelledby="t7-f1-title">
+        <div class="t7-sheet__in">
+          <div class="t7-sheet__head"><h2 class="t7-h2 t7-h2--no" data-no="1" id="t7-f1-title">ของที่เสีย และอยู่ที่ไหน</h2></div>
+          <div class="t7-slip t7-slip--form"><div class="t7-fields">
+            <fieldset class="t7-field t7-span">
+              <legend class="t7-field__label">ประเภท <span class="t7-req" aria-hidden="true">*</span></legend>
+              <div class="t7-choices">
+              <label class="t7-choice"><input type="radio" name="type" value="it" id="t7-type" required data-t7-msg="กรุณาเลือกประเภทของที่เสีย"><img class="t7-st" src="../assets/stickers/laptop.svg" alt=""><span><b>คอมพิวเตอร์ / Notebook</b><small>รวมจอ เมาส์ คีย์บอร์ด</small></span></label>
+              <label class="t7-choice"><input type="radio" name="type" value="ac" id="t7-type2"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><span><b>เครื่องปรับอากาศ</b><small>ไม่เย็น น้ำหยด มีเสียง</small></span></label>
+              <label class="t7-choice"><input type="radio" name="type" value="print" id="t7-type3"><img class="t7-st" src="../assets/stickers/printer.svg" alt=""><span><b>เครื่องพิมพ์</b><small>กระดาษติด พิมพ์ซีด</small></span></label>
+              <label class="t7-choice"><input type="radio" name="type" value="elec" id="t7-type4"><img class="t7-st" src="../assets/stickers/bulb.svg" alt=""><span><b>ระบบไฟฟ้า</b><small>ไฟดับ ปลั๊ก สวิตช์</small></span></label>
+              <label class="t7-choice"><input type="radio" name="type" value="net" id="t7-type5"><img class="t7-st" src="../assets/stickers/router.svg" alt=""><span><b>เครือข่าย / โทรศัพท์</b><small>เน็ตช้า สายหลุด</small></span></label>
+              <label class="t7-choice"><input type="radio" name="type" value="other" id="t7-type6"><img class="t7-st" src="../assets/stickers/chair.svg" alt=""><span><b>อื่น ๆ</b><small>เฟอร์นิเจอร์ ประตู ห้องน้ำ</small></span></label>
+              </div>
+            </fieldset>
+
+            <div class="t7-field">
+              <label class="t7-field__label" for="t7-place">สถานที่ <span class="t7-req" aria-hidden="true">*</span></label>
+              <select class="t7-select" id="t7-place" name="place" data-t7-combo required data-t7-msg="กรุณาเลือกสถานที่">
+                <option value="">พิมพ์หรือเลือกอาคารและชั้น</option>
+                <optgroup label="อาคาร A"><option value="a1">อาคาร A ชั้น 1 โถงต้อนรับ</option><option value="a2">อาคาร A ชั้น 2 ห้องประชุมใหญ่</option><option value="a301">อาคาร A ชั้น 3 ห้อง 301</option><option value="a305">อาคาร A ชั้น 3 ห้อง 305</option><option value="a402">อาคาร A ชั้น 4 ห้อง 402</option></optgroup>
+                <optgroup label="อาคาร B"><option value="b1">อาคาร B ชั้น 1 ห้องครัว</option><option value="b2">อาคาร B ชั้น 2 ฝ่ายบัญชี</option><option value="b3">อาคาร B ชั้น 3 ห้องอบรม</option></optgroup>
+                <optgroup label="อาคาร C"><option value="c1">อาคาร C ชั้น 1 ห้องเก็บเอกสาร</option><option value="c1w">อาคาร C ชั้น 1 ห้องน้ำ</option></optgroup>
+                <optgroup label="ภายนอกอาคาร"><option value="p">ลานจอดรถ</option><option value="g">ป้อมรักษาความปลอดภัย</option></optgroup>
+              </select>
+            </div>
+            <div class="t7-field">
+              <label class="t7-field__label" for="t7-spot">จุดที่ตั้ง <span class="t7-opt">(ไม่บังคับ)</span></label>
+              <input class="t7-input" id="t7-spot" name="spot" maxlength="80" placeholder="เช่น ข้างหน้าต่าง โต๊ะตัวที่ 3">
+            </div>
+            <div class="t7-field">
+              <label class="t7-field__label" for="t7-dept">หน่วยงานที่แจ้ง <span class="t7-req" aria-hidden="true">*</span></label>
+              <select class="t7-select" id="t7-dept" name="dept" data-t7-combo required>
+                <option value="">พิมพ์หรือเลือกหน่วยงาน</option>
+                <option selected>สำนักงานกลาง</option><option>ฝ่ายไอที</option><option>ฝ่ายบัญชี</option><option>ฝ่ายบุคคล</option><option>ฝ่ายการตลาด</option><option>ฝ่ายจัดซื้อ</option><option>ฝ่ายกฎหมาย</option><option>ฝ่ายอาคารสถานที่</option><option>ศูนย์ซ่อมบำรุง</option><option>สำนักผู้บริหาร</option><option>ห้องสมุด</option><option>ศูนย์ฝึกอบรม</option>
+              </select>
+            </div>
+            <div class="t7-field">
+              <label class="t7-field__label" for="t7-asset">เลขครุภัณฑ์ <span class="t7-opt">(ไม่บังคับ)</span></label>
+              <input class="t7-input" id="t7-asset" name="asset_no" inputmode="numeric" placeholder="เช่น 4120-002-0031" pattern="\d{4}-\d{3}-\d{4}" data-t7-msg-format="เลขครุภัณฑ์ต้องเป็นรูปแบบ 0000-000-0000" aria-describedby="t7-asset-hint">
+              <p class="t7-hint" id="t7-asset-hint">ดูได้จากสติกเกอร์บนตัวเครื่อง</p>
+            </div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ===== STEP 2 ===== -->
+      <section class="t7-sheet t7-sky" id="t7-f2" aria-labelledby="t7-f2-title">
+        <div class="t7-sheet__in">
+          <div class="t7-sheet__head"><h2 class="t7-h2 t7-h2--no" data-no="2" id="t7-f2-title">อาการที่พบ</h2></div>
+          <div class="t7-slip t7-slip--form"><div class="t7-fields">
+            <div class="t7-field t7-span">
+              <div class="t7-field__row"><label class="t7-field__label" for="t7-title-in">หัวข้อ <span class="t7-req" aria-hidden="true">*</span></label><span class="t7-field__count" aria-hidden="true"></span></div>
+              <input class="t7-input" id="t7-title-in" name="title" required maxlength="80" data-t7-counter placeholder="เช่น เครื่องพิมพ์ชั้น 2 กระดาษติดทุกครั้งที่พิมพ์">
+            </div>
+            <div class="t7-field t7-span">
+              <div class="t7-field__row"><label class="t7-field__label" for="t7-detail">รายละเอียด <span class="t7-req" aria-hidden="true">*</span></label><span class="t7-field__count" aria-hidden="true"></span></div>
+              <textarea class="t7-textarea" id="t7-detail" name="detail" required maxlength="500" data-t7-counter placeholder="เริ่มเป็นเมื่อไร มีเสียงหรือข้อความอะไรขึ้นไหม ลองทำอะไรไปแล้วบ้าง"></textarea>
+            </div>
+            <fieldset class="t7-field t7-span">
+              <legend class="t7-field__label">ความเร่งด่วน <span class="t7-req" aria-hidden="true">*</span></legend>
+              <div class="t7-pills t7-pills--time">
+              <label class="t7-pill"><input type="radio" name="urgency" value="4" id="t7-urg4" required><i style="--k:var(--t7-v-u4)"></i><span>ไม่เร่งด่วน <small>7&nbsp;วันทำการ</small></span></label>
+              <label class="t7-pill"><input type="radio" name="urgency" value="3" id="t7-urg3" checked><i style="--k:var(--t7-v-u3)"></i><span>ปกติ <small>3&nbsp;วันทำการ</small></span></label>
+              <label class="t7-pill"><input type="radio" name="urgency" value="2" id="t7-urg2"><i style="--k:var(--t7-v-u2)"></i><span>ด่วน <small>1&nbsp;วันทำการ</small></span></label>
+              <label class="t7-pill"><input type="radio" name="urgency" value="1" id="t7-urg1"><i style="--k:var(--t7-v-u1)"></i><span>ด่วนมาก <small>4&nbsp;ชั่วโมง</small></span></label>
+              </div>
+              <p class="t7-hint">เวลาในปุ่มคือกำหนดซ่อมเสร็จ</p>
+            </fieldset>
+            <fieldset class="t7-field t7-span">
+              <legend class="t7-field__label">ตอนนี้ยังใช้งานได้ไหม <span class="t7-req" aria-hidden="true">*</span></legend>
+              <div class="t7-pills">
+              <label class="t7-pill"><input type="radio" name="usable" value="part" id="t7-use" required data-t7-msg="กรุณาเลือกว่ายังใช้งานได้ไหม"><span>ใช้ได้บางส่วน</span></label>
+              <label class="t7-pill"><input type="radio" name="usable" value="no" id="t7-use2"><span>ใช้ไม่ได้เลย</span></label>
+              </div>
+            </fieldset>
+            <div class="t7-field t7-span">
+              <label class="t7-field__label" for="t7-photos">รูปถ่าย <span class="t7-opt">(ไม่บังคับ)</span></label>
+              <div class="t7-upload">
+                <img class="t7-st" src="../assets/stickers/camera.svg" alt="">
+                <span><b>ลากรูปมาวาง หรือกดเพื่อเลือกรูป</b><small>JPG, PNG หรือ HEIC ไม่เกิน 5&nbsp;รูป รูปละไม่เกิน 5&nbsp;MB</small></span>
+                <input type="file" id="t7-photos" name="photos[]" multiple accept="image/jpeg,image/png,image/heic,.heic" data-t7-files="5" data-t7-mb="5">
+              </div>
+              <ul class="t7-thumbs" aria-label="รูปที่แนบ"></ul>
+            </div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ===== STEP 3 ===== -->
+      <section class="t7-sheet t7-mint" id="t7-f3" aria-labelledby="t7-f3-title">
+        <div class="t7-sheet__in">
+          <div class="t7-sheet__head"><h2 class="t7-h2 t7-h2--no" data-no="3" id="t7-f3-title">ติดต่อใคร เข้าได้เมื่อไร</h2></div>
+          <div class="t7-slip t7-slip--form"><div class="t7-fields">
+            <div class="t7-field">
+              <label class="t7-field__label" for="t7-name">ผู้แจ้ง</label>
+              <input class="t7-input" id="t7-name" name="name" value="สมชาย ใจดี" readonly>
+            </div>
+            <div class="t7-field">
+              <label class="t7-field__label" for="t7-tel">เบอร์ภายใน <span class="t7-req" aria-hidden="true">*</span></label>
+              <input class="t7-input" id="t7-tel" name="phone" required inputmode="numeric" pattern="\d{3,5}" maxlength="5" placeholder="เช่น 2301" data-t7-msg-format="เบอร์ภายในต้องเป็นตัวเลข 3–5 หลัก">
+            </div>
+            <div class="t7-field">
+              <label class="t7-field__label" for="t7-day">วันที่สะดวกให้ช่างเข้า <span class="t7-req" aria-hidden="true">*</span></label>
+              <div class="t7-date-in" data-t7-date="2025-05-15" data-t7-from="today"><!-- data-t7-date = "today" of the sample; leave it empty in a real system -->
+                <input class="t7-input" id="t7-day" name="visit_date" required inputmode="numeric" placeholder="วว/ดด/ปปปป" pattern="\d{1,2}/\d{1,2}/25\d{2}" data-t7-msg="กรุณาเลือกวันที่สะดวกให้ช่างเข้า" data-t7-msg-format="วันที่ต้องเป็น วว/ดด/ปปปป (พ.ศ.)">
+                <button type="button" class="t7-date-in__btn" aria-label="เปิดปฏิทิน" title="เปิดปฏิทิน"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-cal"></use></svg></button>
+              </div>
+            </div>
+            <div class="t7-field">
+              <label class="t7-field__label" for="t7-time">ช่วงเวลา <span class="t7-req" aria-hidden="true">*</span></label>
+              <select class="t7-select" id="t7-time" name="visit_time" required>
+                <option value="">เลือกช่วงเวลา</option>
+                <option>ทั้งวัน 08:30–16:30 น.</option>
+                <option>ช่วงเช้า 08:30–12:00 น.</option>
+                <option>ช่วงบ่าย 13:00–16:30 น.</option>
+              </select>
+            </div>
+            <div class="t7-field t7-span">
+              <label class="t7-checkrow"><input type="checkbox" class="t7-cb" id="t7-ok" name="confirm" required data-t7-msg="กรุณายืนยันว่าข้อมูลถูกต้อง"><span>ข้อมูลถูกต้อง และยินยอมให้ช่างเข้าพื้นที่ตามวันเวลาที่ระบุ</span></label>
+            </div>
+          </div></div>
+        </div>
+      </section>
+
+      <div class="t7-actbar">
+        <p class="t7-actbar__text"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-save"></use></svg><span id="t7-draft" role="status">ระบบบันทึกฉบับร่างให้อัตโนมัติ</span></p>
+        <a class="t7-btn t7-btn--dash t7-not-phone" href="list.html">ยกเลิก</a>
+        <button type="button" class="t7-btn t7-btn--dash" data-t7-demo="บันทึกฉบับร่างแล้ว (ตัวอย่าง)">บันทึกฉบับร่าง</button>
+        <button type="submit" class="t7-btn t7-btn--hot"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-send"></use></svg>ส่งใบแจ้งซ่อม</button>
+      </div>
+    </div>
+
+    <!-- ===== SIDE: the steps, and what helps before one sends it ===== -->
+    <aside class="t7-col t7-side t7-side--stay">
+      <nav class="t7-sheet t7-indigo" aria-labelledby="t7-steps-title">
+        <div class="t7-sheet__in">
+          <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-steps-title">กรอกถึงไหนแล้ว</h2></div>
+          <div class="t7-slip">
+            <ol class="t7-steps" data-t7-progress="t7-form">
+              <li><a class="t7-peach" href="#t7-f1"><i>1</i><span><b>ของที่เสีย และอยู่ที่ไหน</b><small data-todo="ยังกรอกไม่ครบ">ยังกรอกไม่ครบ</small></span></a></li>
+              <li><a class="t7-sky" href="#t7-f2"><i>2</i><span><b>อาการที่พบ</b><small data-todo="ยังกรอกไม่ครบ">ยังกรอกไม่ครบ</small></span></a></li>
+              <li><a class="t7-mint" href="#t7-f3"><i>3</i><span><b>ติดต่อใคร เข้าได้เมื่อไร</b><small data-todo="ยังกรอกไม่ครบ">ยังกรอกไม่ครบ</small></span></a></li>
+            </ol>
+          </div>
+        </div>
+      </nav>
+      <section class="t7-note" aria-labelledby="t7-note-title">
+        <h2 id="t7-note-title">ก่อนส่งใบแจ้ง</h2>
+        <ul>
+          <li>ลองปิดแล้วเปิดเครื่องใหม่ 1&nbsp;ครั้ง บางอาการหายได้เอง</li>
+          <li>ถ่ายรูปป้ายรุ่น หรือหน้าจอที่ขึ้นข้อความผิดพลาด</li>
+          <li>ถ้าไม่ปลอดภัย เช่น ไฟช็อตหรือมีควัน ให้โทร <a class="t7-link" href="tel:1150">1150</a> ทันที</li>
+        </ul>
+      </section>
+    </aside>
+  </form>
+
+  <footer class="t7-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+</body>
+</html>

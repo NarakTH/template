@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายการแจ้งซ่อม | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 7 : list.html  (รายการแจ้งซ่อม)
+
+  Index flags on top of one sheet: the sheet takes the colour of the flag that is
+  pressed. list.html?show=late (open, new, doing, accept, closed, cancel) opens it
+  with that flag pressed, list.html?q=words fills the search box.
+
+  .t7-head     title, when the figures were counted, export
+  .t7-tabs     data-t7-filters / data-t7-filter, data-t7-total = the whole month
+  .t7-tools    search (Ctrl K), type, unit (type to search), clear
+  .t7-bulk     yellow note while rows are ticked
+  .t7-table    ruled paper; .is-opt, .is-opt2 and .is-place leave when there is less
+               room (the place then stands under the title), on a phone a row becomes
+               a card
+  .t7-pager    how many are shown, page numbers
+
+  The rows are SAMPLE data and are filtered in the browser. In a real system the
+  flags, the search and the page numbers are links / a GET form that the server
+  answers; keep the same names (show, q). A yellow button = this person's turn,
+  a dashed one = may be done, none = nothing left to do.
+  Demo only: elements with data-t7-demo show a toast; remove in a real system.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/t7-ui.css">
+<script src="../assets/t7-ui.js"></script>
+</head>
+<body class="t7-body">
+<a class="t7-skip" href="#t7-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR. Each menu item carries the colour class of its subject; aria-current="page" on the item of this page ===== -->
+<header class="t7-top">
+  <div class="t7-wrap t7-top__in">
+    <a class="t7-brand" href="dashboard.html" aria-label="SMMS ระบบแจ้งซ่อม หน้าภาพรวม">
+      <img class="t7-st" src="../assets/stickers/wrench.svg" alt="" width="46" height="46">
+      <span><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t7-nav" id="t7-nav" aria-label="เมนูหลัก">
+      <a class="t7-nav__link t7-indigo" href="dashboard.html">ภาพรวม</a>
+      <a class="t7-nav__link t7-sky" href="list.html" aria-current="page">รายการแจ้งซ่อม<span class="t7-nav__n" aria-label="เกินกำหนด 9 ใบ" title="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t7-nav__link t7-mint" href="#" data-t7-demo="หน้าแผน PM (ยังไม่มีในตัวอย่าง)">แผน PM</a>
+      <a class="t7-nav__link t7-peach" href="#" data-t7-demo="หน้าครุภัณฑ์ (ยังไม่มีในตัวอย่าง)">ครุภัณฑ์</a>
+      <a class="t7-nav__link t7-aqua" href="starter.html">รายงาน</a>
+    </nav>
+
+    <div class="t7-top__end">
+      <a class="t7-round t7-top__search" href="list.html#t7-q" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหาใบแจ้งซ่อม"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-search"></use></svg></a>
+      <button type="button" class="t7-round" data-t7-theme-toggle aria-label="เปลี่ยนเป็นโหมดมืด">
+        <svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg>
+        <svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg>
+      </button>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-round" data-t7-pop="t7-noti" aria-expanded="false" aria-controls="t7-noti" aria-label="การแจ้งเตือน ใหม่ 3 รายการ" title="การแจ้งเตือน">
+          <svg class="t7-ic" aria-hidden="true"><use href="#t7-i-bell"></use></svg><span class="t7-round__n" aria-hidden="true">3</span>
+        </button>
+        <div class="t7-pop t7-sun" id="t7-noti" hidden>
+          <p class="t7-pop__head">การแจ้งเตือน <small>ใหม่ 3 รายการ</small></p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="detail.html"><img class="t7-st" src="../assets/stickers/box.svg" alt=""><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16&nbsp;พ.ค. ให้ <span class="t7-code">SR-202505-0098</span><small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="detail.html"><img class="t7-st" src="../assets/stickers/battery.svg" alt=""><span>แจ้งซ่อมใหม่ Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="เปิดงาน PM-2568-014 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร&nbsp;B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-user" data-t7-pop="t7-user-pop" aria-expanded="false" aria-controls="t7-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t7-avatar" aria-hidden="true">สช</span>
+          <span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t7-pop t7-pop--sm t7-indigo" id="t7-user-pop" hidden>
+          <p class="t7-pop__head">สมชาย ใจดี</p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าข้อมูลของฉัน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="คู่มือการใช้งาน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+            <li class="t7-phone"><button type="button" class="t7-pop__item" data-t7-theme-toggle><svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg><svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg><span class="t7-only-light">โหมดมืด</span><span class="t7-only-dark">โหมดสว่าง</span></button></li>
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t7-pop__item" href="login.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t7-btn t7-btn--hot t7-top__cta" href="form.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t7-round t7-menu-btn" data-t7-menu aria-expanded="false" aria-controls="t7-nav" aria-label="เปิดเมนู"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t7-wrap" id="t7-main">
+
+  <section class="t7-head t7-sky">
+    <div class="t7-head__text">
+      <h1 class="t7-h1"><span>รายการแจ้งซ่อม</span></h1>
+      <p class="t7-lead">ใบแจ้งซ่อมเดือน พ.ค. 2568 ข้อมูลเมื่อ 15&nbsp;พ.ค. 14:10&nbsp;น.</p>
+    </div>
+    <div class="t7-stickers t7-stickers--l t7-head__art" aria-hidden="true">
+      <img class="t7-st" src="../assets/stickers/clipboard.svg" alt="" style="--x:0px;--y:2px;--w:86px;--r:-7deg;--i:1">
+      <img class="t7-st" src="../assets/stickers/magnifier.svg" alt="" style="--x:94px;--y:28px;--w:62px;--r:5deg;--i:2">
+      <img class="t7-st" src="../assets/stickers/plane.svg" alt="" style="--x:160px;--y:-4px;--w:64px;--r:0deg;--i:3">
+    </div>
+    <div class="t7-head__acts">
+      <button type="button" class="t7-btn t7-btn--dash" data-t7-demo="ดาวน์โหลดไฟล์ Excel (ตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-download"></use></svg>ส่งออก Excel</button>
+    </div>
+  </section>
+
+  <!-- ===== INDEX FLAGS: a flag has the colour of its subject on the overview; the first three look across all steps, the other five add up to 128 ===== -->
+  <div class="t7-tabs" role="group" aria-label="เลือกใบแจ้งซ่อมที่จะแสดง" data-t7-filters="t7-list" data-t7-paint="t7-list-sheet" data-t7-param="show">
+    <button type="button" class="t7-tab t7-indigo" data-t7-filter="all" data-t7-total="128" aria-pressed="true">ทั้งหมด <b>128</b></button>
+    <button type="button" class="t7-tab t7-peach" data-t7-filter="open" data-t7-total="26" aria-pressed="false">ยังไม่ปิดงาน <b>26</b></button>
+    <button type="button" class="t7-tab t7-coral" data-t7-filter="late" data-t7-total="9" aria-pressed="false">เกินกำหนด <b>9</b></button>
+    <button type="button" class="t7-tab t7-tab--gap t7-sky" data-t7-filter="new" data-t7-total="15" aria-pressed="false">รับแจ้ง <b>15</b></button>
+    <button type="button" class="t7-tab t7-sun" data-t7-filter="doing" data-t7-total="8" aria-pressed="false">กำลังซ่อม <b>8</b></button>
+    <button type="button" class="t7-tab t7-grape" data-t7-filter="accept" data-t7-total="3" aria-pressed="false">รอตรวจรับ <b>3</b></button>
+    <button type="button" class="t7-tab t7-mint" data-t7-filter="closed" data-t7-total="96" aria-pressed="false">ปิดงานแล้ว <b>96</b></button>
+    <button type="button" class="t7-tab t7-plain" data-t7-filter="cancel" data-t7-total="6" aria-pressed="false">ยกเลิก <b>6</b></button>
+  </div>
+
+  <section class="t7-sheet t7-sheet--flags t7-indigo" id="t7-list-sheet" aria-labelledby="t7-list-title">
+    <div class="t7-sheet__in">
+      <h2 class="t7-sr" id="t7-list-title">ใบแจ้งซ่อม</h2>
+
+      <div class="t7-tools" role="search">
+        <div class="t7-search"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-search"></use></svg><input type="search" class="t7-input" id="t7-q" name="q" data-t7-search="t7-list" placeholder="ค้นเลขที่ อาการ สถานที่ หรือผู้แจ้ง" aria-label="ค้นหาใบแจ้งซ่อม" autocomplete="off"><kbd class="t7-kbd" aria-hidden="true">Ctrl K</kbd></div>
+        <select class="t7-select" data-t7-match="t7-list" aria-label="ประเภท">
+          <option value="">ทุกประเภท</option>
+          <option value="it">คอมพิวเตอร์ / Notebook</option>
+          <option value="ac">เครื่องปรับอากาศ</option>
+          <option value="print">เครื่องพิมพ์</option>
+          <option value="elec">ระบบไฟฟ้า</option>
+          <option value="net">เครือข่าย / โทรศัพท์</option>
+          <option value="other">อื่น ๆ</option>
+        </select>
+        <select class="t7-select" data-t7-combo data-t7-match="t7-list" aria-label="หน่วยงาน">
+          <option value="">ทุกหน่วยงาน</option>
+          <option value="d-central">สำนักงานกลาง</option>
+          <option value="d-it">ฝ่ายไอที</option>
+          <option value="d-acc">ฝ่ายบัญชี</option>
+          <option value="d-hr">ฝ่ายบุคคล</option>
+          <option value="d-mkt">ฝ่ายการตลาด</option>
+          <option value="d-buy">ฝ่ายจัดซื้อ</option>
+          <option value="d-law">ฝ่ายกฎหมาย</option>
+          <option value="d-place">ฝ่ายอาคารสถานที่</option>
+          <option value="d-fix">ศูนย์ซ่อมบำรุง</option>
+          <option value="d-exec">สำนักผู้บริหาร</option>
+          <option value="d-lib">ห้องสมุด</option>
+          <option value="d-train">ศูนย์ฝึกอบรม</option>
+        </select>
+        <button type="button" class="t7-btn t7-btn--dash" data-t7-clear="t7-list">ล้างตัวกรอง</button>
+      </div>
+
+      <div class="t7-bulk" data-t7-bulk="t7-list" hidden>
+        <span aria-live="polite">เลือกไว้ <b data-t7-bulk-count>0</b> ใบ</span>
+        <button type="button" class="t7-btn t7-btn--dash t7-btn--sm" data-t7-demo="มอบหมายช่างให้ใบที่เลือก (ตัวอย่าง)">มอบหมายช่าง</button>
+        <button type="button" class="t7-btn t7-btn--dash t7-btn--sm" data-t7-demo="พิมพ์ใบแจ้งซ่อมที่เลือก (ตัวอย่าง)">พิมพ์ใบแจ้งซ่อม</button>
+        <button type="button" class="t7-btn t7-btn--dash t7-btn--sm" data-t7-bulk-clear="t7-list">ยกเลิกการเลือก</button>
+      </div>
+
+      <div class="t7-slip">
+        <table class="t7-table" id="t7-list">
+          <thead>
+            <tr>
+              <th scope="col" class="is-check"><input type="checkbox" class="t7-cb" data-t7-check-all="t7-list" aria-label="เลือกทุกใบที่แสดง"></th>
+              <th scope="col">เรื่อง</th>
+              <th scope="col" class="is-place">สถานที่</th>
+              <th scope="col" class="is-opt">ผู้แจ้ง</th>
+              <th scope="col" class="is-opt2">ความเร่งด่วน</th>
+              <th scope="col">กำหนดเสร็จ</th>
+              <th scope="col">สถานะ</th>
+              <th scope="col" class="is-act"><span class="t7-sr">สิ่งที่ทำได้</span></th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr data-t7-kind="open new it d-it">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0153"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/battery.svg" alt=""><div><a href="detail.html">Notebook แบตเตอรี่เสื่อม</a><small>SR-202505-0153<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;4 ห้อง&nbsp;402</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;4 ห้อง&nbsp;402</td>
+                <td class="is-opt is-flat">ธนพล รุ่งเรือง<small>ฝ่ายไอที</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">20&nbsp;พ.ค.<small>อีก&nbsp;5&nbsp;วัน</small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอมอบหมาย</span></td>
+                <td class="is-act"><button type="button" class="t7-btn t7-btn--sun t7-btn--sm" data-t7-demo="หน้ามอบหมายช่าง SR-202505-0153 (ยังไม่มีในตัวอย่าง)">มอบหมายช่าง</button></td>
+              </tr>
+              <tr data-t7-kind="open doing ac d-central">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0152"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><div><a href="detail.html">เครื่องปรับอากาศ ห้องประชุมใหญ่ มีน้ำหยด</a><small>SR-202505-0152<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;2</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;2</td>
+                <td class="is-opt is-flat">กัลยา แสงดี<small>สำนักงานกลาง</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--2"><i></i>ด่วน</span></td>
+                <td class="is-due is-flat">16&nbsp;พ.ค.<small>อีก&nbsp;1&nbsp;วัน</small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--doing">กำลังซ่อม</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="cancel print d-acc">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0150"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/printer.svg" alt=""><div><a href="detail.html">เครื่องพิมพ์ ชั้น&nbsp;2 พิมพ์ซีด</a><small>SR-202505-0150<span class="t7-job__more">อาคาร&nbsp;B ชั้น&nbsp;2</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;B ชั้น&nbsp;2</td>
+                <td class="is-opt is-flat">เอกชัย นามวง<small>ฝ่ายบัญชี</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">–<small>ผู้แจ้งขอยกเลิก</small></td>
+                <td class="is-state"><span class="t7-hl">ยกเลิก</span></td>
+                <td class="is-act"></td>
+              </tr>
+              <tr data-t7-kind="closed elec d-hr">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0147"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/bulb.svg" alt=""><div><a href="detail.html">โคมไฟทางเดิน ชั้น&nbsp;1 กะพริบ</a><small>SR-202505-0147<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;1</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;1</td>
+                <td class="is-opt is-flat">วิทยา ทองแก้ว<small>ฝ่ายบุคคล</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">15&nbsp;พ.ค.<small>ปิดงาน 13&nbsp;พ.ค.</small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--done">ปิดงานแล้ว</span></td>
+                <td class="is-act"></td>
+              </tr>
+              <tr data-t7-kind="open doing other d-mkt">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0139"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/tap.svg" alt=""><div><a href="detail.html">ก๊อกน้ำ ห้องน้ำชั้น&nbsp;1 รั่ว</a><small>SR-202505-0139<span class="t7-job__more">อาคาร&nbsp;C ชั้น&nbsp;1</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;C ชั้น&nbsp;1</td>
+                <td class="is-opt is-flat">ชนกานต์ มีศรี<small>ฝ่ายการตลาด</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">17&nbsp;พ.ค.<small>อีก&nbsp;2&nbsp;วัน</small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--doing">กำลังซ่อม</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open accept elec d-acc">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0136"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/fan.svg" alt=""><div><a href="detail.html">พัดลมดูดอากาศ ห้องครัว เสียงดัง</a><small>SR-202505-0136<span class="t7-job__more">อาคาร&nbsp;B ชั้น&nbsp;1</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;B ชั้น&nbsp;1</td>
+                <td class="is-opt is-flat">เอกชัย นามวง<small>ฝ่ายบัญชี</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--4"><i></i>ไม่เร่งด่วน</span></td>
+                <td class="is-due is-flat">18&nbsp;พ.ค.<small>อีก&nbsp;3&nbsp;วัน</small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอตรวจรับ</span></td>
+                <td class="is-act"><button type="button" class="t7-btn t7-btn--sun t7-btn--sm" data-t7-demo="หน้าตรวจรับงาน SR-202505-0136 (ยังไม่มีในตัวอย่าง)">ตรวจรับงาน</button></td>
+              </tr>
+              <tr data-t7-kind="open accept other d-hr">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0131"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/door.svg" alt=""><div><a href="detail.html">ประตูห้องเก็บเอกสาร ปิดไม่สนิท</a><small>SR-202505-0131<span class="t7-job__more">อาคาร&nbsp;C ชั้น&nbsp;1</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;C ชั้น&nbsp;1</td>
+                <td class="is-opt is-flat">วิทยา ทองแก้ว<small>ฝ่ายบุคคล</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--4"><i></i>ไม่เร่งด่วน</span></td>
+                <td class="is-due is-flat">16&nbsp;พ.ค.<small>อีก&nbsp;1&nbsp;วัน</small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอตรวจรับ</span></td>
+                <td class="is-act"><button type="button" class="t7-btn t7-btn--sun t7-btn--sm" data-t7-demo="หน้าตรวจรับงาน SR-202505-0131 (ยังไม่มีในตัวอย่าง)">ตรวจรับงาน</button></td>
+              </tr>
+              <tr data-t7-kind="open new other d-mkt">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0125"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/chair.svg" alt=""><div><a href="detail.html">เก้าอี้สำนักงาน ล้อชำรุด</a><small>SR-202505-0125<span class="t7-job__more">อาคาร&nbsp;B ชั้น&nbsp;1</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;B ชั้น&nbsp;1</td>
+                <td class="is-opt is-flat">ชนกานต์ มีศรี<small>ฝ่ายการตลาด</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--4"><i></i>ไม่เร่งด่วน</span></td>
+                <td class="is-due is-flat">15&nbsp;พ.ค.<small><span class="t7-hl t7-hl--wait">วันนี้</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอช่างเริ่มงาน</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open accept elec d-central">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0123"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/bulb.svg" alt=""><div><a href="detail.html">ไฟห้องประชุม ไม่ติด</a><small>SR-202505-0123<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;3 ห้อง&nbsp;305</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;3 ห้อง&nbsp;305</td>
+                <td class="is-opt is-flat">กัลยา แสงดี<small>สำนักงานกลาง</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--2"><i></i>ด่วน</span></td>
+                <td class="is-due is-flat">15&nbsp;พ.ค.<small><span class="t7-hl t7-hl--wait">วันนี้</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอตรวจรับ</span></td>
+                <td class="is-act"><button type="button" class="t7-btn t7-btn--sun t7-btn--sm" data-t7-demo="หน้าตรวจรับงาน SR-202505-0123 (ยังไม่มีในตัวอย่าง)">ตรวจรับงาน</button></td>
+              </tr>
+              <tr data-t7-kind="open new it d-hr">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0116"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/laptop.svg" alt=""><div><a href="detail.html">คอมพิวเตอร์ เปิดไม่ติด</a><small>SR-202505-0116<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;1</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;1</td>
+                <td class="is-opt is-flat">วิทยา ทองแก้ว<small>ฝ่ายบุคคล</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--2"><i></i>ด่วน</span></td>
+                <td class="is-due is-flat">15&nbsp;พ.ค.<small><span class="t7-hl t7-hl--wait">วันนี้</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอช่างเริ่มงาน</span></td>
+                <td class="is-act"><button type="button" class="t7-btn t7-btn--sun t7-btn--sm" data-t7-demo="หน้าคำขอเปลี่ยนเครื่อง SR-202505-0116 (ยังไม่มีในตัวอย่าง)">พิจารณาคำขอ</button></td>
+              </tr>
+              <tr data-t7-kind="open new it d-it">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0115"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/laptop.svg" alt=""><div><a href="detail.html">Notebook จอดับ</a><small>SR-202505-0115<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;4</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;4</td>
+                <td class="is-opt is-flat">ธนพล รุ่งเรือง<small>ฝ่ายไอที</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">15&nbsp;พ.ค.<small><span class="t7-hl t7-hl--wait">วันนี้</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอมอบหมาย</span></td>
+                <td class="is-act"><button type="button" class="t7-btn t7-btn--sun t7-btn--sm" data-t7-demo="หน้ามอบหมายช่าง SR-202505-0115 (ยังไม่มีในตัวอย่าง)">มอบหมายช่าง</button></td>
+              </tr>
+              <tr data-t7-kind="open new late print d-acc">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0107"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/printer.svg" alt=""><div><a href="detail.html">เครื่องพิมพ์ กระดาษติด</a><small>SR-202505-0107<span class="t7-job__more">อาคาร&nbsp;B ชั้น&nbsp;2</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;B ชั้น&nbsp;2</td>
+                <td class="is-opt is-flat">เอกชัย นามวง<small>ฝ่ายบัญชี</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">14&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;1&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอช่างเริ่มงาน</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open doing late ac d-central">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0098"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><div><a href="detail.html">เครื่องปรับอากาศ ชั้น&nbsp;3 ไม่เย็น</a><small>SR-202505-0098<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;3 ห้อง&nbsp;301</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;3 ห้อง&nbsp;301</td>
+                <td class="is-opt is-flat">สุภาวดี สิทธิ์<small>สำนักงานกลาง</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--2"><i></i>ด่วน</span></td>
+                <td class="is-due is-flat">13&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;2&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รออะไหล่</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--sun t7-btn--sm" href="detail.html">อนุมัติซื้อ</a></td>
+              </tr>
+              <tr data-t7-kind="open doing late net d-it">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0094"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/router.svg" alt=""><div><a href="detail.html">ระบบเครือข่าย ชั้น&nbsp;2 ช้า</a><small>SR-202505-0094<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;2</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;2</td>
+                <td class="is-opt is-flat">อนุชา พรหมมา<small>ฝ่ายไอที</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--1"><i></i>ด่วนมาก</span></td>
+                <td class="is-due is-flat">13&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;2&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--doing">กำลังซ่อม</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open new late other d-it">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0086"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/key.svg" alt=""><div><a href="detail.html">ลูกบิดประตู ห้อง&nbsp;402 ล็อกไม่ได้</a><small>SR-202505-0086<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;4 ห้อง&nbsp;402</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;4 ห้อง&nbsp;402</td>
+                <td class="is-opt is-flat">ธนพล รุ่งเรือง<small>ฝ่ายไอที</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">13&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;2&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอช่างเริ่มงาน</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open new late net d-acc">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0083"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/phone.svg" alt=""><div><a href="detail.html">โทรศัพท์ภายใน โทรออกไม่ได้</a><small>SR-202505-0083<span class="t7-job__more">อาคาร&nbsp;B ชั้น&nbsp;2</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;B ชั้น&nbsp;2</td>
+                <td class="is-opt is-flat">เอกชัย นามวง<small>ฝ่ายบัญชี</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">14&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;1&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รอช่างเริ่มงาน</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open doing late elec d-hr">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0079"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/bolt.svg" alt=""><div><a href="detail.html">ปลั๊กไฟ ห้องอบรม ไม่มีไฟ</a><small>SR-202505-0079<span class="t7-job__more">อาคาร&nbsp;B ชั้น&nbsp;3</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;B ชั้น&nbsp;3</td>
+                <td class="is-opt is-flat">วิทยา ทองแก้ว<small>ฝ่ายบุคคล</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--2"><i></i>ด่วน</span></td>
+                <td class="is-due is-flat">9&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;6&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--doing">กำลังซ่อม</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open doing late ac d-central">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0074"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><div><a href="detail.html">เครื่องปรับอากาศ ห้องอบรม เสียงดัง</a><small>SR-202505-0074<span class="t7-job__more">อาคาร&nbsp;B ชั้น&nbsp;3</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;B ชั้น&nbsp;3</td>
+                <td class="is-opt is-flat">กัลยา แสงดี<small>สำนักงานกลาง</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">13&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;2&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รออะไหล่</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open doing late print d-hr">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0068"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/printer.svg" alt=""><div><a href="detail.html">เครื่องพิมพ์ ชั้น&nbsp;1 ดึงกระดาษไม่เข้า</a><small>SR-202505-0068<span class="t7-job__more">อาคาร&nbsp;A ชั้น&nbsp;1</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;A ชั้น&nbsp;1</td>
+                <td class="is-opt is-flat">วิทยา ทองแก้ว<small>ฝ่ายบุคคล</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--3"><i></i>ปกติ</span></td>
+                <td class="is-due is-flat">13&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;2&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--wait">รออะไหล่</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+              <tr data-t7-kind="open doing late other d-mkt">
+                <td class="is-check"><input type="checkbox" class="t7-cb" data-t7-check="t7-list" aria-label="เลือก SR-202505-0061"></td>
+                <td class="is-main"><div class="t7-job"><img class="t7-st" src="../assets/stickers/tap.svg" alt=""><div><a href="detail.html">ก๊อกน้ำ ห้องครัว ปิดไม่สนิท</a><small>SR-202505-0061<span class="t7-job__more">อาคาร&nbsp;B ชั้น&nbsp;1</span></small></div></div></td>
+                <td class="is-place">อาคาร&nbsp;B ชั้น&nbsp;1</td>
+                <td class="is-opt is-flat">ชนกานต์ มีศรี<small>ฝ่ายการตลาด</small></td>
+                <td class="is-opt2"><span class="t7-urg t7-urg--4"><i></i>ไม่เร่งด่วน</span></td>
+                <td class="is-due is-flat">14&nbsp;พ.ค.<small><span class="t7-hl t7-hl--late">เกิน&nbsp;1&nbsp;วัน</span></small></td>
+                <td class="is-state"><span class="t7-hl t7-hl--doing">กำลังซ่อม</span></td>
+                <td class="is-act"><a class="t7-btn t7-btn--dash t7-btn--sm" href="form.html">แก้ไข</a></td>
+              </tr>
+          </tbody>
+        </table>
+
+        <div class="t7-empty" data-t7-empty="t7-list" hidden>
+          <img class="t7-st" src="../assets/stickers/magnifier.svg" alt="">
+          <b>ไม่พบใบแจ้งซ่อมที่ค้นหา</b>
+          <p>ลองใช้คำอื่น หรือล้างตัวกรองเพื่อดูทั้งหมด</p>
+          <button type="button" class="t7-btn t7-btn--dash" data-t7-clear="t7-list">ล้างตัวกรอง</button>
+        </div>
+
+        <div class="t7-pager">
+          <p data-t7-result="t7-list" data-t7-unit="ใบ" aria-live="polite">แสดง 20 จาก 128 ใบ</p>
+          <nav aria-label="เปลี่ยนหน้า" data-t7-pages="t7-list" data-t7-size="20">
+            <ul class="t7-pages">
+              <li><a href="#" data-t7-demo="หน้า 1 คือหน้านี้" aria-current="page">1</a></li>
+              <li data-t7-page="2"><a href="#" data-t7-demo="ไปหน้า 2 (ตัวอย่าง)">2</a></li>
+              <li data-t7-page="3"><a href="#" data-t7-demo="ไปหน้า 3 (ตัวอย่าง)">3</a></li>
+              <li data-t7-page="4"><a href="#" data-t7-demo="ไปหน้า 4 (ตัวอย่าง)">4</a></li>
+              <li data-t7-page="5"><a href="#" data-t7-demo="ไปหน้า 5 (ตัวอย่าง)">5</a></li>
+              <li data-t7-page="6"><a href="#" data-t7-demo="ไปหน้า 6 (ตัวอย่าง)">6</a></li>
+              <li data-t7-page="7"><a href="#" data-t7-demo="ไปหน้า 7 (ตัวอย่าง)">7</a></li>
+              <li><a href="#" data-t7-demo="ไปหน้าถัดไป (ตัวอย่าง)">ถัดไป</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="t7-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+</body>
+</html>

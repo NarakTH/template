@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SR-202505-0098 | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 7 : detail.html  (ใบแจ้งซ่อมหนึ่งใบ)
+
+  What the reader came for stands first: how far the job is, and the one thing
+  that waits for this person (.t7-ask, with the only orange button of the sheet).
+
+  .t7-head     number, title, status, what may be done
+  .t7-track    five steps: .is-done (stamp), .is-now (ring), the rest to come
+  .t7-cols--ticket  left: what was reported (photos, words, facts) and the log
+                    right: due date and cost, people, the thing itself
+  .t7-photo    a[data-t7-zoom="group"] opens the picture large, arrows = the next
+  .t7-write    add a line to the log: detail.html#t7-note-text puts the cursor there
+  dialog#t7-close   close the job; opens with data-t7-open, fits a laptop screen
+
+  SAMPLE data. The photos were drawn for this kit; in a real system they are the
+  pictures attached to the ticket (keep an alt text that says what one sees).
+  Demo only: elements with data-t7-demo show a toast; remove in a real system.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/t7-ui.css">
+<script src="../assets/t7-ui.js"></script>
+</head>
+<body class="t7-body">
+<a class="t7-skip" href="#t7-main">ข้ามไปยังเนื้อหา</a>
+
+<!-- ===== TOP BAR. Each menu item carries the colour class of its subject; aria-current="page" on the item of this page ===== -->
+<header class="t7-top">
+  <div class="t7-wrap t7-top__in">
+    <a class="t7-brand" href="dashboard.html" aria-label="SMMS ระบบแจ้งซ่อม หน้าภาพรวม">
+      <img class="t7-st" src="../assets/stickers/wrench.svg" alt="" width="46" height="46">
+      <span><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+
+    <nav class="t7-nav" id="t7-nav" aria-label="เมนูหลัก">
+      <a class="t7-nav__link t7-indigo" href="dashboard.html">ภาพรวม</a>
+      <a class="t7-nav__link t7-sky" href="list.html" aria-current="true">รายการแจ้งซ่อม<span class="t7-nav__n" aria-label="เกินกำหนด 9 ใบ" title="เกินกำหนด 9 ใบ">9</span></a>
+      <a class="t7-nav__link t7-mint" href="#" data-t7-demo="หน้าแผน PM (ยังไม่มีในตัวอย่าง)">แผน PM</a>
+      <a class="t7-nav__link t7-peach" href="#" data-t7-demo="หน้าครุภัณฑ์ (ยังไม่มีในตัวอย่าง)">ครุภัณฑ์</a>
+      <a class="t7-nav__link t7-aqua" href="starter.html">รายงาน</a>
+    </nav>
+
+    <div class="t7-top__end">
+      <a class="t7-round t7-top__search" href="list.html#t7-q" aria-label="ค้นหาใบแจ้งซ่อม" title="ค้นหาใบแจ้งซ่อม"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-search"></use></svg></a>
+      <button type="button" class="t7-round" data-t7-theme-toggle aria-label="เปลี่ยนเป็นโหมดมืด">
+        <svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg>
+        <svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg>
+      </button>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-round" data-t7-pop="t7-noti" aria-expanded="false" aria-controls="t7-noti" aria-label="การแจ้งเตือน ใหม่ 3 รายการ" title="การแจ้งเตือน">
+          <svg class="t7-ic" aria-hidden="true"><use href="#t7-i-bell"></use></svg><span class="t7-round__n" aria-hidden="true">3</span>
+        </button>
+        <div class="t7-pop t7-sun" id="t7-noti" hidden>
+          <p class="t7-pop__head">การแจ้งเตือน <small>ใหม่ 3 รายการ</small></p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="detail.html"><img class="t7-st" src="../assets/stickers/box.svg" alt=""><span>ร้านแจ้งส่งคอมเพรสเซอร์ 16&nbsp;พ.ค. ให้ <span class="t7-code">SR-202505-0098</span><small>10 นาทีที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="detail.html"><img class="t7-st" src="../assets/stickers/battery.svg" alt=""><span>แจ้งซ่อมใหม่ Notebook แบตเตอรี่เสื่อม รอมอบหมายช่าง<small>1 ชั่วโมงที่แล้ว</small></span></a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="เปิดงาน PM-2568-014 (ยังไม่มีในตัวอย่าง)"><img class="t7-st" src="../assets/stickers/aircon.svg" alt=""><span>ช่างส่งผล PM เครื่องปรับอากาศ อาคาร&nbsp;B แล้ว<small>เมื่อวาน 16:20 น.</small></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t7-pop-wrap">
+        <button type="button" class="t7-user" data-t7-pop="t7-user-pop" aria-expanded="false" aria-controls="t7-user-pop" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t7-avatar" aria-hidden="true">สช</span>
+          <span><b>สมชาย ใจดี</b><small>หัวหน้างานซ่อมบำรุง</small></span>
+        </button>
+        <div class="t7-pop t7-pop--sm t7-indigo" id="t7-user-pop" hidden>
+          <p class="t7-pop__head">สมชาย ใจดี</p>
+          <ul class="t7-pop__list">
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าข้อมูลของฉัน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-user"></use></svg>ข้อมูลของฉัน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="หน้าตั้งค่าการแจ้งเตือน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-settings"></use></svg>ตั้งค่าการแจ้งเตือน</a></li>
+            <li><a class="t7-pop__item" href="#" data-t7-demo="คู่มือการใช้งาน (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-book"></use></svg>คู่มือการใช้งาน</a></li>
+            <li class="t7-phone"><button type="button" class="t7-pop__item" data-t7-theme-toggle><svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg><svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg><span class="t7-only-light">โหมดมืด</span><span class="t7-only-dark">โหมดสว่าง</span></button></li>
+            <!-- a real system signs out with a POST form (+ CSRF token), not a link -->
+            <li><a class="t7-pop__item" href="login.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-logout"></use></svg>ออกจากระบบ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="t7-btn t7-btn--hot t7-top__cta" href="form.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-plus"></use></svg><span>แจ้งซ่อมใหม่</span></a>
+      <button type="button" class="t7-round t7-menu-btn" data-t7-menu aria-expanded="false" aria-controls="t7-nav" aria-label="เปิดเมนู"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="t7-wrap" id="t7-main">
+
+  <section class="t7-head t7-sun">
+    <div class="t7-head__text">
+      <ol class="t7-crumbs" aria-label="ตำแหน่งของหน้านี้">
+        <li><a href="list.html">รายการแจ้งซ่อม</a></li>
+        <li aria-current="page">SR-202505-0098</li>
+      </ol>
+      <h1 class="t7-h1"><span>เครื่องปรับอากาศ ชั้น&nbsp;3 ไม่เย็น</span></h1>
+      <p class="t7-marks"><span class="t7-hl t7-hl--late">เกินกำหนด 2&nbsp;วัน</span><span class="t7-hl t7-hl--wait">รออะไหล่</span><span class="t7-urg t7-urg--2"><i></i>ด่วน</span><span>อาคาร&nbsp;A ห้อง&nbsp;301</span></p>
+    </div>
+    <div class="t7-stickers t7-stickers--l t7-head__art" aria-hidden="true">
+      <img class="t7-st" src="../assets/stickers/aircon.svg" alt="" style="--x:0px;--y:0px;--w:92px;--r:-5deg;--i:1">
+      <img class="t7-st" src="../assets/stickers/wrench.svg" alt="" style="--x:102px;--y:28px;--w:60px;--r:8deg;--i:2">
+      <img class="t7-st" src="../assets/stickers/box.svg" alt="" style="--x:166px;--y:4px;--w:60px;--r:5deg;--i:3">
+    </div>
+    <div class="t7-head__acts">
+      <a class="t7-btn t7-btn--dash" href="form.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-edit"></use></svg>แก้ไข</a>
+      <a class="t7-btn t7-btn--dash" href="print.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-printer"></use></svg>พิมพ์ใบแจ้งซ่อม</a>
+      <button type="button" class="t7-btn t7-btn--dash" data-t7-open="t7-close"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-check"></use></svg>ปิดงาน</button>
+    </div>
+  </section>
+
+  <div class="t7-col">
+
+    <!-- ===== HOW FAR ===== -->
+    <section class="t7-sheet t7-sheet--two t7-sun" aria-labelledby="t7-d1">
+      <div class="t7-sheet__in">
+        <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-d1">ซ่อมถึงขั้นไหน</h2><p class="t7-sum">อัปเดตเมื่อ 13:50&nbsp;น.</p></div>
+        <div class="t7-slip">
+          <ol class="t7-track">
+            <li class="is-done"><span class="t7-track__dot"><img class="t7-st" src="../assets/stickers/check.svg" alt=""></span><b>แจ้งซ่อม</b><small>10&nbsp;พ.ค. 09:12&nbsp;น.</small></li>
+            <li class="is-done"><span class="t7-track__dot"><img class="t7-st" src="../assets/stickers/check.svg" alt=""></span><b>มอบหมายช่าง</b><small>10&nbsp;พ.ค. 10:30&nbsp;น.</small></li>
+            <li class="is-now" aria-current="step"><span class="t7-track__dot"><img class="t7-st" src="../assets/stickers/wrench.svg" alt=""></span><b>กำลังซ่อม</b><small>รออะไหล่</small></li>
+            <li><span class="t7-track__dot"></span><b>ผู้แจ้งตรวจรับ</b><small>ยังไม่ถึง</small></li>
+            <li><span class="t7-track__dot"></span><b>ปิดงาน</b><small>ยังไม่ถึง</small></li>
+          </ol>
+          <div class="t7-ask">
+            <img class="t7-st" src="../assets/stickers/box.svg" alt="">
+            <p class="t7-ask__text"><b>รอคุณอนุมัติซื้อคอมเพรสเซอร์ 18,500 บาท</b>ถ้าอนุมัติวันนี้ ร้านส่งของได้ 16&nbsp;พ.ค. <a class="t7-link t7-nb" href="#" data-t7-demo="เปิดใบเสนอราคา (ยังไม่มีในตัวอย่าง)">ดูใบเสนอราคา</a></p>
+            <p class="t7-ask__acts"><button type="button" class="t7-btn t7-btn--dash" data-t7-demo="ไม่อนุมัติ พร้อมเหตุผล (ยังไม่มีในตัวอย่าง)">ไม่อนุมัติ</button><button type="button" class="t7-btn t7-btn--hot" data-t7-demo="อนุมัติซื้อคอมเพรสเซอร์แล้ว (ตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-check"></use></svg>อนุมัติซื้อ</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="t7-cols t7-cols--ticket">
+      <div class="t7-col">
+
+        <!-- ===== WHAT WAS REPORTED ===== -->
+        <section class="t7-sheet t7-sky" aria-labelledby="t7-d2">
+          <div class="t7-sheet__in">
+            <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-d2">อาการที่แจ้ง</h2></div>
+            <div class="t7-gallery">
+            <figure class="t7-photo">
+              <img src="../assets/photos/job-aircon.svg" alt="เครื่องปรับอากาศเปิดฝาค้างไว้ น้ำหยดลงถังด้านล่าง มีบันไดและกล่องเครื่องมืออยู่ข้าง ๆ" width="640" height="320">
+              <span class="t7-label" style="--label:#8a4b00"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-camera"></use></svg>จากช่าง</span>
+              <figcaption class="t7-photo__cap"><a href="../assets/photos/job-aircon.svg" data-t7-zoom="t7-pics">หน้ากากแอร์ในห้อง</a></figcaption>
+            </figure>
+            <figure class="t7-photo">
+              <img src="../assets/photos/job-outdoor-unit.svg" alt="คอยล์ร้อนนอกอาคาร พัดลมหยุดหมุน เปิดฝาข้างเห็นคอมเพรสเซอร์" width="640" height="320">
+              <span class="t7-label" style="--label:#8a4b00"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-camera"></use></svg>จากช่าง</span>
+              <figcaption class="t7-photo__cap"><a href="../assets/photos/job-outdoor-unit.svg" data-t7-zoom="t7-pics">คอยล์ร้อนนอกอาคาร</a></figcaption>
+            </figure>
+            <figure class="t7-photo">
+              <img src="../assets/photos/job-nameplate.svg" alt="ป้ายรุ่น SM-24A ขนาด 24,000 BTU และสติกเกอร์เลขครุภัณฑ์ 4120-002-0031" width="640" height="320">
+              <span class="t7-label" style="--label:#0a66a8"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-camera"></use></svg>จากผู้แจ้ง</span>
+              <figcaption class="t7-photo__cap"><a href="../assets/photos/job-nameplate.svg" data-t7-zoom="t7-pics">ป้ายรุ่นและเลขครุภัณฑ์</a></figcaption>
+            </figure>
+            </div>
+            <div class="t7-slip">
+              <p class="t7-say">เปิดเครื่องแล้วมีแต่ลมออก ไม่เย็นตั้งแต่เช้า ได้ยินเสียงดังจากคอยล์ร้อนด้านนอกอาคาร ห้องนี้ใช้ประชุมทุกบ่าย</p>
+              <dl class="t7-facts">
+                <div><dt>แจ้งเมื่อ</dt><dd>10&nbsp;พ.ค. 2568 09:12&nbsp;น.</dd></div>
+                <div><dt>การใช้งานตอนนี้</dt><dd>ใช้ไม่ได้เลย</dd></div>
+                <div><dt>วันที่สะดวกให้ช่างเข้า</dt><dd>13&nbsp;พ.ค. 2568 <span class="t7-nb">ช่วงเช้า</span></dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== LOG ===== -->
+        <section class="t7-sheet t7-indigo" aria-labelledby="t7-d3">
+          <div class="t7-sheet__in">
+            <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-d3">บันทึกการซ่อม</h2></div>
+            <div class="t7-slip">
+              <form class="t7-write" novalidate data-t7-validate data-t7-reset data-t7-ok="บันทึกความคืบหน้าแล้ว (ตัวอย่าง)">
+                <div class="t7-field">
+                  <div class="t7-field__row"><label class="t7-field__label" for="t7-note-text">เพิ่มความคืบหน้า</label><span class="t7-field__count" aria-hidden="true"></span></div>
+                  <textarea class="t7-textarea t7-textarea--sm" id="t7-note-text" name="note" required maxlength="300" data-t7-counter data-t7-msg="กรุณาพิมพ์ความคืบหน้าก่อนบันทึก" placeholder="เช่น นัดช่างเข้าติดตั้งวันที่ 19 พ.ค. ช่วงเช้า"></textarea>
+                </div>
+                <div class="t7-write__foot">
+                  <label class="t7-checkrow"><input type="checkbox" class="t7-cb" name="mail" checked><span>ส่งอีเมลบอกผู้แจ้งด้วย</span></label>
+                  <button type="submit" class="t7-btn t7-btn--sun">บันทึก</button>
+                </div>
+              </form>
+              <ol class="t7-log" reversed>
+              <li><time datetime="2025-05-15T13:50"><b>15&nbsp;พ.ค.</b> 13:50&nbsp;น.</time><img class="t7-st" src="../assets/stickers/phone.svg" alt=""><div><h3>ร้านยืนยันส่งคอมเพรสเซอร์ได้ 16&nbsp;พ.ค.</h3><p>ถ้าได้รับใบสั่งซื้อภายในวันนี้</p><small>วีระ ช่างดี</small></div></li>
+              <li><time datetime="2025-05-15T08:42"><b>15&nbsp;พ.ค.</b> 08:42&nbsp;น.</time><img class="t7-st" src="../assets/stickers/box.svg" alt=""><div><h3>ขออนุมัติซื้อคอมเพรสเซอร์ 24,000 BTU</h3><p>ใบเสนอราคา 18,500 บาท รวมค่าติดตั้ง</p><small>วีระ ช่างดี</small></div></li>
+              <li><time datetime="2025-05-13T09:20"><b>13&nbsp;พ.ค.</b> 09:20&nbsp;น.</time><img class="t7-st" src="../assets/stickers/magnifier.svg" alt=""><div><h3>ตรวจหน้างานแล้ว คอมเพรสเซอร์ไม่ทำงาน</h3><p>ต้องเปลี่ยนใหม่ ระหว่างนี้ให้ใช้ห้องอบรม อาคาร&nbsp;B ประชุมแทน</p><small>วีระ ช่างดี</small></div></li>
+              <li><time datetime="2025-05-10T10:30"><b>10&nbsp;พ.ค.</b> 10:30&nbsp;น.</time><img class="t7-st" src="../assets/stickers/wrench.svg" alt=""><div><h3>มอบหมายให้ วีระ ช่างดี</h3><p>ทีมเครื่องปรับอากาศ</p><small>สมชาย ใจดี</small></div></li>
+              <li><time datetime="2025-05-10T09:12"><b>10&nbsp;พ.ค.</b> 09:12&nbsp;น.</time><img class="t7-st" src="../assets/stickers/clipboard.svg" alt=""><div><h3>แจ้งซ่อม แนบรูป 1 รูป</h3><small>สุภาวดี สิทธิ์</small></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="t7-col t7-side">
+
+        <!-- ===== DUE DATE AND COST ===== -->
+        <section class="t7-sheet t7-coral" aria-labelledby="t7-d4">
+          <div class="t7-sheet__in">
+            <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-d4">กำหนดเสร็จและค่าซ่อม</h2></div>
+            <div class="t7-slip">
+              <dl class="t7-kv">
+                <div><dt>กำหนดเสร็จ</dt><dd>13&nbsp;พ.ค. 2568</dd></div>
+                <div><dt>เกินมาแล้ว</dt><dd><span class="t7-hl t7-hl--late">2&nbsp;วัน</span></dd></div>
+                <div><dt>คาดว่าจะเสร็จ</dt><dd>19&nbsp;พ.ค. 2568</dd></div>
+                <div><dt>ค่าอะไหล่ที่เสนอ</dt><dd>18,500 บาท</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== PEOPLE ===== -->
+        <section class="t7-sheet t7-grape" aria-labelledby="t7-d5">
+          <div class="t7-sheet__in">
+            <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-d5">ผู้เกี่ยวข้อง</h2></div>
+            <div class="t7-slip">
+              <ul>
+                <li class="t7-row" style="border-top:0"><span class="t7-avatar" style="--av:#ffb3d1" aria-hidden="true">สภ</span><div class="t7-row__main">สุภาวดี สิทธิ์<small>ผู้แจ้ง สำนักงานกลาง โทร 2301</small></div><a class="t7-round" href="tel:2301" aria-label="โทรหา สุภาวดี สิทธิ์ 2301" title="โทร 2301"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-phone"></use></svg></a></li>
+                <li class="t7-row"><span class="t7-avatar" style="--av:#8fdcff" aria-hidden="true">วร</span><div class="t7-row__main">วีระ ช่างดี<small>ช่างผู้รับผิดชอบ โทร 1152</small></div><a class="t7-round" href="tel:1152" aria-label="โทรหา วีระ ช่างดี 1152" title="โทร 1152"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-phone"></use></svg></a></li>
+                <li class="t7-row"><span class="t7-avatar" aria-hidden="true">สช</span><div class="t7-row__main">สมชาย ใจดี (คุณ)<small>หัวหน้างานซ่อมบำรุง</small></div></li>
+              </ul>
+              <p style="padding:10px 0 2px"><button type="button" class="t7-btn t7-btn--dash t7-btn--wide" data-t7-demo="หน้าเปลี่ยนช่าง (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-user-plus"></use></svg>เปลี่ยนช่าง</button></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== THE THING ITSELF ===== -->
+        <section class="t7-sheet t7-peach" aria-labelledby="t7-d6">
+          <div class="t7-sheet__in">
+            <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-d6">ครุภัณฑ์</h2></div>
+            <div class="t7-slip">
+              <dl class="t7-kv">
+                <div><dt>เลขครุภัณฑ์</dt><dd class="t7-code">4120-002-0031</dd></div>
+                <div><dt>รุ่น</dt><dd>SM-24A ขนาด 24,000 BTU</dd></div>
+                <div><dt>ซื้อเมื่อ</dt><dd>มี.ค. 2563</dd></div>
+                <div><dt>ประกัน</dt><dd>หมดเมื่อ มี.ค. 2566</dd></div>
+                <div><dt>ซ่อมในปีงบประมาณนี้</dt><dd>5 ครั้ง</dd></div>
+              </dl>
+              <p style="padding:10px 0 2px"><button type="button" class="t7-btn t7-btn--dash t7-btn--wide" data-t7-demo="ประวัติการซ่อมของครุภัณฑ์นี้ (ยังไม่มีในตัวอย่าง)"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-list"></use></svg>ดูประวัติการซ่อม</button></p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="t7-foot">
+    <span>SMMS ระบบแจ้งซ่อม เวอร์ชัน 1.0.0 · ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+    <span>ติดปัญหาการใช้งาน โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</main>
+
+<!-- ===== CLOSE THE JOB ===== -->
+<dialog class="t7-dialog t7-mint" id="t7-close" aria-labelledby="t7-close-title">
+  <form class="t7-dialog__in" novalidate data-t7-validate data-t7-ok="ปิดงานแล้ว รอผู้แจ้งตรวจรับ (ตัวอย่าง)">
+    <div class="t7-sheet__head"><h2 class="t7-h2" id="t7-close-title">ปิดงาน SR-202505-0098</h2></div>
+    <div class="t7-slip t7-slip--form"><div class="t7-fields">
+      <fieldset class="t7-field t7-span">
+        <legend class="t7-field__label">ผลการซ่อม <span class="t7-req" aria-hidden="true">*</span></legend>
+        <div class="t7-choices t7-choices--2">
+          <label class="t7-choice"><input type="radio" name="result" value="fixed" id="t7-res" required data-t7-msg="กรุณาเลือกผลการซ่อม"><img class="t7-st" src="../assets/stickers/check.svg" alt=""><span><b>ซ่อมเสร็จ ใช้งานได้</b></span></label>
+          <label class="t7-choice"><input type="radio" name="result" value="part" id="t7-res2"><img class="t7-st" src="../assets/stickers/gear.svg" alt=""><span><b>เปลี่ยนอะไหล่แล้ว ใช้งานได้</b></span></label>
+          <label class="t7-choice"><input type="radio" name="result" value="out" id="t7-res3"><img class="t7-st" src="../assets/stickers/box.svg" alt=""><span><b>ส่งซ่อมภายนอก</b></span></label>
+          <label class="t7-choice"><input type="radio" name="result" value="gone" id="t7-res4"><img class="t7-st" src="../assets/stickers/flag.svg" alt=""><span><b>ซ่อมไม่ได้ เสนอจำหน่าย</b></span></label>
+        </div>
+      </fieldset>
+      <div class="t7-field t7-span">
+        <div class="t7-field__row"><label class="t7-field__label" for="t7-sum-in">สรุปสิ่งที่ทำ <span class="t7-req" aria-hidden="true">*</span></label><span class="t7-field__count" aria-hidden="true"></span></div>
+        <textarea class="t7-textarea t7-textarea--sm" id="t7-sum-in" name="summary" required maxlength="300" data-t7-counter placeholder="เช่น เปลี่ยนคอมเพรสเซอร์ เติมน้ำยา ทดสอบแล้วเย็นปกติ"></textarea>
+      </div>
+    </div></div>
+    <div class="t7-dialog__foot">
+      <button type="button" class="t7-btn t7-btn--dash" data-t7-close>ยังไม่ปิด</button>
+      <button type="submit" class="t7-btn t7-btn--hot"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-check"></use></svg>ปิดงาน</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

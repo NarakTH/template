@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไม่พบหน้าที่ต้องการ | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 7 : error.html  (ไม่พบหน้า)
+
+  No menu (.t7-bare), so the server can send this file even when nothing else works.
+  The search goes to list.html?q=…
+
+  The same page for other errors: change the figures (or the sticker), the title and
+  the line under it.
+    403  คุณไม่มีสิทธิ์เปิดหน้านี้       ถ้าต้องใช้งาน ให้หัวหน้างานขอเปิดสิทธิ์ที่ โทร 1150
+    500  ระบบขัดข้อง                 เราได้รับรายงานแล้ว ลองใหม่อีกครั้งใน 5 นาที
+    503  ปิดปรับปรุงระบบ              เปิดใช้งานอีกครั้งเวลา 13:00 น.
+  Without a search box on those three.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/t7-ui.css">
+<script src="../assets/t7-ui.js"></script>
+</head>
+<body class="t7-body">
+<a class="t7-skip" href="#t7-main">ข้ามไปยังเนื้อหา</a>
+<div class="t7-wrap t7-bare">
+  <header class="t7-bare__top">
+    <a class="t7-brand" href="dashboard.html" aria-label="SMMS ระบบแจ้งซ่อม">
+      <img class="t7-st" src="../assets/stickers/wrench.svg" alt="" width="46" height="46">
+      <span><b>SMMS</b><small>ระบบแจ้งซ่อม</small></span>
+    </a>
+    <button type="button" class="t7-round" data-t7-theme-toggle aria-label="เปลี่ยนเป็นโหมดมืด">
+      <svg class="t7-ic t7-only-light" aria-hidden="true"><use href="#t7-i-moon"></use></svg>
+      <svg class="t7-ic t7-only-dark" aria-hidden="true"><use href="#t7-i-sun"></use></svg>
+    </button>
+  </header>
+
+  <main class="t7-bare__main" id="t7-main">
+    <div class="t7-lost t7-sun">
+      <p class="t7-lost__code" role="img" aria-label="404"><span aria-hidden="true">4</span><img class="t7-st" src="../assets/stickers/magnifier.svg" alt=""><span aria-hidden="true">4</span></p>
+      <h1 class="t7-h1"><span>ไม่พบหน้าที่คุณต้องการ</span></h1>
+      <p class="t7-lead">หน้านี้อาจถูกย้ายหรือลบไปแล้ว หรือพิมพ์ที่อยู่ไม่ครบ<br>ลองค้นด้วยเลขที่ใบแจ้งซ่อม หรือชื่อของที่เสีย</p>
+      <form class="t7-lost__find" action="list.html" method="get" role="search">
+        <div class="t7-search"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-search"></use></svg><input type="search" class="t7-input" name="q" placeholder="เช่น SR-202505-0098" aria-label="ค้นหาใบแจ้งซ่อม" autocomplete="off"></div>
+        <button type="submit" class="t7-btn t7-btn--hot">ค้นหา</button>
+      </form>
+      <div class="t7-lost__acts">
+        <a class="t7-btn t7-btn--dash" href="dashboard.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-home"></use></svg>กลับหน้าแรก</a>
+        <a class="t7-btn t7-btn--dash" href="list.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-list"></use></svg>รายการแจ้งซ่อม</a>
+        <a class="t7-btn t7-btn--dash" href="form.html"><svg class="t7-ic" aria-hidden="true"><use href="#t7-i-plus"></use></svg>แจ้งซ่อมใหม่</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="t7-foot">
+    <span>SMMS ระบบแจ้งซ่อม</span>
+    <span>ยังหาไม่พบ โทร <a href="tel:1150">1150</a></span>
+  </footer>
+</div>
+</body>
+</html>
