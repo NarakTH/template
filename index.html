@@ -11,6 +11,9 @@
   never out of date. The bar changes page, colours and screen of all kits at
   once. A click opens that page full size and usable, in the same colours; the
   saved theme of a kit (localStorage) is never touched.
+  IIS names no lifetime for its files, so a browser may keep a kit's old CSS for
+  days and draw a new page with it. That is why the script asks the server once
+  in every visit whether a file has changed (`renew`, `visit`).
 
   New kit               one entry in KITS (script below), one .tile--N rule, its digit in
                         the font link, and the two rules that count to seven kits
@@ -263,12 +266,12 @@ html:not(.is-file) .hint { display: none; }
   /* more = the other pages: [file, name, folder when it is not pages/] */
   var KITS = [
     { n: 1, nick: 'DS UI Kit', use: 'เหมาะกับระบบงานทางการ ข้อมูลแน่น เมนูหลายชั้น', facts: 'เมนูซ้าย · ฟอนต์ Kanit', has: FULL, more: [['intranet', 'อินทราเน็ต', 'examples'], ['components', 'คลังคอมโพเนนต์'], ['starter', 'หน้าเปล่า']] },
-    { n: 2, nick: 'Service Hub', use: 'เหมาะกับเว็บรวมบริการ มีหน้าแรกก่อนเข้าสู่ระบบ', facts: 'เมนูแท็บด้านบน · ฟอนต์ Inter กับ Noto Sans Thai', has: 'dashboard list form login', more: [['index', 'หน้าแรก']] },
-    { n: 3, nick: 'SMMS แบบใหม่', use: 'งานแบบเดียวกับ Template 1 แต่หน้าตานุ่มและเรียบกว่า', facts: 'เมนูซ้าย · ฟอนต์ IBM Plex Sans Thai', has: 'dashboard', more: [] },
+    { n: 2, nick: 'Service Hub', use: 'เหมาะกับเว็บรวมบริการ มีหน้าแรกก่อนเข้าสู่ระบบ', facts: 'เมนูแท็บด้านบน · ฟอนต์ Inter กับ Noto Sans Thai', has: FULL, more: [['index', 'หน้าแรก'], ['starter', 'หน้าเปล่า']] },
+    { n: 3, nick: 'SMMS แบบใหม่', use: 'งานแบบเดียวกับ Template 1 แต่หน้าตานุ่มและเรียบกว่า', facts: 'เมนูซ้าย · ฟอนต์ IBM Plex Sans Thai', has: FULL, more: [['starter', 'หน้าเปล่า']] },
     { n: 4, nick: 'สตูดิโอ', use: 'เหมาะกับระบบเมนูหลายชั้นที่อยากให้ดูอบอุ่น', facts: 'เมนูซ้าย · ฟอนต์ Anuphan', has: FULL, more: [['starter', 'หน้าเปล่า']] },
     { n: 5, nick: 'Workspace', use: 'เหมาะกับงานตรวจเช็กและประเมิน มีหน้าทำงาน 3 ช่อง', facts: 'เมนูซ้าย · ฟอนต์ Prompt', has: FULL, more: [['checklist', 'แบบตรวจเช็ก'], ['starter', 'หน้าเปล่า']] },
     { n: 6, nick: 'Soft shelf', use: 'เหมาะกับระบบให้คนทั่วไปแจ้งเรื่อง เมนูไม่เกิน 6 รายการ', facts: 'เมนูด้านบน · ฟอนต์ Prompt กับ IBM Plex Sans Thai', has: FULL, more: [['starter', 'หน้าเปล่า']] },
-    { n: 7, nick: 'สมุดเดคอ', use: 'เหมาะกับระบบกิจกรรม หรือระบบภายในที่อยากให้ดูสนุก', facts: 'เมนูด้านบน · ฟอนต์ Prompt', has: 'dashboard', more: [] }
+    { n: 7, nick: 'สมุดเดคอ', use: 'เหมาะกับระบบกิจกรรม หรือระบบภายในที่อยากให้ดูสนุก', facts: 'เมนูด้านบน · ฟอนต์ Prompt', has: FULL, more: [['starter', 'หน้าเปล่า']] }
   ];
   var WIDTH = { desk: 1280, phone: 390 };
 
@@ -298,10 +301,28 @@ html:not(.is-file) .hint { display: none; }
       if (old === null) localStorage.removeItem(key); else localStorage.setItem(key, old);
     } catch (e) { /* not loaded yet: the load event comes back here */ }
   }
-  function frame(url, title) {
+  /* never an old copy: see the note at the top. A file that has not changed costs a short "not modified" */
+  var visit = /^http/.test(location.protocol) ? 'v=' + Date.now().toString(36) : '', asked = {};
+  function renew(file) {
+    return asked[file] = asked[file] || fetch(file, { cache: 'no-cache' }).then(function (r) { return r.text(); }).catch(function () { /* the browser's copy will do */ });
+  }
+  var fresh = !visit ? Promise.resolve() : Promise.race([         /* the CSS and JS of every kit, but no longer than two seconds */
+    new Promise(function (done) { setTimeout(done, 2000); }),
+    Promise.all(KITS.map(function (k) { var ui = 'template' + k.n + '/assets/' + (k.n === 1 ? 'ds' : 't' + k.n) + '-ui.'; return Promise.all([renew(ui + 'css'), renew(ui + 'js')]); }))
+  ]);
+  function frame(url, title, loaded) {
     var f = document.createElement('iframe');
-    f.title = title; f.src = url;
-    f.addEventListener('load', function () { paint(f); f.classList.add('is-on'); });
+    f.title = title;
+    fresh.then(function () {
+      f.addEventListener('load', function () {
+        if (visit) try {                                          /* a page opened by a link inside the frame has no v= yet: load it anew, once */
+          var at = f.contentWindow.location;
+          if (at.search.indexOf(visit) < 0 && !asked[at.href]) { asked[at.href] = 1; at.reload(); return; }
+        } catch (e) { /* not a page of a kit */ }
+        paint(f); f.classList.add('is-on'); if (loaded) loaded(f);
+      });
+      f.src = url + (visit && '?' + visit);
+    });
     return f;
   }
   function none(text) { var p = document.createElement('p'); p.className = 'none'; p.textContent = text; return p; }
@@ -344,13 +365,11 @@ html:not(.is-file) .hint { display: none; }
     var k = kitOf(S.kit), url = path(k, S.page);
     if (first) { wallY = window.scrollY; wall.hidden = true; $('.intro').hidden = true; strip.hidden = false; one.hidden = false; root.classList.add('is-one'); }
     $('.strip__name').innerHTML = '<b>Template ' + k.n + '</b> <span>' + k.nick + (pair(PAGES, S.page) ? '' : ' · ' + label(k, S.page)) + '</span>';
-    newTab.hidden = !url; if (url) newTab.href = url;
+    newTab.hidden = !url; if (url) { newTab.href = url; if (visit) renew(url); }
     if (url && inOne === url) return;
     inOne = url; one.textContent = '';
     if (!url) { one.appendChild(none('Template ' + k.n + ' ยังไม่มีหน้านี้')); return; }
-    var f = frame(url, 'Template ' + k.n + ' ' + label(k, S.page));
-    f.addEventListener('load', function () { follow(f); });
-    one.appendChild(f);
+    one.appendChild(frame(url, 'Template ' + k.n + ' ' + label(k, S.page), follow));
   }
   /* a link or the light/dark button inside the page was used: the bar goes along */
   function follow(f) {
