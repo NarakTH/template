@@ -121,8 +121,9 @@
   --t2-blue-tile:#d2ddf5; --t2-blue-wash:rgba(25,60,184,.09); --t2-green-tile:#dbefdd; --t2-green-wash:rgba(0,165,68,.09); --t2-red-tile:#ffdcd7; --t2-red-wash:rgba(228,0,20,.09); --t2-orange-tile:#ffe7da; --t2-orange-wash:rgba(254,110,0,.09);
   --t2-row-hover:rgba(0,136,224,.05);
 
-  /* page background (grid + two glows) */
-  --t2-grid-line:rgba(0,136,224,.1);
+  /* page background (grid + two glows). The grid is a picture: as a tiled gradient its 1px lines
+     disappear when the page is shown small (browser zoom 50%, scaled iframe). Line colour = stroke */
+  --t2-grid-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%230088e0' stroke-opacity='.1' shape-rendering='crispEdges'%3E%3Cpath d='M0 .5h44'/%3E%3Cpath d='M.5 0v44'/%3E%3C/svg%3E");
   --t2-glow-1:rgba(149,227,243,.45);
   --t2-glow-2:rgba(0,136,224,.18);
 
@@ -171,7 +172,8 @@
     --t2-primary-tile:#132f48; --t2-primary-wash:rgba(31,151,236,.09); --t2-sky-tile:#123148; --t2-sky-wash:rgba(0,165,239,.09); --t2-amber-tile:#323331; --t2-amber-wash:rgba(245,168,0,.09); --t2-rose-tile:#382633; --t2-rose-wash:rgba(255,35,87,.09);
     --t2-blue-tile:#132847; --t2-blue-wash:rgba(53,99,233,.09); --t2-green-tile:#103231; --t2-green-wash:rgba(0,165,68,.09); --t2-red-tile:#37262f; --t2-red-wash:rgba(251,44,54,.09); --t2-orange-tile:#342a2e; --t2-orange-wash:rgba(240,96,0,.09);
     --t2-row-hover:rgba(92,179,242,.07);
-    --t2-grid-line:rgba(77,170,240,.07); --t2-glow-1:rgba(27,74,99,.45); --t2-glow-2:rgba(31,151,236,.14);
+    --t2-grid-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%234daaf0' stroke-opacity='.07' shape-rendering='crispEdges'%3E%3Cpath d='M0 .5h44'/%3E%3Cpath d='M.5 0v44'/%3E%3C/svg%3E");
+    --t2-glow-1:rgba(27,74,99,.45); --t2-glow-2:rgba(31,151,236,.14);
     --t2-shadow-sm:0 1px 3px 0 rgba(0,0,0,.4),0 1px 2px -1px rgba(0,0,0,.4);
     --t2-shadow-panel:0 12px 36px -26px rgba(0,0,0,.75);
     --t2-shadow-soft:0 18px 60px -32px rgba(31,151,236,.45);
@@ -207,7 +209,8 @@
     --t2-primary-tile:#132f48; --t2-primary-wash:rgba(31,151,236,.09); --t2-sky-tile:#123148; --t2-sky-wash:rgba(0,165,239,.09); --t2-amber-tile:#323331; --t2-amber-wash:rgba(245,168,0,.09); --t2-rose-tile:#382633; --t2-rose-wash:rgba(255,35,87,.09);
     --t2-blue-tile:#132847; --t2-blue-wash:rgba(53,99,233,.09); --t2-green-tile:#103231; --t2-green-wash:rgba(0,165,68,.09); --t2-red-tile:#37262f; --t2-red-wash:rgba(251,44,54,.09); --t2-orange-tile:#342a2e; --t2-orange-wash:rgba(240,96,0,.09);
     --t2-row-hover:rgba(92,179,242,.07);
-    --t2-grid-line:rgba(77,170,240,.07); --t2-glow-1:rgba(27,74,99,.45); --t2-glow-2:rgba(31,151,236,.14);
+    --t2-grid-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%234daaf0' stroke-opacity='.07' shape-rendering='crispEdges'%3E%3Cpath d='M0 .5h44'/%3E%3Cpath d='M.5 0v44'/%3E%3C/svg%3E");
+    --t2-glow-1:rgba(27,74,99,.45); --t2-glow-2:rgba(31,151,236,.14);
     --t2-shadow-sm:0 1px 3px 0 rgba(0,0,0,.4),0 1px 2px -1px rgba(0,0,0,.4);
     --t2-shadow-panel:0 12px 36px -26px rgba(0,0,0,.75);
     --t2-shadow-soft:0 18px 60px -32px rgba(31,151,236,.45);
@@ -263,7 +266,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (min-width:1024px){.t2-container{padding-inline:32px}}
 .t2-container--fluid{max-width:none}   /* app pages run full width, like the source */
 
-.t2-grid-bg{background-color:var(--t2-bg);background-image:linear-gradient(var(--t2-grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--t2-grid-line) 1px,transparent 1px),radial-gradient(circle at 22% 12%,var(--t2-glow-1),transparent 28rem),radial-gradient(circle at 88% 10%,var(--t2-glow-2),transparent 26rem);background-size:44px 44px,44px 44px,auto,auto}
+.t2-grid-bg{background-color:var(--t2-bg);background-image:var(--t2-grid-bg),radial-gradient(circle at 22% 12%,var(--t2-glow-1),transparent 28rem),radial-gradient(circle at 88% 10%,var(--t2-glow-2),transparent 26rem);background-size:44px 44px,auto,auto}
 
 .t2-stack{display:flex;flex-direction:column;gap:16px}
 .t2-stack--sm{gap:8px}
