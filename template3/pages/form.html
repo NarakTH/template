@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แจ้งซ่อมใหม่ | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 3 : form.html (APP SHELL + new request)
+
+  Shell copied unchanged from dashboard.html (sidebar item "แจ้งซ่อมใหม่" current).
+
+  CONTENT
+    form.t3-side[data-t3-validate]   main column + side column
+      .t3-note--danger[data-t3-summary]   what to correct, filled in by t3-ui.js
+      3 cards                  the item, the problem, who to call
+      div.t3-actionbar         stays at the bottom of the window
+      aside                    what happens next, what to do in an emergency
+  Dates are typed or picked in the Buddhist era (dd/mm/yyyy); the server converts.
+  DEMO ONLY: data-t3-ok + data-t3-next show a toast and open detail.html. A real form
+  has method="post" + action + CSRF token, and the server checks every rule again.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t3-ui.css">
+<script src="../assets/t3-ui.js"></script>
+</head>
+<body class="t3-body">
+<a class="t3-skip-link" href="#t3-main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<div class="t3-app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="t3-sidebar" id="t3-sidebar" aria-label="แถบด้านข้าง">
+    <a class="t3-sidebar__brand" href="dashboard.html">
+      <span class="t3-logo"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wrench"></use></svg></span>
+      <span class="t3-sidebar__text">
+        <b class="t3-sidebar__name">SMMS</b>
+        <small class="t3-sidebar__tag">Smart Maintenance &amp;<br>Asset Service Management</small>
+      </span>
+    </a>
+
+    <div class="t3-sidebar__scroll">
+      <nav class="t3-nav" aria-label="เมนูหลัก">
+        <p class="t3-nav__section">เมนูหลัก</p>
+        <a class="t3-nav__item" href="dashboard.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-layout-dashboard"></use></svg><span class="t3-nav__label">แดชบอร์ดภาพรวม</span></a>
+        <a class="t3-nav__item" href="form.html" aria-current="page"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wrench"></use></svg><span class="t3-nav__label">แจ้งซ่อมใหม่</span></a>
+        <a class="t3-nav__item" href="list.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-clipboard-list"></use></svg><span class="t3-nav__label">รายการแจ้งซ่อม</span><span class="t3-nav__count">9<span class="t3-sr-only"> รายการเกินกำหนด</span></span></a>
+        <a class="t3-nav__item" href="starter.html?menu=assets"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-package"></use></svg><span class="t3-nav__label">ครุภัณฑ์ / สินทรัพย์</span></a>
+        <a class="t3-nav__item" href="starter.html?menu=mine"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-user-check"></use></svg><span class="t3-nav__label">งานของฉัน</span></a>
+        <a class="t3-nav__item" href="starter.html?menu=calendar"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-calendar-days"></use></svg><span class="t3-nav__label">ปฏิทินงาน</span></a>
+        <a class="t3-nav__item" href="starter.html?menu=reports"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chart-column"></use></svg><span class="t3-nav__label">รายงาน</span></a>
+
+        <p class="t3-nav__section">ระบบ</p>
+        <a class="t3-nav__item" href="starter.html?menu=master"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-database"></use></svg><span class="t3-nav__label">ข้อมูลหลัก</span></a>
+        <div class="t3-nav__group">
+          <button type="button" class="t3-nav__item t3-nav__toggle" aria-expanded="false" aria-controls="t3-nav-settings"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-settings"></use></svg><span class="t3-nav__label">ตั้งค่า</span><svg class="t3-ic t3-nav__chev" aria-hidden="true"><use href="#t3-i-chevron-down"></use></svg></button>
+          <div class="t3-nav__sub" id="t3-nav-settings" hidden>
+            <a class="t3-nav__item t3-nav__subitem" href="starter.html?menu=company">ตั้งค่าบริษัท</a>
+            <a class="t3-nav__item t3-nav__subitem" href="starter.html?menu=system">ตั้งค่าระบบ</a>
+            <a class="t3-nav__item t3-nav__subitem" href="starter.html?menu=users">ผู้ใช้งานและสิทธิ์</a>
+            <a class="t3-nav__item t3-nav__subitem" href="starter.html?menu=audit">บันทึกการใช้งาน</a>
+          </div>
+        </div>
+        <a class="t3-nav__item" href="starter.html?menu=ui-kit"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-layout-grid"></use></svg><span class="t3-nav__label">คลังคอมโพเนนต์ (UI Kit)</span></a>
+      </nav>
+    </div>
+
+    <figure class="t3-quote">
+      <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-quote"></use></svg>
+      <blockquote>ดูแลทุกสินทรัพย์ให้พร้อมใช้งาน เพื่อองค์กรที่เดินหน้าได้ไกลกว่า</blockquote>
+      <figcaption lang="en">Maintain Today for a Better Tomorrow</figcaption>
+    </figure>
+  </aside>
+  <div class="t3-backdrop" data-t3-sidebar-close></div>
+
+  <div class="t3-main">
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="t3-topbar">
+      <button type="button" class="t3-iconbtn t3-iconbtn--plain" data-t3-sidebar-toggle aria-controls="t3-sidebar" aria-expanded="true" aria-label="แสดง/ซ่อนเมนู" title="แสดง/ซ่อนเมนู">
+        <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-panel-left"></use></svg>
+      </button>
+      <div class="t3-topbar__titles">
+        <h1 class="t3-topbar__title">แจ้งซ่อมใหม่</h1>
+        <p class="t3-topbar__sub">ใช้เวลาประมาณ 2 นาที ช่องที่มี * ต้องกรอก</p>
+      </div>
+      <form class="t3-search" role="search" action="list.html" method="get">
+        <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-search"></use></svg>
+        <input type="search" name="q" aria-label="ค้นหาใบแจ้งซ่อม" placeholder="ค้นหาเลขที่ เรื่อง ผู้แจ้ง หน่วยงาน" autocomplete="off">
+        <kbd class="t3-kbd">Ctrl K</kbd>
+      </form>
+      <button type="button" class="t3-iconbtn t3-theme-toggle" data-t3-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
+        <svg class="t3-ic t3-ic--sun" aria-hidden="true"><use href="#t3-i-sun"></use></svg>
+        <svg class="t3-ic t3-ic--moon" aria-hidden="true"><use href="#t3-i-moon"></use></svg>
+      </button>
+
+      <div class="t3-pop-anchor">
+        <button type="button" class="t3-iconbtn" data-t3-popover="t3-notif" aria-expanded="false" aria-haspopup="true" aria-label="การแจ้งเตือน (ยังไม่อ่าน 3 รายการ)" title="การแจ้งเตือน">
+          <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-bell"></use></svg><span class="t3-iconbtn__dot" aria-hidden="true">3</span>
+        </button>
+        <div class="t3-popover" id="t3-notif" hidden>
+          <div class="t3-popover__head">
+            <h2 class="t3-popover__title">การแจ้งเตือน</h2>
+            <button type="button" class="t3-link" data-t3-demo="ทำเครื่องหมายว่าอ่านแล้ว (ตัวอย่าง)">อ่านทั้งหมดแล้ว</button>
+          </div>
+          <ul class="t3-feed t3-popover__body">
+            <li><span class="t3-feed__icon t3-feed__icon--danger"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-triangle-alert"></use></svg></span>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="list.html?status=late">มีงานค้างเกินกำหนด 9 รายการ</a><span class="t3-feed__time">15/05/2568 09:00</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
+            <li><span class="t3-feed__icon t3-feed__icon--warning"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wind"></use></svg></span>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="detail.html">SR-202505-0098 เครื่องปรับอากาศ ชั้น 3 รออะไหล่ (คอมเพรสเซอร์)</a><span class="t3-feed__time">15/05/2568 08:42</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
+            <li><span class="t3-feed__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-inbox"></use></svg></span>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="list.html?status=pending">มีใบแจ้งซ่อมใหม่ 4 รายการ รอมอบหมายช่าง</a><span class="t3-feed__time">14/05/2568 16:30</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
+            <li><span class="t3-feed__icon t3-feed__icon--success"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-circle-check"></use></svg></span>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="detail.html">ปิดงาน SR-202505-0147 แล้ว รอผู้แจ้งประเมินความพึงพอใจ</a><span class="t3-feed__time">13/05/2568 14:05</span></span></li>
+            <li><span class="t3-feed__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-calendar-days"></use></svg></span>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="starter.html?menu=calendar">ครุภัณฑ์ 6 รายการถึงรอบบำรุงรักษา (PM) ภายในสัปดาห์นี้</a><span class="t3-feed__time">12/05/2568 10:15</span></span></li>
+          </ul>
+          <div class="t3-popover__foot"><a class="t3-link" href="starter.html?menu=notifications" data-t3-page="การแจ้งเตือน">ดูการแจ้งเตือนทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a></div>
+        </div>
+      </div>
+
+      <span class="t3-topbar__sep" aria-hidden="true"></span>
+
+      <div class="t3-pop-anchor">
+        <button type="button" class="t3-user" data-t3-popover="t3-user-menu" aria-expanded="false" aria-haspopup="menu" aria-label="เมนูผู้ใช้ สมชาย ใจดี">
+          <span class="t3-avatar" aria-hidden="true">ส</span>
+          <span class="t3-user__meta"><span class="t3-user__name">สมชาย ใจดี</span><span class="t3-user__role">ผู้จัดการ (Supervisor)</span></span>
+          <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-down"></use></svg>
+        </button>
+        <div class="t3-popover t3-menu" id="t3-user-menu" role="menu" aria-label="เมนูผู้ใช้" hidden>
+          <div class="t3-menu__head" role="none"><span class="t3-user__name">สมชาย ใจดี</span><span class="t3-user__role">somchai.j@example.go.th</span></div>
+          <a class="t3-menu__item" role="menuitem" href="starter.html?menu=profile"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-user"></use></svg>ข้อมูลส่วนตัว</a>
+          <a class="t3-menu__item" role="menuitem" href="starter.html?menu=password"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-key"></use></svg>เปลี่ยนรหัสผ่าน</a>
+          <hr class="t3-menu__sep">
+          <!-- Real system: logout is a POST form with the CSRF token -->
+          <a class="t3-menu__item t3-menu__item--danger" role="menuitem" href="login.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-log-out"></use></svg>ออกจากระบบ</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="t3-content" id="t3-main" tabindex="-1">
+
+      <nav aria-label="เส้นทาง">
+        <ol class="t3-crumbs">
+          <li><a href="dashboard.html">แดชบอร์ดภาพรวม</a></li>
+          <li><a href="list.html">รายการแจ้งซ่อม</a></li>
+          <li><span aria-current="page">แจ้งซ่อมใหม่</span></li>
+        </ol>
+      </nav>
+
+      <form class="t3-side" novalidate data-t3-validate data-t3-ok="ส่งใบแจ้งซ่อม SR-202505-0153 แล้ว (ตัวอย่าง)" data-t3-next="detail.html">
+        <div class="t3-side__main">
+          <div class="t3-note t3-note--danger" role="alert" data-t3-summary hidden></div>
+
+          <section class="t3-card" aria-labelledby="part-1">
+            <div class="t3-card__head"><h2 class="t3-card__title" id="part-1">1. สิ่งที่เสีย</h2></div>
+            <div class="t3-card__body">
+              <div class="t3-fields">
+                <fieldset class="t3-field t3-field--wide">
+                  <legend class="t3-label">ประเภท<span class="t3-req" aria-hidden="true"> *</span></legend>
+                  <div class="t3-tiles">
+                    <label class="t3-tile"><input type="radio" name="kind" value="computer" id="kind" required><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-monitor"></use></svg><span>คอมพิวเตอร์</span></label>
+                    <label class="t3-tile"><input type="radio" name="kind" value="air"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wind"></use></svg><span>ปรับอากาศ</span></label>
+                    <label class="t3-tile"><input type="radio" name="kind" value="printer"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-printer"></use></svg><span>เครื่องพิมพ์</span></label>
+                    <label class="t3-tile"><input type="radio" name="kind" value="furniture"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-armchair"></use></svg><span>เฟอร์นิเจอร์</span></label>
+                    <label class="t3-tile"><input type="radio" name="kind" value="power"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-zap"></use></svg><span>ระบบไฟฟ้า</span></label>
+                    <label class="t3-tile"><input type="radio" name="kind" value="other"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wrench"></use></svg><span>อื่น ๆ</span></label>
+                  </div>
+                </fieldset>
+                <div class="t3-field t3-field--wide">
+                  <label class="t3-label" for="asset">เลขครุภัณฑ์<span class="t3-opt">ไม่บังคับ</span></label>
+                  <input class="t3-input" type="text" id="asset" name="asset" inputmode="numeric" pattern="\d{4}-\d{3}-\d{4}" maxlength="13" placeholder="0000-000-0000" aria-describedby="asset-help" data-t3-msg-format="เลขครุภัณฑ์ต้องเป็นตัวเลข 11 หลัก เช่น 4120-002-0031">
+                  <p class="t3-help" id="asset-help">ดูจากสติกเกอร์บนเครื่อง ถ้าไม่มีให้เว้นว่างไว้</p>
+                </div>
+                <div class="t3-field">
+                  <label class="t3-label" for="building">อาคาร<span class="t3-req" aria-hidden="true"> *</span></label>
+                  <select class="t3-input" id="building" name="building" required>
+                    <option value="">เลือกอาคาร</option>
+                    <option>อาคาร A</option>
+                    <option>อาคาร B</option>
+                    <option>คลังสินค้า</option>
+                  </select>
+                </div>
+                <div class="t3-field">
+                  <label class="t3-label" for="room">ชั้นและห้อง<span class="t3-req" aria-hidden="true"> *</span></label>
+                  <input class="t3-input" type="text" id="room" name="room" maxlength="60" required placeholder="เช่น ชั้น 3 ห้อง 301">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="t3-card" aria-labelledby="part-2">
+            <div class="t3-card__head"><h2 class="t3-card__title" id="part-2">2. อาการ</h2></div>
+            <div class="t3-card__body">
+              <div class="t3-fields">
+                <div class="t3-field t3-field--wide">
+                  <label class="t3-label" for="subject">เรื่อง<span class="t3-req" aria-hidden="true"> *</span></label>
+                  <input class="t3-input" type="text" id="subject" name="subject" maxlength="80" required placeholder="เช่น เครื่องปรับอากาศไม่เย็น" aria-describedby="subject-help" data-t3-counter>
+                  <p class="t3-help t3-help--split" id="subject-help"><span>บอกชื่อสิ่งของและอาการ</span><span class="t3-count">0 / 80</span></p>
+                </div>
+                <div class="t3-field t3-field--wide">
+                  <label class="t3-label" for="detail">รายละเอียด<span class="t3-opt">ไม่บังคับ</span></label>
+                  <textarea class="t3-input" id="detail" name="detail" maxlength="500" placeholder="เริ่มเป็นเมื่อไร เกิดตอนไหน มีเสียงหรือข้อความอะไรขึ้นมา" aria-describedby="detail-help" data-t3-counter></textarea>
+                  <p class="t3-help t3-help--split" id="detail-help"><span class="t3-count">0 / 500</span></p>
+                </div>
+                <fieldset class="t3-field t3-field--wide">
+                  <legend class="t3-label">ความเร่งด่วน<span class="t3-req" aria-hidden="true"> *</span></legend>
+                  <div class="t3-choices">
+                    <label class="t3-choice"><input class="t3-tick" type="radio" name="urgency" value="1" checked required><span><span class="t3-choice__title">ปกติ</span><span class="t3-choice__text">ยังทำงานต่อได้ เสร็จใน 3 วันทำการ</span></span></label>
+                    <label class="t3-choice"><input class="t3-tick" type="radio" name="urgency" value="2"><span><span class="t3-choice__title">ด่วน</span><span class="t3-choice__text">ทำงานไม่ได้ เสร็จใน 1 วันทำการ</span></span></label>
+                    <label class="t3-choice"><input class="t3-tick" type="radio" name="urgency" value="3"><span><span class="t3-choice__title">ด่วนมาก</span><span class="t3-choice__text">กระทบทั้งฝ่าย เข้าดูภายในวันนี้</span></span></label>
+                  </div>
+                </fieldset>
+                <div class="t3-field t3-field--wide">
+                  <span class="t3-label" id="photos-label">รูปถ่าย<span class="t3-opt">ไม่บังคับ</span></span>
+                  <div class="t3-drop">
+                    <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-image-up"></use></svg>
+                    <b>เลือกรูป หรือลากมาวาง</b>
+                    <span>JPG หรือ PNG ไม่เกิน 5 รูป รูปละ 5 MB</span>
+                    <input type="file" name="photos[]" accept="image/jpeg,image/png" multiple aria-labelledby="photos-label" data-t3-files>
+                  </div>
+                  <ul class="t3-files" aria-live="polite"></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="t3-card" aria-labelledby="part-3">
+            <div class="t3-card__head"><h2 class="t3-card__title" id="part-3">3. ผู้แจ้งและเวลาที่สะดวก</h2></div>
+            <div class="t3-card__body">
+              <div class="t3-fields">
+                <div class="t3-field">
+                  <label class="t3-label" for="who">ผู้แจ้ง</label>
+                  <input class="t3-input" type="text" id="who" name="who" value="สมชาย ใจดี" readonly>
+                </div>
+                <div class="t3-field">
+                  <label class="t3-label" for="dept">หน่วยงาน<span class="t3-req" aria-hidden="true"> *</span></label>
+                  <select class="t3-input" id="dept" name="dept" required data-t3-combo>
+                    <option value="">พิมพ์หรือเลือกหน่วยงาน</option>
+                    <option selected>สำนักงานกลาง</option>
+                    <option>ฝ่ายไอที</option>
+                    <option>ฝ่ายบัญชี</option>
+                    <option>ฝ่ายบุคคล</option>
+                    <option>ฝ่ายการตลาด</option>
+                    <option>ฝ่ายจัดซื้อ</option>
+                    <option>ฝ่ายกฎหมาย</option>
+                    <option>ฝ่ายคลังสินค้า</option>
+                  </select>
+                </div>
+                <div class="t3-field">
+                  <label class="t3-label" for="ext">เบอร์ภายใน<span class="t3-req" aria-hidden="true"> *</span></label>
+                  <input class="t3-input" type="text" id="ext" name="ext" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="4 หลัก" data-t3-msg-format="เบอร์ภายในต้องเป็นตัวเลข 4 หลัก">
+                </div>
+                <div class="t3-field">
+                  <label class="t3-label" for="email">อีเมล<span class="t3-opt">ไม่บังคับ</span></label>
+                  <input class="t3-input" type="email" id="email" name="email" value="somchai.j@example.go.th" autocomplete="email" data-t3-msg-format="อีเมลต้องมี @ เช่น name@example.go.th">
+                </div>
+                <div class="t3-field">
+                  <label class="t3-label" for="visit">วันที่สะดวก<span class="t3-opt">ไม่บังคับ</span></label>
+                  <div class="t3-inset" data-t3-date="2025-05-15">
+                    <input class="t3-input" type="text" id="visit" name="visit" inputmode="numeric" pattern="\d{1,2}/\d{1,2}/25\d{2}" maxlength="10" placeholder="วว/ดด/ปปปป" autocomplete="off" aria-describedby="visit-help" data-t3-msg-format="วันที่ต้องเป็น วัน/เดือน/ปี พ.ศ. เช่น 16/05/2568">
+                    <button type="button" class="t3-inset__btn" aria-label="เปิดปฏิทิน"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-calendar-days"></use></svg></button>
+                  </div>
+                  <p class="t3-help" id="visit-help">ปี พ.ศ. เช่น 16/05/2568</p>
+                </div>
+                <div class="t3-field">
+                  <label class="t3-label" for="slot">ช่วงเวลา</label>
+                  <select class="t3-input" id="slot" name="slot">
+                    <option>เวลาใดก็ได้</option>
+                    <option>ช่วงเช้า 09:00–12:00 น.</option>
+                    <option>ช่วงบ่าย 13:00–16:30 น.</option>
+                  </select>
+                </div>
+                <div class="t3-field t3-field--wide">
+                  <label class="t3-check"><input class="t3-tick" type="checkbox" name="notify" value="1" checked>ส่งอีเมลบอกฉันเมื่อสถานะเปลี่ยน</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="t3-actionbar">
+            <span class="t3-actionbar__note">ยังไม่ได้บันทึก</span>
+            <a class="t3-btn t3-btn--ghost" href="list.html">ยกเลิก</a>
+            <button type="button" class="t3-btn t3-btn--line" data-t3-demo="บันทึกร่างแล้ว (ตัวอย่าง)"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-save"></use></svg>บันทึกร่าง</button>
+            <button type="submit" class="t3-btn t3-btn--primary"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-send"></use></svg>ส่งใบแจ้งซ่อม</button>
+          </div>
+        </div>
+
+        <aside class="t3-side__aside t3-side__aside--stick" aria-label="คำแนะนำ">
+          <section class="t3-card" aria-labelledby="next-title">
+            <div class="t3-card__head"><h2 class="t3-card__title" id="next-title">หลังส่งแล้ว</h2></div>
+            <div class="t3-card__body">
+              <ol class="t3-next">
+                <li>ผู้จัดการมอบหมายช่างภายใน 1 ชั่วโมงทำการ</li>
+                <li>ช่างโทรนัดตามวันและเวลาที่คุณสะดวก</li>
+                <li>ดูความคืบหน้าได้ที่ <a class="t3-link" href="list.html">รายการแจ้งซ่อม</a></li>
+              </ol>
+            </div>
+          </section>
+          <div class="t3-note t3-note--danger">
+            <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-triangle-alert"></use></svg>
+            <div><b>ถ้าเป็นอันตราย โทร 1150 ทันที</b><p>เช่น มีกลิ่นไหม้ ไฟช็อต หรือน้ำรั่วใกล้ปลั๊กไฟ ไม่ต้องกรอกแบบฟอร์มก่อน</p></div>
+          </div>
+        </aside>
+      </form>
+
+    </main>
+
+    <footer class="t3-footer">
+      <span>SMMS เวอร์ชัน 1.0.0 (MVP) · Smart Maintenance &amp; Asset Service Management System · ต้นแบบ HTML ข้อมูลทั้งหมดเป็นตัวอย่าง</span>
+      <span>© 2568 บริษัท ตัวอย่าง จำกัด</span>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

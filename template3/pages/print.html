@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พิมพ์ใบแจ้งซ่อม SR-202505-0098 | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 3 : print.html (one A4 sheet to sign: the request of detail.html)
+
+  Black on white in both themes. The bar at the top does not print. On a narrow screen
+  the sheet shrinks to fit (data-t3-fit); the printed size does not change.
+
+  header.t3-printbar           back, title, theme, print (data-t3-print)
+  article.t3-paper             one sheet. A second one: another .t3-paper with
+                               style="break-before:page"
+    --t3-doc-font --t3-doc-size  typeface and base size, everything else is in em.
+                               For the official typeface installed on the PC:
+                               style="--t3-doc-font:'TH Sarabun New';--t3-doc-size:18px"
+    .t3-doc-check              a box to tick
+    .t3-doc-line               a dotted line to write on
+  SAMPLE data. Dates on paper: dd/mm/yyyy of the Buddhist era.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t3-ui.css">
+<script src="../assets/t3-ui.js"></script>
+</head>
+<body class="t3-body">
+<header class="t3-printbar">
+  <a class="t3-iconbtn" href="detail.html" aria-label="กลับไปใบแจ้งซ่อม" title="กลับไปใบแจ้งซ่อม"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-left"></use></svg></a>
+  <p class="t3-printbar__text"><span class="t3-printbar__title">ใบแจ้งซ่อม SR-202505-0098</span><span class="t3-printbar__note">กระดาษ A4 แนวตั้ง</span></p>
+  <button type="button" class="t3-iconbtn t3-theme-toggle" data-t3-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
+    <svg class="t3-ic t3-ic--sun" aria-hidden="true"><use href="#t3-i-sun"></use></svg>
+    <svg class="t3-ic t3-ic--moon" aria-hidden="true"><use href="#t3-i-moon"></use></svg>
+  </button>
+  <button type="button" class="t3-btn t3-btn--primary" data-t3-print><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-printer"></use></svg>พิมพ์</button>
+</header>
+
+<main class="t3-desk" id="t3-main">
+  <article class="t3-paper" data-t3-fit>
+    <header class="t3-doc-head">
+      <div class="t3-doc-org"><span class="t3-logo"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wrench"></use></svg></span><p><b>บริษัท ตัวอย่าง จำกัด</b><small>ฝ่ายอาคารและซ่อมบำรุง โทรภายใน 1150</small></p></div>
+      <div class="t3-doc-title"><h1>ใบแจ้งซ่อม</h1><b>SR-202505-0098</b></div>
+    </header>
+
+    <dl class="t3-doc-meta">
+      <div><dt>วันที่แจ้ง</dt><dd>08/05/2568 09:12 น.</dd></div>
+      <div><dt>กำหนดเสร็จ</dt><dd>13/05/2568</dd></div>
+      <div><dt>ความเร่งด่วน</dt><dd>ปกติ</dd></div>
+      <div><dt>สถานะวันที่พิมพ์</dt><dd>กำลังดำเนินการ</dd></div>
+    </dl>
+
+    <section>
+      <h2 class="t3-doc-h">1. ผู้แจ้งและสถานที่</h2>
+      <dl class="t3-doc-grid">
+        <div><dt>ผู้แจ้ง</dt><dd>สุภาวดี สิทธิ์</dd></div>
+        <div><dt>หน่วยงาน</dt><dd>สำนักงานกลาง</dd></div>
+        <div><dt>สถานที่</dt><dd>อาคาร A ชั้น 3 ห้อง 301</dd></div>
+        <div><dt>เบอร์ภายใน</dt><dd>2301</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="t3-doc-h">2. ครุภัณฑ์และอาการ</h2>
+      <dl class="t3-doc-grid">
+        <div><dt>เลขครุภัณฑ์</dt><dd>4120-002-0031</dd></div>
+        <div><dt>รายการ</dt><dd>เครื่องปรับอากาศ 24,000 BTU</dd></div>
+        <div class="t3-doc-grid__wide"><dt>อาการ</dt><dd>เปิดเครื่องแล้วมีแต่ลม ตั้งไว้ 20 องศาก็ยังร้อน มีเสียงดังเป็นช่วง ๆ จากเครื่องด้านนอก เริ่มเป็นตั้งแต่บ่ายวันพุธ</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="t3-doc-h">3. การดำเนินงาน</h2>
+      <table class="t3-doc-table">
+        <thead><tr><th scope="col" style="width:23%">วันและเวลา</th><th scope="col">สิ่งที่ทำ</th><th scope="col" style="width:21%">ผู้บันทึก</th></tr></thead>
+        <tbody>
+          <tr><td>08/05/2568 10:30 น.</td><td>มอบหมายให้ วีระ ช่างดี</td><td>สมชาย ใจดี</td></tr>
+          <tr><td>09/05/2568 13:20 น.</td><td>ตรวจแล้วคอมเพรสเซอร์เสีย น้ำยาไม่รั่ว ต้องเปลี่ยนอะไหล่</td><td>วีระ ช่างดี</td></tr>
+          <tr><td>15/05/2568 08:42 น.</td><td>สั่งคอมเพรสเซอร์แล้ว ร้านจะส่งวันที่ 16/05/2568</td><td>วีระ ช่างดี</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="t3-doc-h">4. ผลการซ่อม <small>ช่างกรอกเมื่อทำเสร็จ</small></h2>
+      <p class="t3-doc-checks"><span class="t3-doc-check">ซ่อมเสร็จ ใช้งานได้ตามปกติ</span><span class="t3-doc-check">ซ่อมไม่ได้ เสนอเปลี่ยนเครื่องหรือจำหน่าย</span></p>
+      <div class="t3-doc-line"></div>
+      <div class="t3-doc-line"></div>
+      <div class="t3-doc-line" style="margin-bottom:1em"></div>
+      <table class="t3-doc-table">
+        <thead><tr><th scope="col">อะไหล่ที่ใช้</th><th scope="col" style="width:16%">จำนวน</th><th scope="col" style="width:22%">ราคา (บาท)</th></tr></thead>
+        <tbody>
+          <tr><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="t3-doc-sign">
+      <div><i></i>( วีระ ช่างดี )<small>ช่างผู้ซ่อม</small><small>วันที่ ........ / ........ / ............</small></div>
+      <div><i></i>( สุภาวดี สิทธิ์ )<small>ผู้แจ้งรับงานคืน</small><small>วันที่ ........ / ........ / ............</small></div>
+      <div><i></i>( สมชาย ใจดี )<small>ผู้จัดการ</small><small>วันที่ ........ / ........ / ............</small></div>
+    </section>
+
+    <footer class="t3-doc-foot"><span>พิมพ์จาก SMMS เมื่อ 15/05/2568 10:24 น. โดย สมชาย ใจดี</span><span>แบบฟอร์ม MT-F01 หน้า 1/1</span></footer>
+  </article>
+</main>
+</body>
+</html>

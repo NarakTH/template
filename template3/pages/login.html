@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เข้าสู่ระบบ | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 3 : login.html (no menu)
+
+  main.t3-login
+    div.t3-login__intro        blue half: brand, one sentence, hotline. Below 900px only
+                               the brand stays, as a band at the top.
+    div.t3-login__side         theme button + form
+  dialog#dlg-forgot            whom to ask for a new password
+
+  DEMO ONLY: data-t3-next opens dashboard.html after both fields are filled in; what is
+  typed is not read or sent. A real form has method="post" + action + CSRF token and
+  shows one message for a wrong name or password (.t3-note--danger above the fields).
+  The SSO button is a link to the address the identity provider gives you.
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t3-ui.css">
+<script src="../assets/t3-ui.js"></script>
+</head>
+<body class="t3-body">
+<main class="t3-login" id="t3-main">
+  <div class="t3-login__intro">
+    <p class="t3-brand">
+      <span class="t3-logo"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wrench"></use></svg></span>
+      <span><b class="t3-brand__name">SMMS</b><span class="t3-brand__tag">ระบบแจ้งซ่อมและดูแลครุภัณฑ์</span></span>
+    </p>
+    <div class="t3-login__text">
+      <p class="t3-login__headline">แจ้งซ่อมแล้วรู้ว่าใครดูแล<br>และจะเสร็จเมื่อไร</p>
+      <p class="t3-login__lead">เข้าสู่ระบบเพื่อแจ้งซ่อม ติดตามงาน และดูประวัติครุภัณฑ์</p>
+    </div>
+    <p class="t3-login__foot">มีเหตุอันตราย เช่น ไฟช็อตหรือกลิ่นไหม้ โทร <b>1150</b> ได้เลยโดยไม่ต้องเข้าสู่ระบบ</p>
+  </div>
+
+  <div class="t3-login__side">
+    <button type="button" class="t3-iconbtn t3-theme-toggle t3-login__toggle" data-t3-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
+      <svg class="t3-ic t3-ic--sun" aria-hidden="true"><use href="#t3-i-sun"></use></svg>
+      <svg class="t3-ic t3-ic--moon" aria-hidden="true"><use href="#t3-i-moon"></use></svg>
+    </button>
+
+    <form class="t3-login__form" novalidate data-t3-validate data-t3-next="dashboard.html" aria-labelledby="login-title">
+      <div>
+        <h1 class="t3-login__title" id="login-title">เข้าสู่ระบบ</h1>
+        <p class="t3-login__sub">ใช้ชื่อผู้ใช้เดียวกับคอมพิวเตอร์ที่ทำงาน</p>
+      </div>
+      <div class="t3-field">
+        <label class="t3-label" for="user">ชื่อผู้ใช้</label>
+        <input class="t3-input" type="text" id="user" name="user" required autocomplete="username" autocapitalize="none" spellcheck="false">
+      </div>
+      <div class="t3-field">
+        <label class="t3-label" for="pass">รหัสผ่าน</label>
+        <div class="t3-inset">
+          <input class="t3-input" type="password" id="pass" name="pass" required autocomplete="current-password">
+          <button type="button" class="t3-inset__btn" data-t3-reveal="pass" aria-pressed="false" aria-label="แสดงรหัสผ่าน" title="แสดงรหัสผ่าน"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-eye"></use></svg></button>
+        </div>
+      </div>
+      <div class="t3-login__row">
+        <label class="t3-check"><input class="t3-tick" type="checkbox" name="remember" value="1">จำชื่อผู้ใช้ไว้</label>
+        <button type="button" class="t3-link" data-t3-open="dlg-forgot">ลืมรหัสผ่าน</button>
+      </div>
+      <button type="submit" class="t3-btn t3-btn--primary t3-btn--block"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-log-in"></use></svg>เข้าสู่ระบบ</button>
+      <p class="t3-or">หรือ</p>
+      <a class="t3-btn t3-btn--line t3-btn--block" href="dashboard.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-shield-check"></use></svg>ใช้บัญชีองค์กร (SSO)</a>
+    </form>
+  </div>
+</main>
+
+<dialog class="t3-dialog t3-dialog--sm" id="dlg-forgot" aria-labelledby="dlg-forgot-title">
+  <div class="t3-dialog__head"><h2 class="t3-dialog__title" id="dlg-forgot-title">ขอตั้งรหัสผ่านใหม่</h2></div>
+  <div class="t3-dialog__body"><p>โทรหาฝ่ายไอทีที่เบอร์ภายใน 1150 แล้วบอกชื่อผู้ใช้ของคุณ เจ้าหน้าที่จะตั้งรหัสผ่านชั่วคราวให้</p></div>
+  <div class="t3-dialog__foot"><button type="button" class="t3-btn t3-btn--line" data-t3-close autofocus>ปิด</button></div>
+</dialog>
+</body>
+</html>

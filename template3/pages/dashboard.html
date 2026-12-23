@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>แดชบอร์ดภาพรวม | SMMS แจ้งซ่อม</title>
 <!-- =========================================================================
-  Template 3 (preview) : dashboard.html
+  Template 3 : dashboard.html (APP SHELL + overview)
 
   A redesign of template1/pages/dashboard.html: same system (SMMS แจ้งซ่อม),
   same sample figures, calmer look. All numbers, names and dates are SAMPLE
@@ -22,6 +22,11 @@
 
   Shell: a.t3-skip-link, div.t3-app > aside.t3-sidebar + div.t3-main
          (header.t3-topbar, main.t3-content, footer.t3-footer)
+         The same on dashboard, list, form, detail and starter; per page change
+         aria-current in the sidebar, the h1 and the line under it. In a real
+         system the sidebar + topbar are one include and the footer another.
+         A menu item without a page of its own opens starter.html?menu=key.
+  The buttons above the follow-up table filter its rows (data-t3-list).
   Demo only: elements with data-t3-demo show a toast; remove in a real system.
   Assets: ../assets/t3-ui.css + ../assets/t3-ui.js (window.T3). No page CSS/JS.
 ========================================================================== -->
@@ -50,25 +55,25 @@
       <nav class="t3-nav" aria-label="เมนูหลัก">
         <p class="t3-nav__section">เมนูหลัก</p>
         <a class="t3-nav__item" href="dashboard.html" aria-current="page"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-layout-dashboard"></use></svg><span class="t3-nav__label">แดชบอร์ดภาพรวม</span></a>
-        <a class="t3-nav__item" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wrench"></use></svg><span class="t3-nav__label">แจ้งซ่อมใหม่</span></a>
-        <a class="t3-nav__item" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-clipboard-list"></use></svg><span class="t3-nav__label">รายการแจ้งซ่อม</span><span class="t3-nav__count">9<span class="t3-sr-only"> รายการเกินกำหนด</span></span></a>
-        <a class="t3-nav__item" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-package"></use></svg><span class="t3-nav__label">ครุภัณฑ์ / สินทรัพย์</span></a>
-        <a class="t3-nav__item" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-user-check"></use></svg><span class="t3-nav__label">งานของฉัน</span></a>
-        <a class="t3-nav__item" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-calendar-days"></use></svg><span class="t3-nav__label">ปฏิทินงาน</span></a>
-        <a class="t3-nav__item" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chart-column"></use></svg><span class="t3-nav__label">รายงาน</span></a>
+        <a class="t3-nav__item" href="form.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wrench"></use></svg><span class="t3-nav__label">แจ้งซ่อมใหม่</span></a>
+        <a class="t3-nav__item" href="list.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-clipboard-list"></use></svg><span class="t3-nav__label">รายการแจ้งซ่อม</span><span class="t3-nav__count">9<span class="t3-sr-only"> รายการเกินกำหนด</span></span></a>
+        <a class="t3-nav__item" href="starter.html?menu=assets"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-package"></use></svg><span class="t3-nav__label">ครุภัณฑ์ / สินทรัพย์</span></a>
+        <a class="t3-nav__item" href="starter.html?menu=mine"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-user-check"></use></svg><span class="t3-nav__label">งานของฉัน</span></a>
+        <a class="t3-nav__item" href="starter.html?menu=calendar"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-calendar-days"></use></svg><span class="t3-nav__label">ปฏิทินงาน</span></a>
+        <a class="t3-nav__item" href="starter.html?menu=reports"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chart-column"></use></svg><span class="t3-nav__label">รายงาน</span></a>
 
         <p class="t3-nav__section">ระบบ</p>
-        <a class="t3-nav__item" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-database"></use></svg><span class="t3-nav__label">ข้อมูลหลัก</span></a>
+        <a class="t3-nav__item" href="starter.html?menu=master"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-database"></use></svg><span class="t3-nav__label">ข้อมูลหลัก</span></a>
         <div class="t3-nav__group">
           <button type="button" class="t3-nav__item t3-nav__toggle" aria-expanded="false" aria-controls="t3-nav-settings"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-settings"></use></svg><span class="t3-nav__label">ตั้งค่า</span><svg class="t3-ic t3-nav__chev" aria-hidden="true"><use href="#t3-i-chevron-down"></use></svg></button>
           <div class="t3-nav__sub" id="t3-nav-settings" hidden>
-            <a class="t3-nav__item t3-nav__subitem" href="#" data-t3-demo>ตั้งค่าบริษัท</a>
-            <a class="t3-nav__item t3-nav__subitem" href="#" data-t3-demo>ตั้งค่าระบบ</a>
-            <a class="t3-nav__item t3-nav__subitem" href="#" data-t3-demo>ผู้ใช้งานและสิทธิ์</a>
-            <a class="t3-nav__item t3-nav__subitem" href="#" data-t3-demo>บันทึกการใช้งาน</a>
+            <a class="t3-nav__item t3-nav__subitem" href="starter.html?menu=company">ตั้งค่าบริษัท</a>
+            <a class="t3-nav__item t3-nav__subitem" href="starter.html?menu=system">ตั้งค่าระบบ</a>
+            <a class="t3-nav__item t3-nav__subitem" href="starter.html?menu=users">ผู้ใช้งานและสิทธิ์</a>
+            <a class="t3-nav__item t3-nav__subitem" href="starter.html?menu=audit">บันทึกการใช้งาน</a>
           </div>
         </div>
-        <a class="t3-nav__item" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-layout-grid"></use></svg><span class="t3-nav__label">คลังคอมโพเนนต์ (UI Kit)</span></a>
+        <a class="t3-nav__item" href="starter.html?menu=ui-kit"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-layout-grid"></use></svg><span class="t3-nav__label">คลังคอมโพเนนต์ (UI Kit)</span></a>
       </nav>
     </div>
 
@@ -91,12 +96,11 @@
         <h1 class="t3-topbar__title">แดชบอร์ดภาพรวม</h1>
         <p class="t3-topbar__sub">ระบบบริหารจัดการงานแจ้งซ่อมและบำรุงรักษาพัสดุครุภัณฑ์องค์กร</p>
       </div>
-      <label class="t3-search">
-        <span class="t3-sr-only">ค้นหา</span>
+      <form class="t3-search" role="search" action="list.html" method="get">
         <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-search"></use></svg>
-        <input type="search" name="q" placeholder="ค้นหาใบแจ้งซ่อม ครุภัณฑ์ สถานที่ ผู้แจ้ง…" autocomplete="off">
+        <input type="search" name="q" aria-label="ค้นหาใบแจ้งซ่อม" placeholder="ค้นหาเลขที่ เรื่อง ผู้แจ้ง หน่วยงาน" autocomplete="off">
         <kbd class="t3-kbd">Ctrl K</kbd>
-      </label>
+      </form>
       <button type="button" class="t3-iconbtn t3-theme-toggle" data-t3-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
         <svg class="t3-ic t3-ic--sun" aria-hidden="true"><use href="#t3-i-sun"></use></svg>
         <svg class="t3-ic t3-ic--moon" aria-hidden="true"><use href="#t3-i-moon"></use></svg>
@@ -109,21 +113,21 @@
         <div class="t3-popover" id="t3-notif" hidden>
           <div class="t3-popover__head">
             <h2 class="t3-popover__title">การแจ้งเตือน</h2>
-            <button type="button" class="t3-link" data-t3-demo>อ่านทั้งหมดแล้ว</button>
+            <button type="button" class="t3-link" data-t3-demo="ทำเครื่องหมายว่าอ่านแล้ว (ตัวอย่าง)">อ่านทั้งหมดแล้ว</button>
           </div>
           <ul class="t3-feed t3-popover__body">
             <li><span class="t3-feed__icon t3-feed__icon--danger"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-triangle-alert"></use></svg></span>
-              <span class="t3-feed__body"><a class="t3-feed__text" href="#followup">มีงานค้างเกินกำหนด 9 รายการ</a><span class="t3-feed__time">15/05/2568 09:00</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="list.html?status=late">มีงานค้างเกินกำหนด 9 รายการ</a><span class="t3-feed__time">15/05/2568 09:00</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
             <li><span class="t3-feed__icon t3-feed__icon--warning"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wind"></use></svg></span>
-              <span class="t3-feed__body"><a class="t3-feed__text" href="#" data-t3-demo>SR-202505-0152 เครื่องปรับอากาศ ชั้น 3 รออะไหล่ (คอมเพรสเซอร์)</a><span class="t3-feed__time">15/05/2568 08:42</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="detail.html">SR-202505-0098 เครื่องปรับอากาศ ชั้น 3 รออะไหล่ (คอมเพรสเซอร์)</a><span class="t3-feed__time">15/05/2568 08:42</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
             <li><span class="t3-feed__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-inbox"></use></svg></span>
-              <span class="t3-feed__body"><a class="t3-feed__text" href="#" data-t3-demo>มีใบแจ้งซ่อมใหม่ 4 รายการ รอมอบหมายช่าง</a><span class="t3-feed__time">14/05/2568 16:30</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="list.html?status=pending">มีใบแจ้งซ่อมใหม่ 4 รายการ รอมอบหมายช่าง</a><span class="t3-feed__time">14/05/2568 16:30</span></span><span class="t3-feed__unread" aria-label="ยังไม่อ่าน"></span></li>
             <li><span class="t3-feed__icon t3-feed__icon--success"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-circle-check"></use></svg></span>
-              <span class="t3-feed__body"><a class="t3-feed__text" href="#" data-t3-demo>ปิดงาน SR-202505-0147 แล้ว รอผู้แจ้งประเมินความพึงพอใจ</a><span class="t3-feed__time">13/05/2568 14:05</span></span></li>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="detail.html">ปิดงาน SR-202505-0147 แล้ว รอผู้แจ้งประเมินความพึงพอใจ</a><span class="t3-feed__time">13/05/2568 14:05</span></span></li>
             <li><span class="t3-feed__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-calendar-days"></use></svg></span>
-              <span class="t3-feed__body"><a class="t3-feed__text" href="#" data-t3-demo>ครุภัณฑ์ 6 รายการถึงรอบบำรุงรักษา (PM) ภายในสัปดาห์นี้</a><span class="t3-feed__time">12/05/2568 10:15</span></span></li>
+              <span class="t3-feed__body"><a class="t3-feed__text" href="starter.html?menu=calendar">ครุภัณฑ์ 6 รายการถึงรอบบำรุงรักษา (PM) ภายในสัปดาห์นี้</a><span class="t3-feed__time">12/05/2568 10:15</span></span></li>
           </ul>
-          <div class="t3-popover__foot"><a class="t3-link" href="#" data-t3-demo>ดูการแจ้งเตือนทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a></div>
+          <div class="t3-popover__foot"><a class="t3-link" href="starter.html?menu=notifications" data-t3-page="การแจ้งเตือน">ดูการแจ้งเตือนทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a></div>
         </div>
       </div>
 
@@ -137,11 +141,11 @@
         </button>
         <div class="t3-popover t3-menu" id="t3-user-menu" role="menu" aria-label="เมนูผู้ใช้" hidden>
           <div class="t3-menu__head" role="none"><span class="t3-user__name">สมชาย ใจดี</span><span class="t3-user__role">somchai.j@example.go.th</span></div>
-          <a class="t3-menu__item" role="menuitem" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-user"></use></svg>ข้อมูลส่วนตัว</a>
-          <a class="t3-menu__item" role="menuitem" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-key"></use></svg>เปลี่ยนรหัสผ่าน</a>
+          <a class="t3-menu__item" role="menuitem" href="starter.html?menu=profile"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-user"></use></svg>ข้อมูลส่วนตัว</a>
+          <a class="t3-menu__item" role="menuitem" href="starter.html?menu=password"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-key"></use></svg>เปลี่ยนรหัสผ่าน</a>
           <hr class="t3-menu__sep">
           <!-- Real system: logout is a POST form with the CSRF token -->
-          <a class="t3-menu__item t3-menu__item--danger" role="menuitem" href="#" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-log-out"></use></svg>ออกจากระบบ</a>
+          <a class="t3-menu__item t3-menu__item--danger" role="menuitem" href="login.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-log-out"></use></svg>ออกจากระบบ</a>
         </div>
       </div>
     </header>
@@ -155,7 +159,7 @@
           <h2 class="t3-hero__title">สวัสดี คุณสมชาย</h2>
           <p class="t3-hero__lead">วันนี้มี <span class="t3-nowrap"><b>17 งาน</b>ที่ต้องติดตาม</span> โดย <span class="t3-nowrap"><b>9 งาน</b>เกินกำหนดแล้ว</span> และมี<span class="t3-nowrap">ใบแจ้งซ่อมใหม่ <b>4 รายการ</b></span><span class="t3-nowrap">รอมอบหมายช่าง</span></p>
           <div class="t3-hero__actions">
-            <button type="button" class="t3-btn t3-btn--white" data-t3-demo><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-plus"></use></svg>แจ้งซ่อมใหม่</button>
+            <a class="t3-btn t3-btn--white" href="form.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-plus"></use></svg>แจ้งซ่อมใหม่</a>
             <a class="t3-btn t3-btn--glass" href="#followup">ดูงานที่ต้องติดตาม<svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a>
           </div>
         </div>
@@ -281,7 +285,7 @@
 
       <!-- ===== ROW B: follow-up table + quick actions / alerts ===== -->
       <div class="t3-grid">
-        <section class="t3-card t3-col-8 t3-col-lg-12" id="followup" aria-labelledby="fu-title">
+        <section class="t3-card t3-col-8 t3-col-lg-12" id="followup" aria-labelledby="fu-title" data-t3-list>
           <div class="t3-card__head">
             <div class="t3-card__titles">
               <h2 class="t3-card__title" id="fu-title">งานที่ต้องติดตามวันนี้ <span class="t3-badge">17</span></h2>
@@ -289,9 +293,9 @@
             </div>
             <div class="t3-card__tools">
               <div class="t3-seg" data-t3-pressed-group role="group" aria-label="กรองงานที่ต้องติดตาม">
-                <button type="button" class="t3-seg__btn" aria-pressed="true">ทั้งหมด <span class="t3-seg__count">17</span></button>
-                <button type="button" class="t3-seg__btn" aria-pressed="false">เกินกำหนด <span class="t3-seg__count">9</span></button>
-                <button type="button" class="t3-seg__btn" aria-pressed="false">ครบกำหนดวันนี้ <span class="t3-seg__count">8</span></button>
+                <button type="button" class="t3-seg__btn" aria-pressed="true" data-t3-filter="">ทั้งหมด <span class="t3-seg__count">17</span></button>
+                <button type="button" class="t3-seg__btn" aria-pressed="false" data-t3-filter="late">เกินกำหนด <span class="t3-seg__count">9</span></button>
+                <button type="button" class="t3-seg__btn" aria-pressed="false" data-t3-filter="today">ครบกำหนดวันนี้ <span class="t3-seg__count">8</span></button>
               </div>
             </div>
           </div>
@@ -302,55 +306,55 @@
                   <tr><th scope="col">เลขที่</th><th scope="col">เรื่อง / ผู้แจ้ง</th><th scope="col">กำหนดเสร็จ</th><th scope="col">สถานะ</th><th scope="col"><span class="t3-sr-only">เปิดดู</span></th></tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td><a class="t3-id" href="#" data-t3-demo>SR-202505-0098</a></td>
+                  <tr data-t3-row="late">
+                    <td><a class="t3-id" href="detail.html">SR-202505-0098</a></td>
                     <td><div class="t3-item"><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wind"></use></svg></span><span><span class="t3-item__title">เครื่องปรับอากาศ ชั้น 3 ไม่เย็น</span><span class="t3-item__sub">สุภาวดี สิทธิ์ · สำนักงานกลาง</span></span></div></td>
                     <td><span class="t3-due t3-due--late"><span class="t3-due__flag">เกินกำหนด 2 วัน</span><span class="t3-due__date">13/05/2568</span></span></td>
                     <td><span class="t3-pill t3-pill--progress">กำลังดำเนินการ</span></td>
-                    <td><a class="t3-rowbtn" href="#" data-t3-demo aria-label="เปิดดู SR-202505-0098"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
+                    <td><a class="t3-rowbtn" href="detail.html" aria-label="เปิดดู SR-202505-0098"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
                   </tr>
-                  <tr>
-                    <td><a class="t3-id" href="#" data-t3-demo>SR-202505-0107</a></td>
+                  <tr data-t3-row="late">
+                    <td><a class="t3-id" href="detail.html">SR-202505-0107</a></td>
                     <td><div class="t3-item"><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-printer"></use></svg></span><span><span class="t3-item__title">เครื่องพิมพ์ กระดาษติด</span><span class="t3-item__sub">เอกชัย นามวง · ฝ่ายบัญชี</span></span></div></td>
                     <td><span class="t3-due t3-due--late"><span class="t3-due__flag">เกินกำหนด 1 วัน</span><span class="t3-due__date">14/05/2568</span></span></td>
                     <td><span class="t3-pill t3-pill--pending">รอดำเนินการ</span></td>
-                    <td><a class="t3-rowbtn" href="#" data-t3-demo aria-label="เปิดดู SR-202505-0107"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
+                    <td><a class="t3-rowbtn" href="detail.html" aria-label="เปิดดู SR-202505-0107"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
                   </tr>
-                  <tr>
-                    <td><a class="t3-id" href="#" data-t3-demo>SR-202505-0115</a></td>
+                  <tr data-t3-row="today">
+                    <td><a class="t3-id" href="detail.html">SR-202505-0115</a></td>
                     <td><div class="t3-item"><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-laptop"></use></svg></span><span><span class="t3-item__title">Notebook จอดับ</span><span class="t3-item__sub">ธนพล รุ่งเรือง · ฝ่ายไอที</span></span></div></td>
                     <td><span class="t3-due t3-due--today"><span class="t3-due__flag">ครบกำหนดวันนี้</span><span class="t3-due__date">15/05/2568</span></span></td>
                     <td><span class="t3-pill t3-pill--pending">รอดำเนินการ</span></td>
-                    <td><a class="t3-rowbtn" href="#" data-t3-demo aria-label="เปิดดู SR-202505-0115"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
+                    <td><a class="t3-rowbtn" href="detail.html" aria-label="เปิดดู SR-202505-0115"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
                   </tr>
-                  <tr>
-                    <td><a class="t3-id" href="#" data-t3-demo>SR-202505-0116</a></td>
+                  <tr data-t3-row="today">
+                    <td><a class="t3-id" href="detail.html">SR-202505-0116</a></td>
                     <td><div class="t3-item"><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-monitor"></use></svg></span><span><span class="t3-item__title">คอมพิวเตอร์ เปิดไม่ติด</span><span class="t3-item__sub">วิทยา ทองแก้ว · ฝ่ายบุคคล</span></span></div></td>
                     <td><span class="t3-due t3-due--today"><span class="t3-due__flag">ครบกำหนดวันนี้</span><span class="t3-due__date">15/05/2568</span></span></td>
                     <td><span class="t3-pill t3-pill--pending">รอดำเนินการ</span></td>
-                    <td><a class="t3-rowbtn" href="#" data-t3-demo aria-label="เปิดดู SR-202505-0116"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
+                    <td><a class="t3-rowbtn" href="detail.html" aria-label="เปิดดู SR-202505-0116"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
                   </tr>
-                  <tr>
-                    <td><a class="t3-id" href="#" data-t3-demo>SR-202505-0123</a></td>
+                  <tr data-t3-row="today">
+                    <td><a class="t3-id" href="detail.html">SR-202505-0123</a></td>
                     <td><div class="t3-item"><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-zap"></use></svg></span><span><span class="t3-item__title">ไฟห้องประชุม ไม่ติด</span><span class="t3-item__sub">กัลยา แสงดี · สำนักงานกลาง</span></span></div></td>
                     <td><span class="t3-due t3-due--today"><span class="t3-due__flag">ครบกำหนดวันนี้</span><span class="t3-due__date">15/05/2568</span></span></td>
                     <td><span class="t3-pill t3-pill--progress">กำลังดำเนินการ</span></td>
-                    <td><a class="t3-rowbtn" href="#" data-t3-demo aria-label="เปิดดู SR-202505-0123"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
+                    <td><a class="t3-rowbtn" href="detail.html" aria-label="เปิดดู SR-202505-0123"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
                   </tr>
-                  <tr>
-                    <td><a class="t3-id" href="#" data-t3-demo>SR-202505-0125</a></td>
+                  <tr data-t3-row="today">
+                    <td><a class="t3-id" href="detail.html">SR-202505-0125</a></td>
                     <td><div class="t3-item"><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-armchair"></use></svg></span><span><span class="t3-item__title">เก้าอี้สำนักงาน ล้อชำรุด</span><span class="t3-item__sub">ชนกานต์ มีศรี · ฝ่ายการตลาด</span></span></div></td>
                     <td><span class="t3-due t3-due--today"><span class="t3-due__flag">ครบกำหนดวันนี้</span><span class="t3-due__date">15/05/2568</span></span></td>
                     <td><span class="t3-pill t3-pill--pending">รอดำเนินการ</span></td>
-                    <td><a class="t3-rowbtn" href="#" data-t3-demo aria-label="เปิดดู SR-202505-0125"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
+                    <td><a class="t3-rowbtn" href="detail.html" aria-label="เปิดดู SR-202505-0125"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chevron-right"></use></svg></a></td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
           <div class="t3-card__foot">
-            <span>แสดง 6 จาก 17 รายการ</span>
-            <a class="t3-link" href="#" data-t3-demo>ดูทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a>
+            <span>แสดง <span data-t3-shown>6</span> จาก 17 รายการ</span>
+            <a class="t3-link" href="list.html">ดูทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a>
           </div>
         </section>
 
@@ -361,22 +365,22 @@
             </div>
             <div class="t3-card__body">
               <div class="t3-quick">
-                <button type="button" class="t3-quick__item t3-quick__item--primary" data-t3-demo>
+                <a class="t3-quick__item t3-quick__item--primary" href="form.html">
                   <span class="t3-quick__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-plus"></use></svg></span>
                   <span><span class="t3-quick__title">แจ้งซ่อมใหม่</span><span class="t3-quick__sub">สร้างคำขอแจ้งซ่อม</span></span>
-                </button>
-                <button type="button" class="t3-quick__item" data-t3-demo>
+                </a>
+                <a class="t3-quick__item" href="starter.html?menu=assets">
                   <span class="t3-quick__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-scan-line"></use></svg></span>
                   <span><span class="t3-quick__title">ค้นหาครุภัณฑ์</span><span class="t3-quick__sub">สแกนหรือค้นหาสินทรัพย์</span></span>
-                </button>
-                <button type="button" class="t3-quick__item" data-t3-demo>
+                </a>
+                <a class="t3-quick__item" href="print.html">
                   <span class="t3-quick__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-printer"></use></svg></span>
                   <span><span class="t3-quick__title">พิมพ์ใบแจ้งซ่อม</span><span class="t3-quick__sub">พิมพ์ หรือบันทึก PDF</span></span>
-                </button>
-                <button type="button" class="t3-quick__item" data-t3-demo>
+                </a>
+                <a class="t3-quick__item" href="starter.html?menu=reports">
                   <span class="t3-quick__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-chart-column"></use></svg></span>
                   <span><span class="t3-quick__title">ดูรายงาน</span><span class="t3-quick__sub">สรุปผลการซ่อมบำรุง</span></span>
-                </button>
+                </a>
               </div>
             </div>
           </section>
@@ -384,7 +388,7 @@
           <section class="t3-card" aria-labelledby="notes-title">
             <div class="t3-card__head">
               <div class="t3-card__titles"><h2 class="t3-card__title" id="notes-title">แจ้งเตือน</h2></div>
-              <div class="t3-card__tools"><a class="t3-link" href="#" data-t3-demo>ดูทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a></div>
+              <div class="t3-card__tools"><a class="t3-link" href="starter.html?menu=notifications">ดูทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a></div>
             </div>
             <div class="t3-card__body">
               <ul class="t3-feed">
@@ -452,28 +456,28 @@
         <section class="t3-card t3-col-4 t3-col-md-12" aria-labelledby="recent-title">
           <div class="t3-card__head">
             <div class="t3-card__titles"><h2 class="t3-card__title" id="recent-title">งานล่าสุด</h2></div>
-            <div class="t3-card__tools"><a class="t3-link" href="#" data-t3-demo>ดูทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a></div>
+            <div class="t3-card__tools"><a class="t3-link" href="list.html">ดูทั้งหมด <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-right"></use></svg></a></div>
           </div>
           <div class="t3-card__body">
             <ul class="t3-list">
               <li><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wind"></use></svg></span>
-                <a class="t3-list__title" href="#" data-t3-demo>เครื่องปรับอากาศ ชั้น 3</a>
+                <a class="t3-list__title" href="detail.html">เครื่องปรับอากาศ ชั้น 3</a>
                 <span class="t3-pill t3-pill--pending">รอดำเนินการ</span>
                 <span class="t3-list__meta">SR-202505-0152 · 15/05/2568</span></li>
               <li><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-monitor"></use></svg></span>
-                <a class="t3-list__title" href="#" data-t3-demo>คอมพิวเตอร์</a>
+                <a class="t3-list__title" href="detail.html">คอมพิวเตอร์</a>
                 <span class="t3-pill t3-pill--progress">กำลังดำเนินการ</span>
                 <span class="t3-list__meta">SR-202505-0151 · 15/05/2568</span></li>
               <li><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-projector"></use></svg></span>
-                <a class="t3-list__title" href="#" data-t3-demo>เครื่องฉายโปรเจคเตอร์</a>
+                <a class="t3-list__title" href="detail.html">เครื่องฉายโปรเจคเตอร์</a>
                 <span class="t3-pill t3-pill--done">เสร็จสิ้น</span>
                 <span class="t3-list__meta">SR-202505-0150 · 15/05/2568</span></li>
               <li><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-monitor"></use></svg></span>
-                <a class="t3-list__title" href="#" data-t3-demo>คอมพิวเตอร์</a>
+                <a class="t3-list__title" href="detail.html">คอมพิวเตอร์</a>
                 <span class="t3-pill t3-pill--pending">รอดำเนินการ</span>
                 <span class="t3-list__meta">SR-202505-0149 · 15/05/2568</span></li>
               <li><span class="t3-item__icon"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wind"></use></svg></span>
-                <a class="t3-list__title" href="#" data-t3-demo>เครื่องปรับอากาศ</a>
+                <a class="t3-list__title" href="detail.html">เครื่องปรับอากาศ</a>
                 <span class="t3-pill t3-pill--pending">รอดำเนินการ</span>
                 <span class="t3-list__meta">SR-202505-0148 · 14/05/2568</span></li>
             </ul>

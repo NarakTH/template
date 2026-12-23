@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไม่พบหน้าที่ต้องการ | SMMS แจ้งซ่อม</title>
+<!-- =========================================================================
+  Template 3 : error.html (no menu, so the server can send it when nothing else works)
+
+  div.t3-solo                  brand bar, one card in the middle, footer
+    section.t3-oops            blue band with the number | text, search, ways out
+  a[data-t3-back]              one page back; its href is used when there is none
+
+  The same page for other errors: change the number, the title and the sentence, and
+  leave the search out.
+    403  คุณไม่มีสิทธิ์เปิดหน้านี้     ถ้าต้องใช้งาน ให้หัวหน้าของคุณแจ้งฝ่ายไอทีเปิดสิทธิ์ให้
+    500  ระบบขัดข้อง               ฝ่ายไอทีได้รับรายงานแล้ว ลองใหม่อีกครั้งใน 5 นาที
+    503  ปิดปรับปรุงระบบ            เปิดใช้งานอีกครั้งเวลา 13:00 น. เหตุด่วนโทร 1150
+========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/t3-ui.css">
+<script src="../assets/t3-ui.js"></script>
+</head>
+<body class="t3-body">
+<a class="t3-skip-link" href="#t3-main">ข้ามไปยังเนื้อหาหลัก</a>
+<div class="t3-solo">
+  <header class="t3-solo__bar">
+    <a class="t3-brand" href="dashboard.html">
+      <span class="t3-logo"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-wrench"></use></svg></span>
+      <span><b class="t3-brand__name">SMMS</b><span class="t3-brand__tag">ระบบแจ้งซ่อมและดูแลครุภัณฑ์</span></span>
+    </a>
+    <button type="button" class="t3-iconbtn t3-theme-toggle" data-t3-theme-toggle aria-pressed="false" aria-label="โหมดมืด" title="สลับโหมดสว่าง / มืด">
+      <svg class="t3-ic t3-ic--sun" aria-hidden="true"><use href="#t3-i-sun"></use></svg>
+      <svg class="t3-ic t3-ic--moon" aria-hidden="true"><use href="#t3-i-moon"></use></svg>
+    </button>
+  </header>
+
+  <main class="t3-solo__main" id="t3-main">
+    <section class="t3-oops" aria-labelledby="oops-title">
+      <div class="t3-oops__band"><p class="t3-oops__code">404</p><p class="t3-oops__what">รหัสข้อผิดพลาด</p></div>
+      <div class="t3-oops__body">
+        <h1 class="t3-oops__title" id="oops-title">ไม่พบหน้าที่คุณต้องการ</h1>
+        <p class="t3-oops__text">หน้านี้อาจถูกย้ายหรือลบไปแล้ว หรือพิมพ์ที่อยู่ไม่ครบ ลองค้นด้วยเลขที่ใบแจ้งซ่อมหรือชื่อเรื่อง</p>
+        <form class="t3-oops__find" role="search" action="list.html" method="get">
+          <div class="t3-inset">
+            <svg class="t3-ic" aria-hidden="true"><use href="#t3-i-search"></use></svg>
+            <input class="t3-input" type="search" name="q" aria-label="ค้นหาใบแจ้งซ่อม" placeholder="เช่น 0098 หรือ เครื่องพิมพ์">
+          </div>
+          <button type="submit" class="t3-btn t3-btn--primary">ค้นหา</button>
+        </form>
+        <div class="t3-oops__links">
+          <a class="t3-btn t3-btn--line" href="dashboard.html" data-t3-back><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-arrow-left"></use></svg>ย้อนกลับ</a>
+          <a class="t3-btn t3-btn--line" href="dashboard.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-layout-dashboard"></use></svg>แดชบอร์ด</a>
+          <a class="t3-btn t3-btn--line" href="list.html"><svg class="t3-ic" aria-hidden="true"><use href="#t3-i-clipboard-list"></use></svg>รายการแจ้งซ่อม</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="t3-footer"><span>© 2568 บริษัท ตัวอย่าง จำกัด</span><span>ยังหาไม่พบ โทรฝ่ายไอที เบอร์ภายใน 1150</span></footer>
+</div>
+</body>
+</html>
